@@ -133,7 +133,7 @@ guard will always have the same signature as the action.
             if self.dump : self.log(input)
 ```
 The `ActionResult` returns the result of the action to the runtime. Here, one token was consumed,
-one was produced, and the tokens produced is given as a sequence. [@TODO elaborate] 
+one was produced, and the tokens produced is given as a sequence.  
 ```python
             return ActionResult(tokens_consumed=1, tokens_produced=1, production=( input, ))
 ```
