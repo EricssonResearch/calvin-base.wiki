@@ -3,8 +3,7 @@
 Here you will find some miscellaneous information on Calvin, how to use it, and possibly why.
 
 ## Using Calvin
-* [Applications](Applications)
-* [CalvinScript](CalvinScript)
+* [CalvinScript and Applications](Applications)
 * [Actors](Actors)
 * [Tools](Tools)
 
