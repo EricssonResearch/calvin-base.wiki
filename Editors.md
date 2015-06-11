@@ -1,0 +1,13 @@
+## Editor Support
+To make life easier for everyone, we will try to keep an updated list of plugins, modes, bundles, etc. for various editors. These are not part of the Calvin project, but provided by third parties. If your favorite editor is not listed below, consider taking the plunge and providing support for it.
+
+### TextMate 2 (Mac OS X)
+There is a relatively mature [CalvinScript.tmbundle][1] available for [TextMate][2]. It will do syntax highlighting and syntax checking of CalvinScripts, as well as documentation lookup for actors.
+
+### SublimeText (Mac OS X, Windows and Linux)
+While there is no bundle for [SublimeText][3], the syntax definition file, `CalvinScript.tmLanguage`, from the TextMate bundle should work with SublimeText. 
+
+
+[1]: https://github.com/persquare/CalvinScript.tmbundle
+[2]: http://macromates.com
+[3]: http://www.sublimetext.com
