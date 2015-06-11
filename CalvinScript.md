@@ -1,0 +1,142 @@
+# CalvinScript syntax
+For a formal definition, see [Appendix A][1]
+
+Basically, an application consists of _actor instances_ and _connections_ between the ports of the actor instances, forming a data flow graph. To allow reuse and clean scripts, it is also possible to define _components_.
+
+## Data flow graph
+The data flow graph _is_ in all respects the application.
+
+### Actor instantiation
+
+    
+    src : io.FileReader(file="~/input.txt")
+    ^     ^  ^          ^    ^
+    |     |  |          |    |
+    |     |  |          |    +-- argument 
+    |     |  |          +------- argument identifier     
+    |     |  +------------------ actor type
+    |     +--------------------- namespace (required, except for components, see below)
+    +--------------------------- instance name (i.e. variable)
+    
+
+### Connection setup
+
+    
+    src.out > dst.in
+    ^   ^     ^   ^
+    |   |     |   | 
+    |   |     |   +-- destination actor inport 
+    |   |     +------ destination actor instance 
+    |   +------------ source actor outport
+    +---------------- source actor instance
+    
+
+### Example script
+
+    
+    src : io.FileReader(file="~/input.txt")
+    dst : io.StandardOut()
+    
+    src.out > dst.in
+    
+
+## Components
+It is possible to group actor instances and connections together in a component. A component behaves just like an actor, and allows for easy reuse and hiding of implementation details as well as an extension mechanism for Calvin.
+
+
+### Component definition
+A component is defined as follows:
+
+     # TokenLogger will pass token unchanged from input to output, while logging each token to file. 
+     
+     component TokenLogger(logfile) token -> token { <data flow graph> }
+     ^         ^           ^        ^        ^       ^
+     |         |           |        |        |       |
+     |         |           |        |        |       +-- implementation, see below
+     |         |           |        |        +---------- output port declaration
+     |         |           |        +------------------- input port declaration
+     |         |           +---------------------------- argument identifier
+     |         +---------------------------------------- component type
+     +-------------------------------------------------- keyword (component definition start)
+     
+
+Notice the lack of namespace in the definition: until a component is installed it is local to the script file.
+
+To actually make the component useful, we have to define its internal data flow graph and its relation to the ports declared by the component. The internal data flow is described exactly as above, with the exception for the connections to/from the component ports.
+
+    
+    component TokenLogger(logfile) token -> token {
+        tee    : std.Tee() # Tee duplicates tokens on inport 'in' to outports 'out_1' and 'out_2'
+        logger : io.FileWriter(file=logfile)
+        
+        token > tee.in
+        tee.out_1 > logger.in
+        tee.out_2 > token
+    }
+
+Instantiation of actors is the same as before, but the first and the last of the connections are slightly different in that they do not follow an 'actor.port' pattern, but have _unqualified ports_. The scope of the actor instances and argument identifiers used in the component is limited by the curly braces.  
+
+    
+    token > tee.in
+    ^       ^
+    |       | 
+    |       +-- qualified port
+    +---------- unqualified port
+    
+
+Whenever an unqualified port is encountered, it is taken to refer to the ports declared by the component.
+
+So, to extend the first example with logging functionality we could write the following script:
+
+    
+    component TokenLogger(logfile) token -> token {
+        """A simple token logger."""
+        
+        tee    : std.Tee() # Tee duplicates tokens on inport 'in' to outports 'out_1' and 'out_2'
+        logger : io.FileWriter(file=logfile)
+          
+        token > tee.in
+        tee.out_1 > logger.in
+        tee.out_2 > token
+    }  
+    
+    src : io.FileReader(file="~/input.txt")
+    log : TokenLogger(logfile="~/log.txt")
+    dst : io.StandardOut()
+    
+    src.out > log.token
+    log.token > dst.in
+    
+
+One point to notice here is how arguments are propagated from the component to its constituent actors. The component definition states the argument identifier ('logfile') which is passed as argument to the io.FileWriter instance, and its value is defined in when instantiating the TokenLogger (logfile="~/log.txt").
+
+**N.B.** Calvin does not distinguish between components and actors, so once defined a component can be used anywhere, including other component definitions. 
+
+### Installing components
+Components that are generally useful can be installed in the ActorStore under a suitable namespace using the `installer` tool. If the above component was installed under e.g. namespace `logging` we would be able to use it as follows:
+
+    
+    src : io.FileReader(file="~/input.txt")
+    log : logger.TokenLogger(logfile="~/log.txt")
+    dst : io.StandardOut()
+    
+    src.out > log.token
+    log.token > dst.in
+    
+
+Documentation for installed components will be available in the DocStore, and the description will be extracted from the docstring (triple-quoted string following the opening curly brace). The documentation for the input and output ports will be automatically derived from the "real" ports of the actors in the component definition.
+
+## CalvinScript argument types
+Finally, the types of arguments that CalvinScript understands are:
+
+- number         : integer or float, e.g. `42`, `3.14`
+- string         : double quoted text, e.g. `"foo in the bar"`
+- literal string : string preceded by `!` means no interpretation of escapes, e.g. `!"([a-zA-Z][a-zA-Z0-9_]*\n)"` 
+
+# Appendix A. Formal syntax <a name="appendix_a_formal_syntax"></a>
+TBW 
+
+
+[1]: #appendix_a_formal_syntax
+
+ 
