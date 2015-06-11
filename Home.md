@@ -6,6 +6,7 @@ Here you will find some miscellaneous information on Calvin, how to use it, and 
 * [CalvinScript and Applications](Applications)
 * [Actors](Actors)
 * [Tools](Tools)
+* [Editor Support](Editors)
 
 ## More information
 
