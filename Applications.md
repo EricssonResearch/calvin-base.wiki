@@ -10,6 +10,7 @@
 * Input ports have a one-to-one relation to an output port
 * Output ports may have a one-to-many relation (fan-out) to their input port(s)
 * Fan-out delivers same sequence to all readers 
+
 ## Writing CalvinScript Applications
 
 The structure of a CalvinScript is as follows:
