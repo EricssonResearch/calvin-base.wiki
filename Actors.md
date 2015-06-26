@@ -46,12 +46,63 @@ Here, `Actor` is the base class of all actors and should always be included.
 how many tokens where consumed, many where produced, and of course what those
 produced were.
 
-The `manage` decorator is used to inform the runtime which attributes of the
-actor should be automatically managed when migrating, and the `condition`
+##### Actor decorators
+
+To simplify development of actors, there are three decorators that can be imported from the `calvin.actor.actor`module: `@manage`, `@condition`, and `@guard`. Use of `@manage` and `@condition` is in fact mandatory, while use of `@guard` is optional.
+
+The `@manage` decorator is used to inform the runtime which attributes of the
+actor should be automatically managed when migrating, and the `@condition`
 decorator specifies how many tokens are needed on in-ports and how much space
 is required on out-ports before an action can fire. The `condition` decorator also
 serves the dual purpose of specifying that the decorated function actually is an action.
+Finally, the optional `@guard` decorator, which may only appear _after_ the `@condition` decorator,
+can inspect the data available for the action and decide wether or not to allow the action to run.
 
+
+**`@manage`**
+
+This decorator should be used with the `init` method of the actor to inform the system of which actor attributes  (i.e. actor state) should be serialized on migration.
+ 
+```
+Usage:
+    @manage()                     # Manage every instance variable known upon completion of init
+    @manage(include = [])         # Manage nothing
+    @manage(include = [foo, bar]) # Manage self.foo and self.bar only. Equivalent to @manage([foo, bar])
+    @manage(exclude = [foo, bar]) # Manage everything except self.foo and self.bar
+    @manage(exclude = [])         # Same as @manage()
+    @manage(<list>)               # Same as @manage(include = <list>)
+
+    N.B. If include and exclude are both present, exclude will be disregarded.
+```  
+
+**`@condition`**
+
+The `@condition` decorator specifies the required input data and necessary output space. Unless both input and output conditions are fulfilled the action cannot be fired.
+
+```
+Usage:
+    @condition(action_input=[], action_output=[])
+```
+
+Both `action_input` and `action_output` parameters are lists of tuples: (_"portname"_, _#tokens_)
+Optionally, the port specification can be a _"portname"_ only instead of a tuple, meaning _#tokens_ is 1.
+
+**`@guard`**
+
+The decorator guard refines the criteria for picking an action to run by stating a function
+with _the same_ signature as the guarded action, returning a boolean (True if action allowed).
+If the specified function is unbound or is a lambda expression, you must account for 'self',
+e.g. 
+```python
+    @condition(['select', 'false'], ['data'])
+    @guard(lambda self, select, data : select == 0)
+    def false_action(self, select, data):
+        ...
+```
+
+
+
+##### An example actor
 
 An actor should _always_ inherit from the `Actor` base class.
 
@@ -146,4 +197,3 @@ iteration.
 ```python
         action_priority = ( donothing, )
 ```
-
