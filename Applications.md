@@ -5,7 +5,7 @@
 * Actor _classes_ are uniquely identifiable
 * Actor _instances_ are uniquely identifiable
 * If a actor instance is migrated it retains its unique id
-* Actors run on "nodes"
+* Actors run on _nodes_
 * Actors communicate over _ports_
 * Input ports have a one-to-one relation to an output port
 * Output ports may have a one-to-many relation (fan-out) to their input port(s)
