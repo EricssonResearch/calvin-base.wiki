@@ -11,7 +11,7 @@ In general, the compiler is not invoked directly. Instead, the workflow is as fo
 
 - A runtime is started
 
-        $ csrun --host <address> --port <port> --controlport <controlport> --keep-alive
+        $ csruntime --host <address> --port <port> --controlport <controlport> --keep-alive
 
 From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://&lt;address>:&lt;port>` which is used for runtime to runtime communication.
 
@@ -21,7 +21,7 @@ From this line we get two uris: The _control uri_ which is used to send commands
 
 Invoking
 
-        $ csrun --host localhost <scriptfile>
+        $ csruntime --host localhost <scriptfile>
 
 with a CalvinScript file as argument will start a runtime, invoke the compiler for you, and then
 deploy the resulting application. By default, the program will exit after 3 seconds. 
