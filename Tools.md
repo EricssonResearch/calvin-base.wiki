@@ -10,18 +10,18 @@ For up-to-date information, run it with an `-h` argument.
 In general, the compiler is not invoked directly. Instead, the workflow is as follows:
 
 - A runtime is started
-    
-    $ csrun --host <address> --port <port> --controlport <controlport> --keep-alive
 
-From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://<address>:<port>` which is used for runtime to runtime communication.
+        $ csrun --host <address> --port <port> --controlport <controlport> --keep-alive
+
+From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://&lt;address>:&lt;port>` which is used for runtime to runtime communication.
 
 - An application is compiled and deployed
 
-    $ cscontrol http://<address>:<controlport> deploy <calvin script>
+        $ cscontrol http://<address>:<controlport> deploy <calvin script>
 
 Invoking
 
-    $ csrun --host localhost <scriptfile>
+        $ csrun --host localhost <scriptfile>
 
 with a CalvinScript file as argument will start a runtime, invoke the compiler for you, and then
 deploy the resulting application. By default, the program will exit after 3 seconds. 
