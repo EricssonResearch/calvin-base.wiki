@@ -7,16 +7,25 @@ of whatever extension the input file had (if any).
 
 For up-to-date information, run it with an `-h` argument.
 
-In general, most of the time the *deployer* is used instead of directly invoking the compiler.
+In general, the compiler is not invoked directly. Instead, the workflow is as follows:
+
+- A runtime is started
+    
+    $ csrun --host <address> --port <port> --controlport <controlport> --keep-alive
+
+From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://<address>:<port>` which is used for runtime to runtime communication.
+
+- An application is compiled and deployed
+
+    $ cscontrol http://<address>:<controlport> deploy <calvin script>
 
 Invoking
 
-    $ csdeploy <scriptfile>
+    $ csrun --host localhost <scriptfile>
 
-with a CalvinScript file as argument will invoke the compiler for you, and then
-run the resulting application. It will be silent except for prints to standard
-output by default. Include `-v` to get more detailed information on the
-execution. Also note that the program will exit after 3 seconds.
+with a CalvinScript file as argument will start a runtime, invoke the compiler for you, and then
+deploy the resulting application. By default, the program will exit after 3 seconds. 
+This is _not_ the recommended way of deploying applications, only intended for one-shots during development. 
 
 Finally, the *actor store* is where we can find documentation about actors.
 
