@@ -127,15 +127,15 @@ Components that are generally useful can be installed in the ActorStore under a 
 Documentation for installed components will be available in the DocStore, and the description will be extracted from the docstring (triple-quoted string following the opening curly brace). The documentation for the input and output ports will be automatically derived from the "real" ports of the actors in the component definition.
 
 ## CalvinScript argument types
-Finally, the types of arguments that CalvinScript understands are:
+Finally, the types of arguments that CalvinScript understands are JSON-like:
 
 - number         : integer or float, e.g. `42`, `3.14`
 - string         : double quoted text, e.g. `"foo in the bar"`
-- literal string : string preceded by `!` means no interpretation of escapes, e.g. `!"([a-zA-Z][a-zA-Z0-9_]*\n)"` 
+- literal string : string preceded by `!` means no interpretation of escapes, e.g. `!"([a-zA-Z][a-zA-Z0-9_]*\n)"`
+- list           : a bracketed list, e.g. [1, 2, 3, "foo"]
+- dictionaries   : a curly bracketed list with key/value pairs, e.g. {"key":"value", "foo":[1, 2, 3]} 
 
 # Appendix A. Formal syntax <a name="appendix_a_formal_syntax"></a>
-TBW 
-
 
 [1]: #appendix_a_formal_syntax
 ```
