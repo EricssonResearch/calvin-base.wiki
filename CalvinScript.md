@@ -69,19 +69,19 @@ To actually make the component useful, we have to define its internal data flow 
         tee    : std.Tee() # Tee duplicates tokens on inport 'in' to outports 'out_1' and 'out_2'
         logger : io.FileWriter(file=logfile)
         
-        token > tee.in
+        .token > tee.in
         tee.out_1 > logger.in
-        tee.out_2 > token
+        tee.out_2 > .token
     }
 
 Instantiation of actors is the same as before, but the first and the last of the connections are slightly different in that they do not follow an 'actor.port' pattern, but have _unqualified ports_. The scope of the actor instances and argument identifiers used in the component is limited by the curly braces.  
 
     
-    token > tee.in
-    ^       ^
-    |       | 
-    |       +-- qualified port
-    +---------- unqualified port
+    .token > tee.in
+      ^       ^
+      |       | 
+      |       +-- qualified port
+      +---------- unqualified port
     
 
 Whenever an unqualified port is encountered, it is taken to refer to the ports declared by the component.
@@ -95,9 +95,9 @@ So, to extend the first example with logging functionality we could write the fo
         tee    : std.Tee() # Tee duplicates tokens on inport 'in' to outports 'out_1' and 'out_2'
         logger : io.FileWriter(file=logfile)
           
-        token > tee.in
+        .token > tee.in
         tee.out_1 > logger.in
-        tee.out_2 > token
+        tee.out_2 > .token
     }  
     
     src : io.FileReader(file="~/input.txt")
@@ -138,5 +138,83 @@ TBW
 
 
 [1]: #appendix_a_formal_syntax
+```
+script         ::= constdefs compdefs opt_program
+
+constdefs      ::= 
+                 | constdefs constdef
+                 | constdef
+
+constdef       ::= DEFINE IDENTIFIER EQ argument
+
+compdefs       ::= 
+                 | compdefs compdef
+                 | compdef
+
+compdef        ::= COMPONENT qualified_name LPAREN identifiers RPAREN identifiers RARROW identifiers LBRACE docstring program RBRACE
+
+docstring      ::= 
+                 | DOCSTRING
+
+opt_program    ::= 
+                 | program
+
+program        ::= program statement
+                 | statement
+
+statement      ::= assignment
+                 | link
+
+assignment     ::= IDENTIFIER COLON qualified_name LPAREN named_args RPAREN
+
+link           ::= port GT port
+                 | argument GT port
+
+port           ::= IDENTIFIER DOT IDENTIFIER
+                 | DOT IDENTIFIER
+
+named_args     ::= 
+                 | named_args named_arg COMMA
+                 | named_args named_arg
+
+named_arg      ::= IDENTIFIER EQ argument
+
+argument       ::= value
+                 | IDENTIFIER
+
+value          ::= dictionary
+                 | array
+                 | bool
+                 | null
+                 | NUMBER
+                 | STRING
+
+bool           ::= TRUE
+                 | FALSE
+
+null           ::= NULL
+
+dictionary     ::= LBRACE members RBRACE
+
+members        ::= 
+                 | members member COMMA
+                 | members member
+
+member         ::= STRING COLON value
+
+values         ::= 
+                 | values value COMMA
+                 | values value
+
+array          ::= LBRACK values RBRACK
+
+identifiers    ::= 
+                 | identifiers IDENTIFIER COMMA
+                 | identifiers IDENTIFIER
+
+qualified_name ::= qualified_name DOT IDENTIFIER
+                 | IDENTIFIER
+
+```
 
  
