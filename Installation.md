@@ -20,7 +20,7 @@ Alternatively, install the requirements using `pip`
 
     $ pip install -r requirements.txt
 
-### Alternative 2: Install in a virtual environment <a name="alt2"></a>
+### <a name="alt2"></a>Alternative 2: Install in a virtual environment
 
 #### Install `pip` and `virtualenv`
 
@@ -76,4 +76,3 @@ If you want to run tests (and you know you do), you need to install the packages
 [3]: http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/
 [4]: https://pip.pypa.io/en/stable/index.html
 [5]: https://pip.pypa.io/en/stable/reference/pip_install.html#editable-installs
-
