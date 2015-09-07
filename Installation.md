@@ -8,7 +8,7 @@ The latest version of Calvin can be found on [github](https://github.com/Ericsso
 
 There are two major options when it comes to installing Calvin: systemwide or in a virtual environment.
 
-If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in Alterative 2 below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
+If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in [Alterative 2](#alt2) below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
 
 ### Alternative 1: Install systemwide
 
@@ -20,7 +20,7 @@ Alternatively, install the requirements using `pip`
 
     $ pip install -r requirements.txt
 
-### Alternative 2: Install in a virtual environment
+### Alternative 2: Install in a virtual environment <a name="alt2"></a>
 
 #### Install `pip` and `virtualenv`
 
@@ -76,5 +76,4 @@ If you want to run tests (and you know you do), you need to install the packages
 [3]: http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/
 [4]: https://pip.pypa.io/en/stable/index.html
 [5]: https://pip.pypa.io/en/stable/reference/pip_install.html#editable-installs
-
 
