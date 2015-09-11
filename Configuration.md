@@ -1,4 +1,4 @@
-Once Calvin is installed, preferably in a [virtualenv](Configuration), there are some additional tricks that can may be useful. Please note that changing the configuration should not be necessary for normal operation.
+Once Calvin is installed, preferably in a [virtualenv](Installation), there are some additional tricks that can may be useful. Please note that changing the configuration should not be necessary for normal operation.
 
 Say that I'm working on an application in some project directory and as part of that project I need to develop a couple of new actors. Since they are not quite ready for the world yet, I'd like to keep them in a separate directory with my application. 
 
