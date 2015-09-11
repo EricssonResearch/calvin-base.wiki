@@ -1,4 +1,4 @@
-Once Calvin is installed, preferably in a [virtualenv][1], there are some additional tricks that can may be useful.
+Once Calvin is installed, preferably in a [virtualenv](Configuration), there are some additional tricks that can may be useful. Please note that changing the configuration should not be necessary for normal operation.
 
 Say that I'm working on an application in some project directory and as part of that project I need to develop a couple of new actors. Since they are not quite ready for the world yet, I'd like to keep them in a separate directory with my application. 
 
@@ -76,5 +76,4 @@ Sometimes, e.g. when debugging, it is useful to override the normal config setup
 When running a script with loglevel set to `DEBUG` or higher Calvin will show a great deal of information: the configuration, the paths searched for config files, the paths where config files where found, and all wildcard environment variables. 
 
 
-[1]: zk://150824154321 "Working with Calvin in a virtual environment"
 [2]: https://en.wikipedia.org/wiki/JSON "JSON"
