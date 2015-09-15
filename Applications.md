@@ -9,7 +9,7 @@
 * Actors communicate over _ports_
 * Input ports have a one-to-one relation to an output port
 * Output ports may have a one-to-many relation (fan-out) to their input port(s)
-* Fan-out delivers same sequence to all readers 
+* Fan-out delivers the same sequence to all readers 
 
 ## Writing CalvinScript Applications
 
@@ -62,24 +62,25 @@ Reading the above from left to right we have a keyword `component`, a name for
 the new component, a possibly empty list of the names of the arguments to the
 component instantiation, a list of input port names and a list of output port
 names (either of which may be empty), and a CalvinScript program between the
-curly brackets.
+curly brackets. When referring to the ports of the component from within the same, 
+they should be prefixed with `.`.
 
 As always, an example might be useful:
 
     component DelayedCounter(delay) -> integer {
       """
-      Produce a sequence of numbers with a short delay inbetween numbers
+      Produce a sequence of numbers with a short delay between numbers
       """
     
       ctr : std.Counter()
       delay : std.Delay(delay = delay)
 
       ctr.integer > delay.token
-      delay.token > integer
+      delay.token > .integer
     }
     
     dctr : DelayedCounter(delay=0.5)
-    out  : StandardOut()
+    out  : io.StandardOut()
 
     dctr.integer > out.token
 
