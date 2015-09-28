@@ -200,4 +200,5 @@ iteration.
         action_priority = ( donothing, )
 ```
 
-Lastly, `requires` is a list of string, each of which should be available on runtime executing the actor. For example, the `FileReader` actor requires `calvinsys.io.filehandler` and, presently, it cannot be instantiated on a runtime where this property is missing.
+Since this actor has no runtime requirements, the `requires` list is omitted. Otherwise, 
+`requires` is a list of strings, each of which should be available on runtime executing the actor. For example, the `FileReader` actor requires `calvinsys.io.filehandler` and, presently, it cannot be instantiated on a runtime where this property is missing.
