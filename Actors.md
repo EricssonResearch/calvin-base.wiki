@@ -188,7 +188,9 @@ one was produced, and the tokens produced is given as a sequence.
 ```python
             return ActionResult(tokens_consumed=1, tokens_produced=1, production=( input, ))
 ```
-Finally, `action_priority` determines the priority of the actions. This is the
+Finally, `action_priority` determines the priority of the actions, and `requires` lists the runtime properties this actor needs to execute its functionality.
+
+The `action_priority`  is the
 order in which `conditions` (and `guards`) will be evaluated to see which
 actions fire. Whenever an action fires, this can cause actions of higher
 priority to be ready to fire, and thus the sequence will be iterated,
@@ -197,3 +199,5 @@ iteration.
 ```python
         action_priority = ( donothing, )
 ```
+
+Lastly, `requires` is a list of string, each of which should be available on runtime executing the actor. For example, the `FileReader` actor requires `calvinsys.io.filehandler` and, presently, it cannot be instantiated on a runtime where this property is missing.
