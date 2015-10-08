@@ -75,7 +75,7 @@ A quick check with `which csruntime` should return `~/.virtualenvs/test-calvin/b
 
 If you want to run tests (and you know you do), you need to install the packages listed in `test-requirements.txt`:
 
-    pip install -r test_requirements.txt
+    pip install -r test-requirements.txt
 
 
 
