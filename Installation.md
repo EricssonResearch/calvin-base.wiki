@@ -8,7 +8,7 @@ The latest version of Calvin can be found on [github](https://github.com/Ericsso
 
 There are two major options when it comes to installing Calvin: systemwide or in a virtual environment.
 
-If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in [Alterative 2](#alternative-2-install-in-a-virtual-environment) below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
+If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in [Alternative 2](#alternative-2-install-in-a-virtual-environment) below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
 
 Actually, to be honest, there is a third option. If you don't like the idea of virtual environments, but still want to be able to pull updates without having to re-install Calvin, [skip to the very end of this page](#installing-calvin) and do an "editable install".
 
