@@ -73,7 +73,7 @@ Step into `cavin-base` and use `pip` to install required packages and set up Cal
 
 A quick check with `which csruntime` should return `~/.virtualenvs/test-calvin/bin/csruntime`. The beauty of `pip install -e .` is that you don't have to re-install calvin every time you change the code or pull update from github. See [this link][4] for more info on `pip` and `pip install -e .` (aka ["Editable Installs"][5]).
 
-If you want to run tests (and you know you do), you need to install the packages listed in `test_requirements.txt`:
+If you want to run tests (and you know you do), you need to install the packages listed in `test-requirements.txt`:
 
     pip install -r test_requirements.txt
 
