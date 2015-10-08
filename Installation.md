@@ -62,7 +62,9 @@ Go to a directory of your choice and clone calvin:
     git clone git@github.com:EricssonResearch/calvin-base.git
 
 (for me, this did not work. Used this instead:
+
     git clone https://github.com/EricssonResearch/calvin-base
+
 )
   
 Step into `cavin-base` and use `pip` to install required packages and set up Calvin for development:
