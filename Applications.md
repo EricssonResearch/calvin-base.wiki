@@ -8,7 +8,7 @@
 * Actors run on _nodes_
 * Actors communicate over _ports_
 * Each input port receives tokens from exactly one output port
-* Each output port may connect to one or more connected input ports (fan-out)
+* Each output port may connect to one or more input ports (fan-out)
 * Fan-out delivers the same sequence to all readers 
 
 ## Writing CalvinScript Applications
