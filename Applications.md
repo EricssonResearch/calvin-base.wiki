@@ -7,8 +7,8 @@
 * If a actor instance is migrated it retains its unique id
 * Actors run on _nodes_
 * Actors communicate over _ports_
-* Input ports have a one-to-one relation to an output port
-* Output ports may have a one-to-many relation (fan-out) to their input port(s)
+* Each input port receives tokens from exactly one output port
+* An output port may connect to one or more connected input ports (fan-out)
 * Fan-out delivers the same sequence to all readers 
 
 ## Writing CalvinScript Applications
