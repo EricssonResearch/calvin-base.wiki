@@ -57,15 +57,13 @@ and your prompt should change to indicate the activation by prepending `(test-ca
 
 #### Installing Calvin
 
-Go to a directory of your choice and clone calvin:
+Go to a directory of your choice and clone calvin using one of the following:
 
-    git clone git@github.com:EricssonResearch/calvin-base.git
-
-(for me, this did not work. Used this instead:
-
+    git clone git://github.com/EricssonResearch/calvin-base
     git clone https://github.com/EricssonResearch/calvin-base
+    git clone http://github.com/EricssonResearch/calvin-base
 
-)
+At least one of them should work. 
   
 Step into `cavin-base` and use `pip` to install required packages and set up Calvin for development:
 
