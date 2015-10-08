@@ -57,7 +57,7 @@ and your prompt should change to indicate the activation by prepending `(test-ca
 
 #### Installing Calvin
 
-Go to a directory of your choice and clone calvin using one of the following:
+Go to a directory of your choice and clone calvin using _one_ of the following:
 
     git clone git://github.com/EricssonResearch/calvin-base
     git clone https://github.com/EricssonResearch/calvin-base
