@@ -10,7 +10,9 @@ There are two major options when it comes to installing Calvin: systemwide or in
 
 If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in [Alternative 2](#alternative-2-install-in-a-virtual-environment) below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
 
-Actually, to be honest, there is a third option. If you don't like the idea of virtual environments, but still want to be able to pull updates without having to re-install Calvin, [skip to the very end of this page](#installing-calvin) and do an "editable install".
+Actually, to be honest, there is a third option. If you don't like the idea of virtual environments, but still want to be able to pull updates without having to re-install Calvin, skip to [Installing Calvin](#installing-calvin) and do an "editable install".
+
+For an easy step-by-step walkthrough of a clean Calvin installation on some common Linux distributions, see [Detailed installation](#detailed-installation) below. 
 
 ### Alternative 1: Install systemwide
 
@@ -75,7 +77,68 @@ If you want to run tests (and you know you do), you need to install the packages
 
     pip install -r test-requirements.txt
 
+## Detailed installation
 
+Here follows quite detailed installation instructions for some common Linux distros.
+
+### Installing Calvin on Ubuntu 15.10
+
+Starting with clean, bare naked Ubuntu Wily Werwolf (15.10), the following should give you a complete, 
+workable Calvin installation. Some commands require super user priviledges, normally done using `sudo`. Always ensure you have the proper authorization before sudoing anything.
+ 
+First, ensure apt is up to date
+                                                                        
+    $ sudo apt-get update                                                                                   
+
+Install git, necessary in order to fetch Calvin from github.                                           
+
+    $ sudo apt-get install git                                                                              
+
+Install python, as yet there is no support for python3, so 2.7 is necessary.                           
+
+    $ sudo apt-get intall python2.7                                                                         
+
+Install python package handler                                                                         
+
+    $ sudo apt-get install python-pip                                                                       
+
+Python development libraries, necessary for some python dependencies of Calvin's                       
+
+    $ sudo apt-get install python-dev                                                                       
+
+Install python test framework                                                                          
+
+    $ sudo apt-get install python-pytest                                                                    
+
+Install python package requests, needed by pip                                                         
+
+    $ pip install requests                                                                             
+
+Finally, fetch the Calvin sources from GitHub                                                          
+
+    $ git clone https://www.github.com/EricssonResearch/calvin-base calvin                             
+
+Dive into the rabbit hole                                                                              
+
+    $ cd calvin                                                                                        
+
+Install Calvin dependencies                                                                            
+
+    $ pip install -t requirements.txt                                                                  
+
+Install Calvin test dependencies                                                                       
+
+    $ pip install -t test-requirements.txt                                                             
+
+Install Calvin.                                                                                        
+
+    $ sudo python setup.py install                                                                          
+
+Run tests.                                                                                             
+
+    $ py.test                                                                                          
+
+---
 
 [1]: https://virtualenv.pypa.io/en/latest/
 [2]: https://github.com/EricssonResearch/calvin-base
