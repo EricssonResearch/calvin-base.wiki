@@ -94,9 +94,9 @@ Install git, necessary in order to fetch Calvin from github.
 
     $ sudo apt-get install git                                                                              
 
-Install python, as yet there is no support for python3, so 2.7 is necessary.                           
+Install python. Since python3 is not (yet) supported, 2.7 is necessary.                           
 
-    $ sudo apt-get intall python2.7                                                                         
+    $ sudo apt-get install python2.7                                                                         
 
 Install python package handler                                                                         
 
