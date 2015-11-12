@@ -100,7 +100,12 @@ Install python. Since python3 is not (yet) supported, 2.7 is necessary.
 
 Install python package handler                                                                         
 
-    $ sudo apt-get install python-pip                                                                       
+    $ sudo apt-get install python-pip
+
+Note: There have been changes in the `requests` package which, as of Nov 2015, has not reached the `python-pip` package. If this is the case, then do the following:
+
+    $ sudo apt-get remove python-pip
+    $ sudo easy_install pip
 
 Python development libraries, necessary for some python dependencies of Calvin's                       
 
@@ -124,11 +129,11 @@ Dive into the rabbit hole
 
 Install Calvin dependencies                                                                            
 
-    $ pip install -t requirements.txt                                                                  
+    $ pip install -r requirements.txt                                                                  
 
 Install Calvin test dependencies                                                                       
 
-    $ pip install -t test-requirements.txt                                                             
+    $ pip install -r test-requirements.txt                                                             
 
 Install Calvin.                                                                                        
 
