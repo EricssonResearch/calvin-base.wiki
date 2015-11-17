@@ -1,74 +1,69 @@
 
 # Calvin Node Attributes
-The Calvin node attributes specifies information that the user of Calvin can and should specify to simplify locating runtimes. 
-The runtime itself will also (not yet implemented) populate attributes based on discoverable information.
-The command line tool `csruntime` takes the node attribute data in JSON coded form, either on the command line or as a file.
+Command line tool csruntime take the node attribute data in JSON coded form, either on the line or as a file.
 
     csruntime -n localhost --attr-file test_attr.json
     csruntime -n localhost --attr '{"indexed_public": {"owner": {"personOrGroup": "Me"}}}'
 
-The python functions `start_node()` and `dispatch_node()` take the attributes as a python object.
+The python functions start_node and dispatch_node takes the attributes as a python object.
 
 The data structure is as follows:
 
     {
-        'public': # Any public info stored in storage when requesting the node id
-                { # TODO formalize these values, e.g. public key
+        "public": # Any public info stored in storage when requesting the node id
+                { # TODO fomalize these values, e.g. public key
                 },
-        'private': # Any configuration of the node that is NOT in storage, only kept in node
+        "private": # Any configuration of the node that is NOT in storage only kept in node
                 { # TODO formalize these values, e.g. private key
                 },
-        'indexed_public': # Any public info that is also searchable by the index, also in storage with node id
+        "indexed_public": # Any public info that is also searchable by the index, also in storage with node id
                           # The index is prefix searchable by higher level keywords. It is OK to skip levels.
                           # This list is formal and is intended to be extended as needed
                 {
-                    'owner': {# The node's affilation
-                        'organization': (reversed DNS) name of organisation,
-                        'organizationalUnit': Sub-unit name,
-                        'role': The title of owner e.g. 'Site owner', 'admin',
-                        'personOrGroup': The name of the owner(s), e.g. person name or responsible group name
+                    "owner": {# The node's affilation
+                        "organization": (reversed DNS) name of organisation,
+                        "organizationalUnit": Sub-unit name,
+                        "role": The title of owner e.g. "Site owner", "admin",
+                        "personOrGroup": The name of the owner(s), e.g. person name or responsible group name
                     },
-                    'address': # The node's (static) address
-                        'country': ISO 3166-1 alpha2 coded country name string,
-                        'stateOrProvince': ISO 3166-2 coded sub-country name string,
-                        'locality': Name of e.g. city,
-                        'street': Street name,
-                        'streetNumber': String or number for street number,
-                        'building': Some buildings have names (rather than number),
-                        'floor': String or number specifying floor of building,
-                        'room': String or number specifying room or flat name
+                    "address": {# The node's (static) address
+                        "country": ISO 3166-1 alpha2 coded country name string,
+                        "stateOrProvince": ISO 3166-2 coded sub-country name string,
+                        "locality": Name of e.g. city,
+                        "street": Street name,
+                        "streetNumber": String or number for street number,
+                        "building": Some buildings have names (maybe instead of number),
+                        "floor": String or number specifying floor of building,
+                        "room": String or number specifying room or flat name
                     },
-                    'node_name': # The node's static easy identification
-                        'organization': (reversed DNS) name of organisation,
-                        'organizationalUnit': Sub-unit name,
-                        'purpose': If specific purpose of node, e.g. test, production,
-                        'group': Name of node group e.g. 'project' name,
-                        'name': Name of node
+                    "node_name": { # The node's static easy identification
+                        "organization": (reversed DNS) name of organisation,
+                        "organizationalUnit": Sub-unit name,
+                        "purpose": If specific purpose of node, e.g. test, production,
+                        "group": Name of node group e.g. "project" name,
+                        "name": Name of node
                     },
-                    'user_extra': # Any user specific extra attributes, as a list of lists with index words, not possible to skip levels
+                    "user_extra": {# Any user specific extra attributes, as a list of list with index words, not possible to skip levels
                 }
     }
-    
-The indexed public values can be obtained by the `get_index()` function in `utils`, storage, or the corresponding control API `GET /index/{key}`. 
-The index is prefix-searchable, which means that it is searchable by higher levels of keywords. For example for `node_name` index,
-if only the `organization` keyword is specified when searching, a list with all nodes for that organization will be returned. When specifying the
-node's attributes, skipping keyword levels means that the search must also skip that level to be able to find the expected result.
 
-To format an index search string, an attribute resolver function is used:
+The public indexed values can be obtained by get_index function or the corresponding control API.
+
+To format the index search string an attribute resolver function needs to be used:
 
     from calvin.utilities.attribute_resolver import format_index_string
     format_index_string(attr_obj, trim=True)
-    
-where the `attr_obj` should only contain ONE attribute e.g. 
 
-    {'owner': {'organization': 'org.testorg', 'role':'admin'}}
+where the attr_obj should only contain ONE attribute e.g.
 
-alternatively the `attr_obj` is a tuple/list with one attribute e.g.:
+    {"owner": {"organization": "org.testorg", "role": "admin"}}
 
-    ('owner', {'organization': 'org.testorg', 'role':'admin'})
+alternatively the attr is a tuple e.g.:
 
-The trim parameter, when `true`, will remove trailing empty keys instead of including them. This allows the
-prefix-search on the included higher level keys.
+    ("owner", {"organization": "org.testorg", "role": "admin"})
+
+The trim parameter when true will remove trailing empty keys instead of leaving them empty, this allows the
+prefix search to find nodes based only on the included higher level keys.
 
 We want to extend the list of `indexed_public` formalized index keys as they are needed, and the `user_extra` is to be used scarcely.
 
