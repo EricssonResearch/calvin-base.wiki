@@ -61,7 +61,7 @@ Actor search paths can be specified in three ways:
 2. relative to the location of the config file, e.g. `./actors`, which is useful in the example case above, and
 3. as absolute paths, e.g. `/opt/local/shared_actors`, which is useful for a config file residing in a home directory and applies to all Calvin projects.
 
-## Configuring transports plugins
+## Configuring transports plugins (currently only on the develop branch)
 
 By default Calvin registers calvinip as an possible transport interface, additional interfaces to register can be specified with "transports" in calvin.conf:
 
@@ -71,7 +71,7 @@ By default Calvin registers calvinip as an possible transport interface, additio
       }
     }
 
-## Configuring a Control API proxy
+## Configuring a Control API proxy (currently only on the develop branch)
 
 A remote Calvin runtime can be used as an proxy for the Control API by specifying the uri in calvin.conf:
 
