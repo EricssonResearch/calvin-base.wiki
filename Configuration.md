@@ -61,6 +61,36 @@ Actor search paths can be specified in three ways:
 2. relative to the location of the config file, e.g. `./actors`, which is useful in the example case above, and
 3. as absolute paths, e.g. `/opt/local/shared_actors`, which is useful for a config file residing in a home directory and applies to all Calvin projects.
 
+## Configuring transports plugins
+
+By default Calvin registers calvinip as an possible transport interface, additional interfaces to register can be specified with "transports" in calvin.conf:
+
+    {
+      "global": {
+        "transports": ["calvinbt"]
+      }
+    }
+
+## Configuring a Control API proxy
+
+A remote Calvin runtime can be used as an proxy for the Control API by specifying the uri in calvin.conf:
+
+    {
+      "global": {
+        "control_proxy": "calvinbt://E8:B1:FC:F1:87:AD:1"
+      }
+    }
+
+## Configuring a storage proxy
+
+A remote Calvin runtime can be used as an storage proxy by specifying the uri in calvin.conf:
+
+    {
+      "global": {
+        "storage_proxy": "calvinbt://E8:B1:FC:F1:87:AD:1"
+      }
+    }
+
 # Overriding configs temporarily
  
 Sometimes, e.g. when debugging, it is useful to override the normal config setup and there are two independent ways of doing so: 
