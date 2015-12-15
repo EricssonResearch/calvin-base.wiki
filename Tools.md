@@ -15,6 +15,10 @@ In general, the compiler is not invoked directly. Instead, the workflow is as fo
 
 From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://&lt;address>:&lt;port>` which is used for runtime to runtime communication.
 
+The develop branch supports Bluetooth as an interface for runtime to runtime communication, interfaces to listen on can be specified with:
+
+        $ csruntime --uri calvinip://<address>:<port> --uri calvinbt://<bluetoothid>:<port>
+
 - An application is compiled and deployed
 
         $ cscontrol http://<address>:<controlport> deploy <calvin script>
