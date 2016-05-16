@@ -153,6 +153,39 @@ Finally, the types of arguments that CalvinScript understands are JSON-like:
 # Appendix A. Formal syntax <a name="appendix_a_formal_syntax"></a>
 
 [1]: #appendix_a_formal_syntax
+
+
+```
+keywords : component, define
+```
+
+N.B. The list of keywords may grow
+
+```
+tokens : COMMENT    (/\*(.|\n)*?\*/)|(\#.*)
+         IDENTIFIER [a-zA-Z][a-zA-Z0-9_]* 
+         STRING     !?".*?"
+         NUMBER     -?\d+(?:\.\d*)?
+         DOCSTRING  """(.|\n)*?"""
+         LPAREN     '('
+         RPAREN     ')'
+         LBRACE     '{'
+         RBRACE     '}'
+         LBRACK     '['
+         RBRACK     ']'
+         DOT        '.'
+         COMMA      ','
+         COLON      ':'
+         GT         '>'
+         EQ         '='
+         RARROW     '->'
+         FALSE      'false' 
+         TRUE       'true'
+         NULL       'null
+```
+
+N.B. Keywords are not allowed as identifiers.
+
 ```
 script         ::= constdefs compdefs opt_program
 
