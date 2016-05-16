@@ -39,6 +39,19 @@ The data flow graph _is_ in all respects the application.
     
     src.out > dst.in
     
+## Literal values on inports
+
+CalvinsScript allows the use of literal values on inports as a convenience. In practice, that means that instead of writing:
+
+    src : std.Constant(data={"foo":1, "bar":2})
+    snk : io.Print()
+    src.token > snk.token
+    
+you can write:
+
+    snk : io.Print()
+    {"foo":1, "bar":2} > snk.token
+
 
 ## Components
 It is possible to group actor instances and connections together in a component. A component behaves just like an actor, and allows for easy reuse and hiding of implementation details as well as an extension mechanism for Calvin.
