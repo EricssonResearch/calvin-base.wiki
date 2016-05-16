@@ -133,7 +133,9 @@ Finally, the types of arguments that CalvinScript understands are JSON-like:
 - string         : double quoted text, e.g. `"foo in the bar"`
 - literal string : string preceded by `!` means no interpretation of escapes, e.g. `!"([a-zA-Z][a-zA-Z0-9_]*\n)"`
 - list           : a bracketed list, e.g. `[1, 2, 3, "foo"]`
-- dictionaries   : a curly bracketed list with key/value pairs, e.g. `{"key":"value", "foo":[1, 2, 3]}`. Keys must be strings. 
+- dictionaries   : a curly bracketed list with key/value pairs, e.g. `{"key":"value", "foo":[1, 2, 3]}`. Keys must be strings.
+- boolean        : `true` or `false`
+- null           : `null`
 
 # Appendix A. Formal syntax <a name="appendix_a_formal_syntax"></a>
 
