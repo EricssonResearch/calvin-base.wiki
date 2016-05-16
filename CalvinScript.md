@@ -214,7 +214,6 @@ identifiers    ::=
 
 qualified_name ::= qualified_name DOT IDENTIFIER
                  | IDENTIFIER
-
 ```
 
  
