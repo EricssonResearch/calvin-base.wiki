@@ -4,7 +4,7 @@ similarity to CAL actors, if one is familiar with them.
 
 ### An actor
 
-The following is an example of an actor. In this case, the only function is to pass any token recived
+The following is an example of an actor. In this case, the only function is to pass any token received
 on the inport to the outport, optionally printing it to standard out.
 
 ```python
