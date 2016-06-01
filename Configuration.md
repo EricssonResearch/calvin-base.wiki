@@ -93,13 +93,17 @@ A remote Calvin runtime can be used as an storage proxy by specifying the uri in
 
 # Overriding configs temporarily
  
-Sometimes, e.g. when debugging, it is useful to override the normal config setup and there are two independent ways of doing so: 
+Sometimes, e.g. when debugging, it is useful to override the normal config setup and there are three independent ways of doing so: 
 
-1. If the environment variable `CALVIN_CONFIG_PATH` is set, it will be taken as a path to the **ONLY**
-    configuration file, overriding even built-ins.
+1. The environment variable `CALVIN_CONFIG_PATH` can be set to a colon-separated list of paths that
+    will be searched after the default directories (1) through (4) above.
 
-2. Using _wildcard environment variables_ on the form `CALVIN_<SECTION>_<OPTION>` overrides
-    options read from defaults or config files. `<SECTION>` must be one of `GLOBAL`, `TESTING`, or `DEVELOPER`,
+2. In order to _completely bypass_ the standard config paths, the environment variable `CALVIN_CONFIG`
+    can be set to point to a `config file` that will be taken as the **only** configuration file,
+    disregarding even the built-in settings.
+
+3. Using _wildcard environment variables_ on the form `CALVIN_<SECTION>_<OPTION>` overrides
+    options read from defaults or config files. `<SECTION>` must be one of `GLOBAL`, `TESTING`, `DEVELOPER`, or `ARGUMENT`,
     e.g. `CALVIN_TESTING_UNITTEST_LOOPS=42`
 
 ## Getting configuration information
