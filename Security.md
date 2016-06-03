@@ -126,11 +126,11 @@ The user and groups database utilized for authentication by the authentication s
 
 Fetch users database:
 
-    curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://localhost:5001/authentication/users_db
+    curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://localhost:5030/authentication/users_db
     
 Write a new set of users to the data base file:
 
-    curl -X PUT -H "Content-Type: application/json" -d '{"users_db":[{"username":"user1","attributes":{"age":"11","last_name":"Andersson","first_name":"Anders","address": "Sabelgranden 7"},"password":"pass1"},{"username":"user2","attributes":{"age":"22","last_name":"Beritsdotter","first_name":"Berit","groups":["admin", "Ericsson Lund"],"address": "Sabelgranden 7"},"password":"pass2"}]}' -i http://localhost:5003/authentication/users_db
+    curl -X PUT -H "Content-Type: application/json" -d '{"users_db":[{"username":"user1","attributes":{"age":"11","last_name":"Andersson","first_name":"Anders","address": "Sabelgranden 7"},"password":"pass1"},{"username":"user2","attributes":{"age":"22","last_name":"Beritsdotter","first_name":"Berit","groups":["admin", "Ericsson Lund"],"address": "Sabelgranden 7"},"password":"pass2"}]}' -i http://localhost:5030/authentication/users_db
     
 ### Authorization 
 
