@@ -1,13 +1,23 @@
 ## Security in Calvin
 
-### Supported features (some of them currently only on develop)
+### Supported features
 
 1. Signature verification of applications (of pre-compiled code)
 2. Signature verification of actors (of pre-compiled code)
 3. Authentication of users using either local file or a RADIUS server
 4. Runtime authorization of applications and actors using attribute-based access control
 5. Access control post-instantiation of actor
-6. Certificate authentication of Distributed Hash Table (DHT) nodes, used as common storage
+6. Certificate authentication of Distributed Hash Table (DHT) nodes, used as common storage (TODO: add information about this)
+
+### Missing features
+
+1. Identity management when migrating an actor
+2. Actor sandboxing
+3. Transport layer security
+4. Proxy storage authentication
+5. REST control interface authentication
+6. Check actor type at target runtime in smart migration
+7. Encrypt JSON Web Token
 
 ### Security configuration
 
@@ -23,7 +33,7 @@ Example:
                 "comment": "Security settings with access control enabled",
                 "authentication": {
                     "procedure": "local",
-                    "local_users_database_path":"/home/enintos/.calvin/security/identity_provider/users.json"
+                    "identity_provider_path": "~/.calvin/security/identity_provider"
                 },
                 "authorization": {
                     "procedure": "external",
@@ -31,7 +41,7 @@ Example:
                 }
             },
             "certificate_conf": "/home/enintos/.calvin/security/test/openssl.conf",
-            "certificate_domain": "test"
+            "certificate_domain": "testdomain"
         }
     }
 
@@ -41,53 +51,87 @@ Details for the `security_conf` section:
 
 * `signature_trust_store` -- the location of all trusted certificates (chains of certificates are not supported) that are allowed when verifying signatures for applications/actors. Default value: `~/.calvin/security/trustStore/`.
 * `authentication` -- configuration of user authentication.
-    * `procedure` -- authentication procedure, currently `local` and `radius` are supported.
-        * `local` means that local authentication is used, i.e. usernames, passwords and subject attributes are stored in a .json file in the `local_users_database_path`.
+    * `procedure` -- authentication procedure, currently `local`, `external`, and `radius` are supported.
+        * `local` means that local authentication is used, i.e. usernames, passwords and subject attributes are stored in the file `users.json` in the `identity_provider_path` directory on the same machine as the runtime..
+        * `external` means that another runtime acts as authentication server and performs the authentication on behalf of this runtime.
         * `radius` means using requests to a RADIUS server, which verifies username/password and replies with subject attributes.
-    * `local_users_database_path` -- Only used when procedure is `local`. The path to the .json file with usernames, passwords and subject attributes.
+    * `identity_provider_path` -- Only used when procedure is `local`. The path to the directory with the JSON file containing usernames, passwords and subject attributes.
+    * `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authentication server.
     * `server_ip` -- Only used when procedure is `radius`. The IP address of the RADIUS server.
     * `secret` -- Only used when procedure is `radius`. The shared secret between the RADIUS client and the RADIUS server.
 * `authorization` -- configuration of authorization (attribute-based access control).
     * `procedure` -- authorization procedure, currently `local` and `external` are supported. 
-        * `local` means that local authorization is used, i.e. policies are stored in .json files in the `policy_storage_path` directory on the same machine as the runtime. 
-        * `external` means that external authorization is used, i.e. another runtime act as authorization server.
+        * `local` means that local authorization is used, i.e. policies are stored in JSON files in the `policy_storage_path` directory on the same machine as the runtime. 
+        * `external` means that another runtime act as authorization server and performs the authorization on behalf of this runtime.
     * `policy_storage_path` -- Only used when procedure is `local`. The directory where the policy files are stored. Default value: `~/.calvin/security/policies`.
     * `policy_combining` -- Only used when procedure is `local`. Default value: `permit_overrides`.
         * `permit_overrides` means that if multiple policies match the request and at least one of them returns *permit*, the access decision will be *permit*.
         * `deny_overrides` means that if multiple policies match the request and at least one of them returns *deny*, the access decision will be *deny*.
-    * `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accept authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
+    * `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accepts authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
     * `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authorization server.
 
 ### Authentication
 
 Before an application is started, the user is authenticated. If the authentication is successful, subject attributes (e.g. first name and last name) will be returned and included in future authorization requests.
 
-Example file for usernames/passwords and subject attributes when local authentication is used:
+The subject attributes as well as password are stored in the users_db.json file, default location is ~/.security/identity_provider/users_db.json. Similarly, a groups file is by default stored at ~/.security/identity_provider/groups_db.json. Below is the content of an example file for usernames/passwords and subject attributes :
 
-    [
-        {
-            "username": "user1", 
-            "password": "pass1",
-            "attributes": {
-                "first_name": "Tomas",
-                "last_name": "Nilsson",
-                "age": "24"
+    {
+        	"users_db": [
+            {
+                "username": "user1",
+               	"attributes": {
+                    "age": "11", 
+                    "last_name": "Andersson", 
+                    "first_name": "Anders", 
+                    "address": "Sabelgranden 7"
+                }, 
+                "password": "$pbkdf2-sha256$200000$FAKg1BqDkNI6J2QsRUip1Q$2DfZLQd5WWTQd6808vKGBbmsuX32LzptdYEoEMcpsOU"
+            },{
+                "username": "user2", 
+                "attributes": {
+                    "age": "22", 
+                    "last_name": "Beritsdotter", 
+                    "first_name": "Berit", 
+                    "groups": ["admin", "Ericsson Lund"], 
+                    "address": "Sabelgranden 7"
+                }, 
+                "password": "$pbkdf2-sha256$200000$ZQxByDkHQChF6J0zxvi/1w$xBpJQ4IctZ0gx9FiuIV3LrOqpas/7NwJjBSl1K2rgJ8"
             }
+        ]
+    }
+
+And a groups file may look like:
+
+    {
+        "admin": {
+            "organization": "Ericsson",
+            "organizationalUnit":"IT deparment"
         },
-        {
-            "username": "user2", 
-            "password": "pass2",
-            "attributes": {
-                "first_name": "Carl",
-                "last_name": "Carlsson",
-                "age": "33"
-            }
-    ]
+        "Ericsson Lund": { 
+            "organization": "Ericsson1",
+            "location": "Lund",
+            "address": "Mobilvagen 1"
+        }
+    }
+    
+As of current, the only means to add a user into the database is via the REST interface as described in [Authentication database management](#db_management). This is due to the usage of storing PBKDF2 derived hash of the password instead of the password itself. Note that if you derive the password string appropriatly offline there is nothing preventing you from doing direct updates to the users_db.json file
 
-The credentials are supplied when deploying an application:
+The credentials are supplied when deploying an application (credentials for multiple domains may be supplied):
 
-    $ cscontrol http://localhost:5030 deploy calvin/examples/sample-scripts/test1.calvin --credentials '{"user": "user1", "password": "pass1"}'
+    $ cscontrol http://localhost:5030 deploy calvin/examples/sample-scripts/test1.calvin --credentials '{"testdomain":{"user": "user1", "password": "pass1"}}'
+    
+#### Authentication database management <a name="db_management"></a>
+The user and groups database utilized for authentication by the authentication server is managed via a REST interface. The support is rather limited currently, there is no support for adding a single user, the entire file need to be updated.
 
+Fetch users database:
+
+    curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://localhost:5001/authentication/users_db
+    
+Write a new set of users to the data base file:
+
+    curl -X PUT -H "Content-Type: application/json" -d '{"users_db":[{"username":"user1","attributes":{"age":"11","last_name":"Andersson","first_name":"Anders","address": "Sabelgranden 7"},"password":"pass1"},{"username":"user2","attributes":{"age":"22","last_name":"Beritsdotter","first_name":"Berit","groups":["admin", "Ericsson Lund"],"address": "Sabelgranden 7"},"password":"pass2"}]}' -i http://localhost:5003/authentication/users_db
+    
 ### Authorization 
 
 After the authentication, the application signature is verified and an authorization request is sent if the verification is successful. Similarly, the actor signature is verified before an actor is instantiated and an authorization request is sent after a successful verification. The authorization request includes authenticated subject attributes (e.g. `first_name`, `last_name`, `application_signer`/`actor_signer`) and the id of the runtime. For actor authorization requests, a list of [required runtime functionality](https://github.com/EricssonResearch/calvin-base/wiki/Capabilities-&-Requirements) is also included in the request. 
@@ -123,9 +167,9 @@ Runtime registration example (information sent to the authorization server):
         "address.country": "SE"
     }
 
-Policies are used to return an access decision for the authorization request. Possible decisions are *permit*, *deny*, *indeterminate*, *not_applicable*. If the policy for example denies access to any of the actor requirements, the actor will not be allowed to execute on that particular runtime. It will instead be migrated to another runtime or stay as a shadow actor until a runtime suitable for migration is found. 
+Policies are used to return an access decision for the authorization request. Possible decisions are *permit*, *deny*, *indeterminate*, *not_applicable*. If the policy for example denies access to any of the actor requirements, the actor will not be allowed to execute on that particular runtime. It may instead be migrated to another runtime or stay as a shadow actor until a runtime suitable for migration is found. 
 
-A policy matches the request if the request attributes match the attributes in the `target` section of the policy. The attribute values in the policy target can include regular expressions or a list of many alternative values (see policy example below). Policies without target match all requests. If many policies match the request, the policy decisions are combined according to the `policy_combining` algorithm in the configuration.
+A policy matches the request if the request attributes match the attributes in the `target` section of the policy. The attribute values in the policy target can include regular expressions and a list of many alternative values (see policy example below). Policies without target match all requests. If many policies match the request, the policy decisions are combined according to the `policy_combining` algorithm in the configuration.
 
 A policy has one or many `rules` where the rule `effect` is either `permit` or `deny`. The `rule_combining` value (`permit_overrides` or `deny_overrides`) determines how the rule decisions are combined to get a policy decision. 
 
@@ -145,14 +189,14 @@ Policy example:
 
     {
         "id": "policy1",
-        "description": "Security policy for user Tomas or Gustav 
-                        Nilsson with actor signed by signer.",
+        "description": "Security policy for user 'Tomas' or 'Gustav' 
+                        'Nilsson' with actor signed by 'Ericsson'.",
         "rule_combining": "permit_overrides",
         "target": {
             "subject": {
                 "first_name": ["Tomas", "Gustav"],
                 "last_name": "Nilsson",
-                "actor_signer": "signer"
+                "actor_signer": "Ericsson"
             }
         },
         "rules": [
