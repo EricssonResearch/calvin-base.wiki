@@ -181,7 +181,7 @@ Obviously replacing `<ip_addr>` with e.g. your local machine's ip addr.
 
 Then deploy the application, assuming the above listed script and json files are in your current directory:
 
-    cscontrol calvinip://<ip-addr>:5001 deploy --reqs myapp.deployjson myapp.calvin
+    cscontrol http://<ip-addr>:5001 deploy --reqs myapp.deployjson myapp.calvin
 
 (Replacing `<ip_addr>` with e.g. your local machine's ip addr.)
 Now the application is first built-up on the `testNode1`-node and then the actors are migrated according to the requirements:`src` to `testNode2`, 
