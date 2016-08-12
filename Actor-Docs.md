@@ -5,7 +5,7 @@ Online documentation for actors included in the latest release.
 
 ### Modules:
 
-[exception][module_exception]
+[[exception|module_exception]]
 : This module provides actors related to exception handling.
 
 [io][module_io]
