@@ -2,22 +2,22 @@
 
 ### Supported features
 
-1. Signature verification of applications (of pre-compiled code)
-2. Signature verification of actors (of pre-compiled code)
-3. Authentication of users using either local file or a RADIUS server
-4. Runtime authorization of applications and actors using attribute-based access control
-5. Access control post-instantiation of actor
-6. Certificate authentication of Distributed Hash Table (DHT) nodes, used as common storage (TODO: add information about this)
++ Signature verification of applications (of pre-compiled code)
++ Signature verification of actors (of pre-compiled code)
++ Authentication of users using either local file or a RADIUS server
++ Runtime authorization of applications and actors using attribute-based access control
++ Access control post-instantiation of actor
++ Certificate authentication of Distributed Hash Table (DHT) nodes, used as common storage (TODO: add information about this)
++ TLS for transport security for runtime-to-runtime communication as well as for the control interface
 
 ### Missing features
 
-1. Identity management when migrating an actor
-2. Actor sandboxing
-3. Transport layer security
-4. Proxy storage authentication
-5. REST control interface authentication
-6. Check actor type at target runtime in smart migration
-7. Encrypt JSON Web Token
++ Identity management when migrating an actor
++ Actor sandboxing
++ Proxy storage authentication
++ REST control interface authentication
++ Check actor type at target runtime in smart migration
++ Encrypt JSON Web Token
 
 ### Security configuration
 
@@ -74,7 +74,7 @@ Details for the `security_conf` section:
 
 Before an application is started, the user is authenticated. If the authentication is successful, subject attributes (e.g. first name and last name) will be returned and included in future authorization requests.
 
-The subject attributes as well as password are stored in the users_db.json file, default location is ~/.security/identity_provider/users_db.json. Similarly, a groups file is by default stored at ~/.security/identity_provider/groups_db.json. Below is the content of an example file for usernames/passwords and subject attributes :
+The subject attributes as well as password are stored in the users_db.json file, default location is ~/.security/identity_provider/users.json. Similarly, a groups file is by default stored at ~/.security/identity_provider/groups.json. Below is the content of an example file for usernames/passwords and subject attributes :
 
     {
         	"users_db": [
@@ -267,6 +267,7 @@ The authorization will only work if both the authorization server runtime and th
 
 The [Calvin Control API](https://github.com/EricssonResearch/calvin-base/wiki/Calvin-Control-API) can be used for policy management (create, update, delete policies, etc.).
 
+Note that the the Controle API requires that the policies are named according ot the format `POLICY_<hash value>.json`, e.g., `POLICY_60b75549-ee00-4ff4-9c02-223853120b95.json`.
 
 ### Signing applications and actors
 
@@ -281,3 +282,24 @@ Sign the application (.calvin file) or actor (.py file):
     $ csmanage sign --org "signerOrganization" --file "path/file.calvin"
 
 A signature file is created with the name `filename.sign.<cert-hash>` in the same directory as the file that was signed. The certificate hash is used to find the correct certificate in the truststore folder (`signature_trust_store` in the configuration, see above), where the certificate name is `<cert-hash>.0`.
+
+###Transport Layer Security###
+(Only supported on the develop branch)
+
+Currently the only transport layer security that is supported is TLS (note that the authentication and authorization frameworks do additionally use object security for tranported objects, currently only integrity protection is used). TLS can be enabled independently on the runtime-to-runtime interface repsectively for the control interface. TLS for runtime-to-runtime communication can be enabled by including the following flag in a calvin configurations file:
+    {
+        "security": {
+            "runtime_to_runtime_security": "tls"
+        }
+    }
+Similarly, TLS for the control interface can be enabled by including the following flag in a calvin configurations file:
+    {
+        "security": {
+            "control_interface_security": "tls"
+        }
+    }
+
+The framework assumes that runtime certificates credentials have been created and a certificate has been created by a Certificate Authority, the same certificates are used for transport security as for the secure DHT implementation. All runtimes on the same device share truststore for trusted CAs, currently only on CA is supported. The truststore can be found at `<path to security_dir>/runtimes/truststore_for_transport/`.
+
+Runtime certificates contain both the hostname and the calvin node name in the subjectAltNames section of X509 certificates. The python request package used by the test framework will require that the hostname of the node matches the certificate. Twisted is more flexible, and allows us to during normal operation instead match the certificate towards the node name.
+ 
