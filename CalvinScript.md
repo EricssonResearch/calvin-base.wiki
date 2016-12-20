@@ -1,7 +1,7 @@
 # CalvinScript syntax
 For a formal definition, see [Appendix A][1]
 
-Basically, an application consists of _actor instances_ and _connections_ between the ports of the actor instances, forming a data flow graph. To allow reuse and clean scripts, it is also possible to define _components_.
+Basically, an application consists of _actor instances_ and _connections_ between the ports of the actor instances, forming a data flow graph. To allow reuse and clean scripts, it is also possible to define _components_. An application script can also contain _port properties_ and deployment _rules_.
 
 ## Data flow graph
 The data flow graph _is_ in all respects the application.
@@ -138,6 +138,50 @@ Components that are generally useful can be installed in the ActorStore under a 
     
 
 Documentation for installed components will be available in the DocStore, and the description will be extracted from the docstring (triple-quoted string following the opening curly brace). The documentation for the input and output ports will be automatically derived from the "real" ports of the actors in the component definition.
+
+## Deployment definitions
+The deployment definitions defines port connection properties and rules for placement and scaling.
+
+### Port properties
+Port properties can for example be used to define that a port should deliver or collect tokens according to a specific model among its connected peers' ports. See page TODO:PortProperties for details.
+
+    src.token[in/out](routing="balanced")
+    ^   ^    ^          ^      ^
+    |   |    |          |      |
+    |   |    |          |      +-- property value 
+    |   |    |          +--------- property identifier     
+    |   |    +-------------------- optional specify [in] or [out] to handle ambiguity on ports with same name
+    |   +------------------------- port name
+    +----------------------------- actor instance name (i.e. variable)
+    
+### Deployment and scaling rules [alpha-level]
+Deployment rules can be defined in the script, currently the support is limited and the error handling is insufficient.
+A simple rule can be defined as follows:
+
+    rule myrule: node_attr_match(index=["node_name", {"organization": "com.ericsson"}])
+    ^    ^       ^               ^     ^
+    |    |       |               |     |
+    |    |       |               |     +-- argument 
+    |    |       |               +-------- argument identifier     
+    |    |       +------------------------ requirement expression on placement or scaling
+    |    +-------------------------------- rule name
+    +------------------------------------- rule keyword
+    
+Rules can also be combined by several previously defined rules and requirement expressions using the `&` operator for intersection. The `~` operator can be used in front of a requirement expression to obtain the inverted sub-set (this should be used very limited since not well tested and could lead to a large set). A rule with `|` operation between requirement expressions forms a union set. The resulting rule can then be combined in other rules and maintain the union grouping.
+
+See TODO:RequirementExpressions page for details on which requirement expressions that are available.
+
+### Apply rules on actors [alpha-level]
+The rules defined can then be applied to actors and components, currently all top-level and only top-level actors and components need to have rules applied once.
+
+    apply src, snk: myrule <& other rule or requirement expression>
+    ^     ^         ^       ^
+    |     |         |       |
+    |     |         |       +------- optional rules and requirement expressions
+    |     |         +--------------- rule and requirement expressions
+    |     +------------------------- actor instance name(s)
+    +------------------------------- apply keyword
+
 
 ## CalvinScript argument types
 Finally, the types of arguments that CalvinScript understands are JSON-like:
