@@ -143,7 +143,7 @@ Documentation for installed components will be available in the DocStore, and th
 The deployment definitions defines port connection properties and rules for placement and scaling.
 
 ### Port properties
-Port properties can for example be used to define that a port should deliver or collect tokens according to a specific model among its connected peers' ports. See page TODO:PortProperties for details.
+Port properties can for example be used to define that a port should deliver or collect tokens according to a specific model among its connected peers' ports. See page [[Port Properties]] for details.
 
     src.token[in/out](routing="balanced")
     ^   ^    ^          ^      ^
