@@ -196,9 +196,9 @@ Here we list a few requirement expressions that can be used in Calvinscripts to 
 ## Placement
 To match runtime attributes for placement these corresponds to the requirements expressions listed in previous section.
 
-   node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "first"}])
-   all_nodes()
-   etc
+    node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "first"}])
+    all_nodes()
+    etc
 
 ## Scaling [alpha support]
 The actors may also be replicated according to requirement expressions. Two main classes exist performance scaling that will scale to not stall upstream actors and device coverage scaling that will scale to any matching devices. When scaling it is important to use port properties on upstream, downstream and replicating actor ports. This is to allow tokens to be distributed balanced between replicas or collecting resulting tokens from all of them.
