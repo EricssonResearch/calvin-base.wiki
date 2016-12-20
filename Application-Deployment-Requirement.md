@@ -1,4 +1,3 @@
-
 # Calvin Node Attributes
 Command line tool csruntime take the node attribute data in JSON coded form, either on the line or as a file.
 
@@ -67,7 +66,7 @@ prefix search to find nodes based only on the included higher level keys.
 
 We want to extend the list of `indexed_public` formalized index keys as they are needed, and the `user_extra` is to be used scarcely.
 
-# Application Deployment Requirements
+# Application Deployment Requirements (separate json-file)
 A Calvin application (a calvin script) can have a corresponding deployment requirement specification. Currently there is no parser/compiler for the deployment script, thus the requirements have to be specified in a somewhat cumbersome JSON format. The requirements can be passed in as a file using the `cscontrol`
 command line and the `--reqs` option:
 
@@ -127,7 +126,7 @@ or specifying either of two specific nodes. Such a rule looks as follows:
 As can be seen this rules does not have `kwargs` but instead have `requirements`. For consistency, it still has the 
 `type`-field but it only makes sense to use "+". The `requirements` take a list of matching rules `op`-field and the `kwargs`-field.
 
-# An Example
+## An Example
 
 Here we show a short example which assumes you are working with a calvin script `myapp.calvin`:
 
@@ -190,3 +189,56 @@ Now the application is first built-up on the `testNode1`-node and then the actor
 For this to work the runtime storage has to be up and running. At times, it takes a while for the distributed hash table (DHT) to connect the nodes,
 hence potentially you need to wait a second or two between starting the nodes and deploying the application. Also note that the ip-addresses used
 above don't need to be the same as long as the DHT nodes can find each other, i.e. currently broadcast over ip can be sent and heard.
+
+# Application Deployment Requirements (in Calvinscripts)
+Here we list a few requirement expressions that can be used in Calvinscripts to control actor placements and scaling.
+
+## Placement
+To match runtime attributes for placement these corresponds to the requirements expressions listed in previous section.
+
+   node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "first"}])
+   all_nodes()
+   etc
+
+## Scaling
+The actors may also be replicated according to requirement expressions. Two main classes exist performance scaling that will scale to not stall upstream actors and device coverage scaling that will scale to any matching devices. When scaling it is important to use port properties on upstream, downstream and replicating actor ports. This is to allow tokens to be distributed balanced between replicas or collecting resulting tokens from all of them.
+
+### Performance scaling
+For performance scaling the runtime holding the origin (master) actor will measure how often upstream tokens can't be received due to queues being full. When this happens often enough the runtime will replicate the actor, or vise versa dereplicate the last replica.
+
+    performance_scaling(max=<upper limit>, alone=<true/false>)
+
+* `max` sets an upper limit on the number of replicas that can be created simultaneously.
+* `alone` decides if replicas should only be placed on runtimes with or without other replicas of the same actor.
+
+Any upstream actors should use a port property `routing="balanced"` to make sure that the tokens are delivered to available replicas. Any downstream actors should use a port property that collect tokens from several ports, e.g. `routing="collect-tagged"`.
+
+### Device scaling
+For device scaling the runtime holding the origin (master) actor will periodically check if placement requirement expression match new runtimes, in which case a replica is created on that runtime. Hence, device scaling is best combined with a placement requirement expression but sometimes the actor _requires_ attribute is enough to achieve a wanted operation.
+
+    device_scaling(max=<upper limit>)
+
+* `max` sets an upper limit on the number of replicas that can be created simultaneously.
+
+Any upstream actors could use a port property `routing="balanced"` or `routing="random"` to not deliver all tokens to all replicas. Any downstream actors should use a port property that collect tokens from several ports, e.g. `routing="collect-tagged"`.
+
+### Example
+
+    sensor     : std.CountTimer(sleep=0.01)
+    analyze    : std.Burn(duration=0.03)
+    accumelate : std.Identity()
+    show       : io.StandardOut(store_tokens=1, quiet=1)
+    sensor.integer(routing="balanced")
+    accumelate.token[in](routing="collect-unordered")
+    analyze.token[in](routing="collect-tagged")
+    sensor.integer > analyze.token
+    analyze.token > accumelate.token
+    accumelate.token > show.token
+    
+    rule first: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "first"}])
+    rule rest: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "rest"}]) & performance_scaling(max=20, alone=true)
+    rule device: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "device"}]) & device_scaling(max=20)
+    apply show, accumelate: first 
+    apply sensor: device 
+    apply analyze: rest 
+
