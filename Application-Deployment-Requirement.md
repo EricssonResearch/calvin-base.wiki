@@ -200,7 +200,7 @@ To match runtime attributes for placement these corresponds to the requirements 
    all_nodes()
    etc
 
-## Scaling
+## Scaling [alpha support]
 The actors may also be replicated according to requirement expressions. Two main classes exist performance scaling that will scale to not stall upstream actors and device coverage scaling that will scale to any matching devices. When scaling it is important to use port properties on upstream, downstream and replicating actor ports. This is to allow tokens to be distributed balanced between replicas or collecting resulting tokens from all of them.
 
 ### Performance scaling
