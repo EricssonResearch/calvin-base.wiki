@@ -222,7 +222,7 @@ For device scaling the runtime holding the origin (master) actor will periodical
 
 Any upstream actors could use a port property `routing="balanced"` or `routing="random"` to not deliver all tokens to all replicas. Any downstream actors should use a port property that collect tokens from several ports, e.g. `routing="collect-tagged"`.
 
-### Example
+## Example
 
     sensor     : std.CountTimer(sleep=0.01)
     analyze    : std.Burn(duration=0.03)
