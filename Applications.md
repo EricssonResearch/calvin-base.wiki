@@ -214,5 +214,5 @@ In the case of fan-out, the input ports may be stated in a comma separated list:
     42 > print.token, send.token
 
 
-[1]: PortDocs
+[1]: Port-Properties
 [2]: Application-Deployment-Requirement
