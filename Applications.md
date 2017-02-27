@@ -94,6 +94,8 @@ Together, the actor instances and connections between their ports define the app
 
 These are advanced concepts that are described in the [port properties][1] and [deployment][2] sections.
 
+In general, port properties should _not_ be set explicitly in a CalvinScript, but hidden in actors with well defined port properties, see the example below.
+
 By default, an output port can be connected to many input ports (fan-out), but multiple connections to input ports (fan-in) is not allowed. Some actors have non-defualt port settings, e.g. the `std.Collect` or `json.CollectDict` actors. When a port property deviates from the default behaviour, it is stated in the documentation for that actor, e.g.:
 
     Actor: std.Collect()
