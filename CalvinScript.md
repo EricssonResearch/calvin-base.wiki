@@ -205,13 +205,14 @@ Components that are generally useful can be installed in the ActorStore under a 
 
 [Documentation][7] for installed components will be available in the DocStore, and the description will be extracted from the docstring (triple-quoted string following the opening curly brace). The documentation for the input and output ports will be automatically derived from the "real" ports of the actors in the component definition.
 
-## Deployment definitions
+## Deployment definitions [alpha-version]
+
+_Deployment definitions is a feature in early development, and consequently the support is limited and the error handling is insufficient. In particular, the way that requirement are expressed is subject to change._
 
 The deployment definitions expresses rules for actor placement, replication, and scaling. While it is possible to keep all the rules with the script, only rules related to application behaviour should be kept in the script, and the rules pertaining to a specific deployment should be kept in a separate DeployScript file. In that way, the application can easily be reused in different deployments without change.
 
-### Deployment rules [alpha version]
+### Deployment rules
 
-_Deployment rules is a feature in early development, and consequently the support is limited and the error handling is insufficient. In particular, the way that requirement are expressed is subject to change._
 
 A simple rule can be defined as follows:
 
@@ -248,7 +249,7 @@ If rules are shared by a number of actors, it is convenient to define groups of 
     |     +---------------------- name of group
     +---------------------------- group keyword
 
-### Applying rules [alpha]
+### Applying rules
 
 The rules defined can be applied to actor and component instances or groups.
 
