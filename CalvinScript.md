@@ -224,9 +224,18 @@ A simple rule can be defined as follows:
     |    +-------------------------------- rule name
     +------------------------------------- rule keyword
 
-Rules can also be expressed as a combination of previously defined rules and requirement expressions using the `&` (and) and `|` (or) operators for intersection and union, respectively. The `~` (not) operator can be used in front of a requirement expression to obtain the inverted sub-set (this should be used with care). The resulting rule can then be combined in other rules and maintain the union grouping.
+Rules can also be expressed as a combination of previously defined rules and [requirement expressions](#requirement_expressions) using the `&` (and) and `|` (or) operators for intersection and union, respectively. The `~` (not) operator can be used in front of a requirement expression to obtain the inverted sub-set (this should be used with care). The resulting rule can then be combined in other rules and maintain the union grouping.
 
-See [RequirementExpressions](#) for details on available requirement expressions.
+### Requirement Expressions <a name="requirement_expressions"></a>
+
+The requirement expression types currently available are:
+
+  - `all_nodes()`    : The set of every runtime that we are allowed to access.
+  - `current_node()` : The runtime the rule is evaluated on.
+  - `device_scaling()` : Activate replication. Optional args `max` and `min` number of instances.
+  - `performance_scaling()` : Activate parallelization. Optional args `max` and `min` number of instances.
+  - `node_attr_match()` : The set of runtimes matching the mandatory `index` argument, which should be an attribute specification.
+
 
 ### Defining groups
 
