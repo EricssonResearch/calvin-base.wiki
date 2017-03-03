@@ -1,36 +1,60 @@
 ## Writing Actors in Python
-A new actor can be developed easily by inheriting from the `Actor` class, which holds
-similarity to CAL actors, if one is familiar with them.
+
+New actors are developed by inheriting from the `Actor` class.
 
 ### An actor
 
-The following is an example of an actor. In this case, the only function is to pass any token received
-on the inport to the outport, optionally printing it to standard out.
+The following is an example of an actor. What it does is quite straightforward. It takes two parameters, `tick`
+ and `data`, and when it is executing, it produces the given data on its outport every tick seconds (note that tick is not necessarily an integer.)
 
 ```python
-    from calvin.actor.actor import Actor, ActionResult, manage, condition
+from calvin.actor.actor import Actor, manage, condition, stateguard
 
-    class Identity(Actor):
-        """
-        forward a token unchanged
-        Inputs:
-          token : a token
-        Outputs:
-          token : the same token
-        """
-        @manage(['dump'])
-        def init(self, dump = False):
-            self.dump = dump
+class Trigger(Actor):
+    """
+    Pass on given _data_ every _tick_ seconds
+    Outputs:
+        data: given data
+    """
 
-        def log(self, data) :
-            print "%s<%s>: %s" % (self.__class__.__name__, self.id, data)
+    @manage(['tick', 'data', 'started'])
+    def init(self, tick, data):
+        self.tick = tick
+        self.data = data
+        self.timer = None
+        self.started = False
+        self.setup()
 
-        @condition(['token'], ['token'])
-        def donothing(self, input):
-            if self.dump : self.log(input)
-            return ActionResult(tokens_consumed=1, tokens_produced=1, production=( input, ))
+    def setup(self):
+        self.use('calvinsys.events.timer', shorthand='timer')
 
-        action_priority = ( donothing, )
+    def start(self):
+        self.timer = self['timer'].repeat(self.tick)
+        self.started = True
+
+    def will_migrate(self):
+        if self.timer:
+            self.timer.cancel()
+
+    def did_migrate(self):
+        self.setup()
+        if self.started:
+            self.start()
+
+    @stateguard(lambda self: not self.started)
+    @condition([], ['data'])
+    def start_timer(self):
+        self.start()
+        return (self.data, )
+
+    @stateguard(lambda self: self.timer and self.timer.triggered)
+    @condition([], ['data'])
+    def trigger(self):
+        self.timer.ack()
+        return (self.data, )
+
+    action_priority = (start_timer, trigger)
+    requires = ['calvinsys.events.timer']
 ```
 
 #### Actor breakdown
@@ -38,33 +62,29 @@ on the inport to the outport, optionally printing it to standard out.
 The first lines import the necessary parts of the Actor module.
 
 ```python
-    from calvin.actor.actor import Actor, ActionResult, manage, condition
+    from calvin.actor.actor import Actor, manage, condition, stateguard
 ```
 
-Here, `Actor` is the base class of all actors and should always be included.
-`ActionResult` is how an action reports its result to the runtime, including
-how many tokens where consumed, many where produced, and of course what those
-produced were.
+Here, `Actor` is the base class of all actors and should always be included, while `manage`, `condition` and `stateguard` are python-decorators to simplify development. Note that as of Calvin version 0.7, `stateguard` replaces `guard` and is used somewhat differently (see below.)
 
 ##### Actor decorators
 
-To simplify development of actors, there are three decorators that can be imported from the `calvin.actor.actor`module: `@manage`, `@condition`, and `@guard`. Use of `@manage` and `@condition` is in fact mandatory, while use of `@guard` is optional.
+Every actor will use `@manage` and `@condition`, while `@stateguard` is optional.
 
 The `@manage` decorator is used to inform the runtime which attributes of the
 actor should be automatically managed when migrating, and the `@condition`
-decorator specifies how many tokens are needed on in-ports and how much space
-is required on out-ports before an action can fire. The `condition` decorator also
+decorator specifies which ports are expected to have tokens available (for in-ports) and space available for tokens (for out-ports) in order for an action to fire. The `condition` decorator also
 serves the dual purpose of specifying that the decorated function actually is an action.
-Finally, the optional `@guard` decorator, which may only appear _after_ the `@condition` decorator,
-can inspect the data available for the action and decide wether or not to allow the action to run.
+Finally, the `@stateguard` decorator, which must appear _before_ the `@condition` decorator,
+decides whether or not to allow the action to run based in the internal state of the actor (as the name implies.)
 
 
 **`@manage`**
 
 This decorator should be used with the `init` method of the actor to inform the system of which actor attributes  (i.e. actor state) should be serialized on migration.
  
-```
-Usage:
+Usage: 
+```python
     @manage()                     # Manage every instance variable known upon completion of init
     @manage(include = [])         # Manage nothing
     @manage(include = [foo, bar]) # Manage self.foo and self.bar only. Equivalent to @manage([foo, bar])
@@ -75,6 +95,16 @@ Usage:
     N.B. If include and exclude are both present, exclude will be disregarded.
 ```  
 
+**`@stateguard`**
+
+The stateguard decorator refines the criteria for picking an action. It takes one argument, the actor itself, and should return a boolean value based on evaluating the state of the actor with True meaning the action allowed.
+
+e.g. 
+```python
+    @stateguard(lambda self: not self.started)
+```
+in the above actor.
+
 **`@condition`**
 
 The `@condition` decorator specifies the required input data and necessary output space. Unless both input and output conditions are fulfilled the action cannot be fired.
@@ -84,39 +114,23 @@ Usage:
     @condition(action_input=[], action_output=[])
 ```
 
-Both `action_input` and `action_output` parameters are lists of tuples: (_"portname"_, _#tokens_)
-Optionally, the port specification can be a _"portname"_ only instead of a tuple, meaning _#tokens_ is 1.
-
-**`@guard`**
-
-The decorator guard refines the criteria for picking an action to run by stating a function
-with _the same_ signature as the guarded action, returning a boolean (True if action allowed).
-If the specified function is unbound or is a lambda expression, you must account for 'self',
-e.g. 
-```python
-    @condition(['select', 'false'], ['data'])
-    @guard(lambda self, select, data : select == 0)
-    def false_action(self, select, data):
-        ...
-```
-
-
+Both `action_input` and `action_output` parameters are lists of port names. It is always a single token, or space for a single token for out-ports, that is checked for. This restriction was introduced in Calvin 0.7.
 
 ##### An example actor
 
 An actor should _always_ inherit from the `Actor` base class.
 
 ```python
-    class Identity(Actor):
+    class Trigger(Actor):
 ```
 
 The docstring of the actor defines the ports and their names. _Note:_ This is
-__required__ as it is the only way of defining ports. In this example there is
-one in-port, named `token`, and one out-port, also named `token`. The `Inputs:`
-and `Outputs:` headings are optional if no ports listed under heading. For
+__required__ as it is the only way of defining ports. In this example there are
+no in-ports and one out-port, named `data`, meaning this actor is a source of tokens. The `Inputs:`
+and `Outputs:` headings are optional if no ports are listed under the heading. For
 aesthetical reasons the plural 's' in the headings is optional, as is the
-capitalization of the words. Also optionally document the port after the port
-string. At least a whitespace is required after the portname, but the
+capitalization of the words. It is also optional to add a description of the port after the port
+string. At least a whitespace is required after the name, but the
 convention is to separate port name and port documentation by " : ", i.e.
 `space colon space`. It is a convention to use lowercase letters for ports,
 unless there is good reason not to, e.g. a port taking a URL as input.
@@ -133,61 +147,66 @@ unless there is good reason not to, e.g. a port taking a URL as input.
 
 The `manage` decorator, here used in its simplest form - giving a list of
 attributes to manage. Optionally, it could be written `@manage( include =
-['dump'] )`. If there are a multitude of attributes, all of which should be
+['tick', 'data', 'started] )`. If there are a multitude of attributes, all of which should be
 included, an empty argument list, i.e. `@manage()` will ensure all of them are
 included. It is also possible to only specify which attributes should be
 excluded. See the documentation for `Actor.actor.manage` for further details.
 
 ```python
-        @manage(['dump'])
+    @manage(['tick', 'data', 'started'])
 ```
 
 The `init` method serves the same purpose for actors as `__init__` does for
 python classes, to initialize attributes. This is the first method called
 after an actor is created and has access to all actor specific methods.
-Any attribute which exists after `init` returns can be managed (see above)
+Any attribute which exists after `init` returns can be managed (see above.) _Do not add an `__init__` function to your actor_. 
 
 ```python
-        def init(self, dump = False):
-            self.dump = dump
+    @manage(['tick', 'data', 'started'])
+    def init(self, tick, data):
+        self.tick = tick
+        self.data = data
+        self.timer = None
+        self.started = False
+        self.setup()
 ```
 
-It is of course possible to define and call any number of methods in an actor.
+It is of course possible to define and call any number of methods in an actor as per a normal python class. The `setup` and `start` methods are simply convenience function. While it is not enforced, it is a convention to include a setup function where the requirements (see below) are initialized (i.e. by calling the actor method `use`.)
 
 ```python
-        def log(self, data) :
-            print "%s<%s>: %s" % (self.__class__.__name__, self.id, data)
+    def setup(self):
+        self.use('calvinsys.events.timer', shorthand='timer')
 ```
 
-An action is defined by the `@condition` decorator. In this case, it expects
-one token on the in-port `token`, and one available slot on the out-port, 
-also named `token`. The argument list here is actually a shortened version
-of `@condition( action_input = [ ('token', 1) ], action_output = [ ('token', 1) ]`
-meaning the action has as input one token from in-port 'token' and will produce one
-token on out-port 'token'. See documentation for `Actor.actor.condition`.
+Once this is done, the actor has access to the timer in CalvinSys using `self['timer']`. The `start` method initializes a new timer for use by the actor and sets the state to started.
 
 ```python
-        @condition(['token'], ['token'])
+    def start(self):
+        self.timer = self['timer'].repeat(self.tick)
+        self.started = True
 ```
 
-Omitted in this action is the `guard` decorator. Whereas `condition` only does a superficial
-examination of the ports (number of tokens available on in-ports and space left on out-ports, mainly)
-the `guard` has full access to the tokens and can examine them more thoroughly. For example, it would
-be possible to handle input differently based on type by including a guard
+There are two special methods in this actor: `will_migrate()` and `did_migrate()`. As the names imply, these are called right before the actor is migrated to another runtime, and after the migration has finished. The purpose is to let the actor first wrap things up and clean up after itself before leaving its current runtime, as well as prepare for running on the new runtime once it has arrived. The `Trigger` actor simply cancels its timer before leaving (if it is running), and then sets up a new one before starting up again (if it had started before it was migrated.) 
+
+An action is defined by the `@condition` decorator. This particular actor has no in-ports and one out-port, named `data`. The following states that the action decorated with this condition requires no tokens on the inports, but space left on the outport `data`:
+
 ```python
-    @guard(lambda self, a : isinstance(a, str))
+        @condition([], ['data'])
 ```
-on an action, and it would only be applied when the token on the in-port is a string. The
-guard will always have the same signature as the action.
+
+This actor has two actions, `start_timer` and `trigger`. They have identical conditions, which means that if one of them can fire, then both can. However, which one should actually fire depends on which state the actor is in; if the timer is not running, then it should be started, but this should only be done once, of course, so after it has started, the `trigger` action should be used instead. This is captured by the different stateguards. The `start_timer` action has the stateguard
+
 ```python
-        def donothing(self, input):
-            if self.dump : self.log(input)
+    @stateguard(lambda self: not self.started)
 ```
-The `ActionResult` returns the result of the action to the runtime. Here, one token was consumed,
-one was produced, and the tokens produced is given as a sequence.  
+
+whereas the `trigger` action has the stateguard
 ```python
-            return ActionResult(tokens_consumed=1, tokens_produced=1, production=( input, ))
+    @stateguard(lambda self: self.timer and self.timer.triggered)
 ```
+
+and they are mutually exclusive (although one would have to read the code in order to determine this.)
+
 Finally, `action_priority` determines the priority of the actions, and `requires` lists the runtime properties this actor needs to execute its functionality.
 
 The `action_priority`  is the
@@ -197,8 +216,13 @@ priority to be ready to fire, and thus the sequence will be iterated,
 restarting whenever an action fires, until no action has fired for a full
 iteration.
 ```python
-        action_priority = ( donothing, )
+        action_priority = ( start_timer, trigger )
 ```
 
-Since this actor has no runtime requirements, the `requires` list is omitted. Otherwise, 
-`requires` is a list of strings, each of which should be available on runtime executing the actor. For example, the `FileReader` actor requires `calvinsys.io.filehandler` and, presently, it cannot be instantiated on a runtime where this property is missing.
+The `requires` list of properties (actually CalvinSys modules) which must be available on the runtime for it to be able to execute the actor. It can still exist on the runtime, but it cannot execute. In this case, it is a timer:
+
+```python
+    requires = ['calvinsys.events.timer']
+```
+
+These requirements are used when deploying applications.
