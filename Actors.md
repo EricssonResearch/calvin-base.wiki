@@ -136,13 +136,11 @@ convention is to separate port name and port documentation by " : ", i.e.
 unless there is good reason not to, e.g. a port taking a URL as input.
 
 ```python
-        """
-        forward a token unchanged
-        Inputs:
-          token : a token
-        Outputs:
-          token : the same token
-        """
+    """
+    Pass on given _data_ every _tick_ seconds
+    Outputs:
+        data: given data
+    """
 ```
 
 The `manage` decorator, here used in its simplest form - giving a list of
@@ -228,7 +226,9 @@ The `requires` list of properties (actually CalvinSys modules) which must be ava
 These requirements are used when deploying applications.
 
 # Port Properties 
-This page list the port properties that can be specified in a Calvinscript.
+
+The following port properties can be specified in a Calvinscript. Note that this is not commonly done. 
+
 * `tag`
 * `routing`
 * `queue_length`
