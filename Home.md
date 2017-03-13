@@ -3,12 +3,38 @@
 Here you will find some miscellaneous information on Calvin, how to use it, and possibly why.
 
 ## Using Calvin
-* [Installing Calvin](Installation)
-* [CalvinScript and Applications](Applications)
-* [Actors](Actors)
-* [Tools](Tools)
-* [Editor Support](Editors)
 
-## More information
+1. Start by [Installing Calvin](Installation)
+1. Read up on [CalvinScript and Applications](Applications)
+1. Learn a bit about what [Actors](Actors) are
 
-There is a position paper available where we discuss Calvin, where it comes from and where we think it will be going. The paper, titled *Calvin - Merging Cloud and IoT*, can be found here: <http://www.sciencedirect.com/science/article/pii/S1877050915008595>.
+You should now be ready to have a look at the [Tutorial](MiniTutorial). It is not complete, but it should give you an decent understanding of how Calvin applications work.
+
+## Running Calvin
+
+Now, the following topics should give a deeper understanding of to set up and run a Calvin system.
+
+1. [Configure](Configuration) a Calvin runtime
+1. How to [deployment](Application-Deployment-Requirement) of applications work in Calvin.
+1. The [Calvin Tools](Tools) - compiler, parser, etc.
+1. Understanding [Security](Security) and how configure your Calvin system for it.
+
+## Develop (With) Calvin
+
+There are a couple of pages of particular interest when developing and deploying Calvin applications;
+
+1. The [Actor documentation](Actor-Docs) is a complete list of all actors currently available
+1. The [Control API](Acalvin-Control-API) describes the REST-API used for controlling a Calvin runtime
+1. Finally, the page [CalvinScript](CalvinScript) describes all the fiddly details of the Calvin application script.
+
+
+## Extra Credits
+
+1. Set up you ways of working with [Editor Support](Editors) _(under construction)_.
+1. Read [how to contribute](Pull-Requests-Guide), and do so.
+
+
+## Learn more
+
+Finally, an all-you-can-read buffet of Calvin [publications](Publications) is available for your perusal.
+
