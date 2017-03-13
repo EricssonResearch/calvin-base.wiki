@@ -15,9 +15,9 @@ You should now be ready to have a look at the [Tutorial](MiniTutorial). It is no
 Now, the following topics should give a deeper understanding of to set up and run a Calvin system.
 
 1. [Configure](Configuration) a Calvin runtime
-1. How to [deployment](Application-Deployment-Requirement) of applications work in Calvin.
+1. How [deployment](Application-Deployment-Requirement) of applications work in Calvin.
 1. The [Calvin Tools](Tools) - compiler, parser, etc.
-1. Understanding [Security](Security) and how configure your Calvin system for it.
+1. Understanding [Security](Security) and how to enable it in your Calvin system.
 
 ## Develop (With) Calvin
 
