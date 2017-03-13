@@ -290,20 +290,16 @@
          "group": <group>,
          ...
         }
-```
-- __The type "+" is "and"-ing rules together (actually the intersection of all__
 
-```
     The matching rules are implemented as plug-ins, intended to be extended.
+    The type "+" is "and"-ing rules together (actually the intersection of all
     possible nodes returned by the rules.) The type "-" is explicitly removing
     the nodes returned by this rule from the set of possible nodes. Note that
     only negative rules will result in no possible nodes, i.e. there is no
     implied "all but these."
-```
-- __rules, i.e. alternative matches. This is useful for e.g. alternative__
 
-```
     A special matching rule exist, to first form a union between matching
+    rules, i.e. alternative matches. This is useful for e.g. alternative
     namings, ownerships or specifying either of two specific nodes.
         {"op": "union_group",
          "requirements": [list as above of matching rules but without type key]
@@ -370,90 +366,6 @@
      migrate: migrate any actors before stopping the runtime
     Response status code: ACCEPTED
     Response: none
-```
-- __Register for metering information__
-
-```
-    POST /meter
-    Body:
-    {
-        "user_id": <user-id> optional user id
-    }
-    Response status code: OK or BAD_REQUEST
-    Response:
-    {
-        "user_id": <user-id>,
-        "timeout": <seconds data is kept>,
-        "epoch_year": <the year the epoch starts at Jan 1 00:00, e.g. 1970>
-    }
-```
-- __Unregister for metering information__
-
-```
-    DELETE /meter/{user-id}
-    Response status code: OK or NOT_FOUND
-```
-- __Get timed metering information__
-
-```
-    GET /meter/{user-id}/timed
-    Response status code: OK or NOT_FOUND
-    Response:
-    {
-        <actor-id>:
-            [
-                [<seconds since epoch>, <name of action>],
-                ...
-            ],
-            ...
-    }
-```
-- __Get aggregated metering information__
-
-```
-    GET /meter/{user-id}/aggregated
-    Response status code: OK or NOT_FOUND
-    Response:
-    {
-        'activity':
-        {
-            <actor-id>:
-            {
-                <action-name>: <total fire count>,
-                ...
-            },
-            ...
-        },
-        'time':
-        {
-            <actor-id>: [<start time of counter>, <last modification time>],
-            ...
-        }
-    }
-```
-- __Get metering meta information on actors__
-
-```
-    GET /meter/{user-id}/metainfo
-    Response status code: OK or NOT_FOUND
-    Response:
-    {
-        <actor-id>:
-        {
-            <action-name>:
-            {
-                'inports': {
-                    <port-name> : <number of tokens per firing>,
-                    ...
-                           },
-                'outports': {
-                    <port-name> : <number of tokens per firing>,
-                    ...
-                           }
-            },
-            ...
-        }
-    }
 ```
 - __Store value under index key__
 
