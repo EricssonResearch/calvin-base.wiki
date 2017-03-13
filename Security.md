@@ -283,8 +283,7 @@ Sign the application (.calvin file) or actor (.py file):
 
 A signature file is created with the name `filename.sign.<cert-hash>` in the same directory as the file that was signed. The certificate hash is used to find the correct certificate in the truststore folder (`signature_trust_store` in the configuration, see above), where the certificate name is `<cert-hash>.0`.
 
-###Transport Layer Security###
-(Only supported on the develop branch)
+###Transport Layer Security###´
 
 Currently the only transport layer security that is supported is TLS (note that the authentication and authorization frameworks do additionally use object security for tranported objects, currently only integrity protection is used). TLS can be enabled independently on the runtime-to-runtime interface repsectively for the control interface. TLS for runtime-to-runtime communication can be enabled by including the following flag in a calvin configurations file:
     {
