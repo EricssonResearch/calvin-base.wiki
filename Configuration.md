@@ -83,13 +83,15 @@ A remote Calvin runtime can be used as an proxy for the Control API by specifyin
 
 ## Configuring a storage proxy
 
-A remote Calvin runtime can be used as an storage proxy by specifying the uri in calvin.conf:
+A remote Calvin runtime can be used as a registry proxy by specifying the uri in `calvin.conf`:
 
     {
       "global": {
         "storage_proxy": "calvinbt://E8:B1:FC:F1:87:AD:1"
       }
     }
+
+See below for more information on the registry.
 
 # Overriding configs temporarily
  
@@ -109,5 +111,44 @@ Sometimes, e.g. when debugging, it is useful to override the normal config setup
 ## Getting configuration information
 When running a script with loglevel set to `DEBUG` or higher Calvin will show a great deal of information: the configuration, the paths searched for config files, the paths where config files where found, and all wildcard environment variables. 
 
+# Registry
+All Calvin runtimes uses a registry for information about nodes, actors, ports, etc. The default type is a Distributed Hash Table (DHT), but this is a plug-in and other solutions are possible. The registry cannot be accessed directly, instead the Calvin control API is used from outside of the runtime. This API utilizes the registry to respond to requests about nodes, actors, index etc.
+
+Internal to the runtime `calvin.runtime.north.storage` implements the interface.
+
+All values aare key addressable, i.e. like a dictionary.
+
+## Distributed Hash Table
+The DHT implementation is _eventually consistent_ and stores the data on multiple nodes. So it should handle runtimes comming and going, but during tests it could be a bit extreme that a majority of the runtimes come and go constantly. During normal operation, it is rather expected that the majority of runtimes are long lived.
+
+During tests we have seen some issues with the DHT due to which runtimes are responsible for a key changes so quickly that the key is not redistributed correctly.
+
+## Configuration
+Two configuration parameters exist `storage_start` and `storage_proxy` in the `global` section of the configuration
+
+### Storage Start
+Normally a runtime have ine internal, local, registry and one remote (default the DHT). The internal local registry is flushed to the remote as soon as it is operational (has started). The `storage_start` defaults to `true` and the registry is started, but it could be set to `false` which prevents start and hence only the internal local registry is used.
+
+This is useful when running on only a single runtime or - as we see in next section - when wanting to act as the sole registry server for proxy clients.
+
+### Storage proxy
+Normally this configuration is `null` (i.e. undefined) which configures the registry to act as a potential registry proxy. It will then perform registry operations on behalf of proxy clients connecting to it. When `storage_proxy` is set to a runtime URI e.g. of the format `calvinip://<addr>:<port>` the runtime will
+connect to this specified runtime and use it as remote registry.
+
+## Example Usage
+When wanting to have a simple registry e.g. for small test, one runtime can be created with `storage_start` set to `false` to act as an internal only registry server:
+
+    CALVIN_GLOBAL_STORAGE_START=false csruntime -n $IP_ADDR -p 5010 -c 5011 -w 0 &
+
+(Here `IP_ADDR` should be defined as the ip address of the computer.) We use the environment variable `CALVIN_GLOBAL_STORAGE_START` to override the default configuration.
+
+Then other runtimes can be created referring to the first runtime as their registry proxy.
+
+    CALVIN_GLOBAL_STORAGE_PROXY=\"calvinip://$IP_ADDR:5010\" csruntime -n $IP_ADDR -p 5000 -c 5001 -w 0 &
+    CALVIN_GLOBAL_STORAGE_PROXY=\"calvinip://$IP_ADDR:5010\" csruntime -n $IP_ADDR -p 5002 -c 5003 -w 0 &
+
+Now the registry is handled by the first runtime in its internal registry.
+
+For a smalled device which is not powerful enough to handle being part of the DHT, start the runtime with the `CALVIN_GLOBAL_STORAGE_PROXY` set to any other known runtime (that is not also a proxy client.) Then the larger runtimes will by default setup the DHT between them and maintain the distributed storage.
 
 [2]: https://en.wikipedia.org/wiki/JSON "JSON"
