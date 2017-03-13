@@ -15,7 +15,7 @@ In general, the compiler is not invoked directly. Instead, the workflow is as fo
 
 From this line we get two uris: The _control uri_ which is used to send commands to a runtime using a REST-interface, and has the form `http://<address>:<controlport>` and an internal runtime uri `calvinip://&lt;address>:&lt;port>` which is used for runtime to runtime communication.
 
-Optionally and with the possibility to setup up listeners on multiple interfaces for runtime to runtime communication, uris can be specified with the argument '-uri'. A uri is specified in the form '<schema>://<address>:<port>', supported schemas and interfaces are calvinip for TCP/IP and calvinbt for Bluetooth RFCOMM. Example:
+Optionally and with the possibility to setup up listeners on multiple interfaces for runtime to runtime communication, uris can be specified with the argument `-uri`. A uri is specified in the form `<schema>://<address>:<port>`, supported schemas and interfaces are calvinip for TCP/IP and calvinbt for Bluetooth RFCOMM. Example:
 
         $ csruntime --uri calvinip://<address>:<port> --uri calvinbt://<bluetoothid>:<port>
 
