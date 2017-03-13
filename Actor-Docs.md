@@ -15,7 +15,7 @@ This module organizes actors related to input and output.
 This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings.
 
 [media](#module_media)  
-This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings.
+This module provides actors related to media functions/objects.
 
 [misc](#module_misc)  
 This module organizes actors that cannot easily be categorized.
