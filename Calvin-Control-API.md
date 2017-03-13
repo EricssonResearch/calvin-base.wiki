@@ -65,6 +65,13 @@
     Response status code: OK
     Response: node-id
 ```
+- __Get capabilities of this calvin node__
+
+```
+    GET /capabilities
+    Response status code: OK
+    Response: list of capabilities
+```
 - __List nodes in network (excluding self) known to self__
 
 ```
@@ -80,9 +87,21 @@
     Response:
     {
         "attributes": {...},
-        "control_uri": "http://<address>:<controlport>",
+        "control_uri": "http(s)://<address>:<controlport>",
         "uri": "calvinip://<address>:<port>"
     }
+```
+- __Set indexed\_public attributes on node with node-id__
+
+```
+    POST /node/{node-id}/attributes/indexed_public
+    Body:
+    {
+        "node_name": {"organization": <organization>, "organizationalUnit": <organizationalUnit>, "purpose": <purpose>, "group": <group>, "name": <name>},
+        "owner": {"organization": <organization>, "organizationalUnit": <organizationalUnit>, "role": <role>, "personOrGroup": <personOrGroup>},
+        "address": {"country": <country>, "stateOrProvince": <stateOrProvince>, "locality": <locality>, "street": <street>, "streetNumber": <streetNumber>, "building": <building>, "floor": <floor>, "room": <room>}
+    }
+    Response status code: OK, UNAUTHORIZED or INTERNAL_ERROR
 ```
 - __Add calvin nodes to network__
 
@@ -116,7 +135,7 @@
 ```
     DELETE /application/{application-id}
     Response status code: OK, NOT_FOUND, INTERNAL_ERROR
-    Response: none
+    Response: [<actor_id>, ...] when error list of actors (replicas) in application not destroyed
 ```
 - __Create a new actor__
 
@@ -150,7 +169,7 @@
         "type": <actor type>,
         "name": <actor name>,
         "outports": list of outports
-     }
+    }
 ```
 - __Delete actor__
 
@@ -196,6 +215,13 @@
     Response status code: OK or NOT_FOUND
     Response: none
 ```
+- __ONLY FOR TEST. Will replicate an actor directly__
+
+```
+    POST /actor/{actor-id}/replicate
+    Response status code: OK or NOT_FOUND
+    Response: {'actor_id': <replicated actor instance id>}
+```
 - __Connect actor ports__
 
 ```
@@ -217,16 +243,16 @@
 
 ```
     POST /set_port_property
-    Currently only fanout on outports is supported.
     Body:
     {
         "actor_id" : <actor-id>,
         "port_type": <in/out>,
         "port_name": <port-name>,
-        "port_property": <property-name>
+        "port_id": <port-id>, optionally instead of the above identifiers
+        "port_property": <property-name as string>
         "value" : <property value>
     }
-    Response status code: OK or NOT_FOUND
+    Response status code: OK, BAD_REQUEST or NOT_FOUND
     Response: none
 ```
 - __Compile and deploy a calvin script to this calvin node__
@@ -264,9 +290,11 @@
          "group": <group>,
          ...
         }
-    
+```
+- __The type "+" is "and"-ing rules together (actually the intersection of all__
+
+```
     The matching rules are implemented as plug-ins, intended to be extended.
-    The type "+" is "and"-ing rules together (actually the intersection of all
     possible nodes returned by the rules.) The type "-" is explicitly removing
     the nodes returned by this rule from the set of possible nodes. Note that
     only negative rules will result in no possible nodes, i.e. there is no
@@ -337,7 +365,9 @@
 - __Stop (this) calvin node__
 
 ```
-    DELETE /node
+    DELETE /node{/now|/migrate}
+     now: stop the runtime without handling actors on the runtime [default]
+     migrate: migrate any actors before stopping the runtime
     Response status code: ACCEPTED
     Response: none
 ```
@@ -461,6 +491,13 @@
     Response status code: OK or NOT_FOUND
     Response: {"result": <value>}
 ```
+- __Dump storage to temporary file in /tmp when available__
+
+```
+    GET /dumpstorage
+    Response status code: OK
+    Response: none
+```
 - __Store value under prefix-key__
 
 ```
@@ -470,6 +507,99 @@
         "value": <string>
     }
     Response status code: OK or INTERNAL_ERROR
+    Response: none
+```
+- __Send CSR to CA, that creates a x509 certificate and returns it__
+
+```
+    POST /certiticate_authority/certificate_signing_request
+    Response status code: OK or INTERNAL_ERROR
+    Response:
+    {"certificate":<value>}
+```
+- __Get user database on this runtime__
+
+```
+    GET /authentication/users_db
+    Response status code: OK or INTERNAL_ERROR
+    Response:
+    {
+        "policies": {
+            <policy-id>: policy in JSON format,
+            ...
+        }
+    }
+```
+- __Update user database__
+
+```
+    PUT /authentication/users_db
+    Body: new policy in JSON format
+    Response status code: OK, INTERNAL_ERROR or NOT_FOUND
+    Response: none
+```
+- __Get user database on this runtime__
+
+```
+    GET /authentication/groups_db
+    Response status code: OK or INTERNAL_ERROR
+    Response:
+    {
+        "policies": {
+            <policy-id>: policy in JSON format,
+            ...
+        }
+    }
+```
+- __Update user database__
+
+```
+    PUT /authentication/groups_db
+    Body: new policy in JSON format
+    Response status code: OK, INTERNAL_ERROR or NOT_FOUND
+    Response: none
+```
+- __Create a new policy__
+
+```
+    POST /authorization/policies
+    Body: policy in JSON format
+    Response status code: OK or INTERNAL_ERROR
+    Response: {"policy_id": <policy-id>}
+```
+- __Get all policies on this runtime__
+
+```
+    GET /authorization/policies
+    Response status code: OK or INTERNAL_ERROR
+    Response:
+    {
+        "policies": {
+            <policy-id>: policy in JSON format,
+            ...
+        }
+    }
+```
+- __Get policy__
+
+```
+    GET /authorization/policies/{policy-id}
+    Response status code: OK, INTERNAL_ERROR or NOT_FOUND
+    Response: {"policy": policy in JSON format}
+```
+- __Update policy__
+
+```
+    PUT /authorization/policies/{policy-id}
+    Body: new policy in JSON format
+    Response status code: OK, INTERNAL_ERROR or NOT_FOUND
+    Response: none
+```
+- __Delete policy__
+
+```
+    DELETE /authorization/policies/{policy-id}
+    Response status code: OK, INTERNAL_ERROR or NOT_FOUND
     Response: none
 ```
 - __Request for information about the communication options available on url__
