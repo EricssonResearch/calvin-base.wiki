@@ -24,7 +24,7 @@ Now, the following topics should give a deeper understanding of to set up and ru
 There are a couple of pages of particular interest when developing and deploying Calvin applications;
 
 1. The [Actor documentation](Actor-Docs) is a complete list of all actors currently available
-1. The [Control API](Acalvin-Control-API) describes the REST-API used for controlling a Calvin runtime
+1. The [Control API](Calvin-Control-API) describes the REST-API used for controlling a Calvin runtime
 1. Finally, the page [CalvinScript](CalvinScript) describes all the fiddly details of the Calvin application script.
 
 
