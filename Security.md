@@ -5,17 +5,15 @@
 + Signature verification of applications (of pre-compiled code)
 + Signature verification of actors (of pre-compiled code)
 + Authentication of users using either local file or a RADIUS server
-+ Runtime authorization of applications and actors using attribute-based access control
++ Runtime authorization of applications, actors and control interface requests using attribute-based access control
 + Access control post-instantiation of actor
 + Certificate authentication of Distributed Hash Table (DHT) nodes, used as common storage (TODO: add information about this)
 + TLS for transport security for runtime-to-runtime communication as well as for the control interface
 
 ### Missing features
 
-+ Identity management when migrating an actor
++ Identity management when migrating an actor into another domain
 + Actor sandboxing
-+ Proxy storage authentication
-+ REST control interface authentication
 + Check actor type at target runtime in smart migration
 + Encrypt JSON Web Token
 
@@ -77,14 +75,14 @@ Before an application is started, the user is authenticated. If the authenticati
 The subject attributes as well as password are stored in the users_db.json file, default location is ~/.security/identity_provider/users.json. Similarly, a groups file is by default stored at ~/.security/identity_provider/groups.json. Below is the content of an example file for usernames/passwords and subject attributes :
 
     {
-        	"users_db": [
+        "users_db": [
             {
                 "username": "user1",
                	"attributes": {
                     "age": "11", 
                     "last_name": "Andersson", 
                     "first_name": "Anders", 
-                    "address": "Sabelgranden 7"
+                    "address": "Mobilvagen 1"
                 }, 
                 "password": "$pbkdf2-sha256$200000$FAKg1BqDkNI6J2QsRUip1Q$2DfZLQd5WWTQd6808vKGBbmsuX32LzptdYEoEMcpsOU"
             },{
@@ -94,7 +92,7 @@ The subject attributes as well as password are stored in the users_db.json file,
                     "last_name": "Beritsdotter", 
                     "first_name": "Berit", 
                     "groups": ["admin", "Ericsson Lund"], 
-                    "address": "Sabelgranden 7"
+                    "address": "Mobilvagen 1"
                 }, 
                 "password": "$pbkdf2-sha256$200000$ZQxByDkHQChF6J0zxvi/1w$xBpJQ4IctZ0gx9FiuIV3LrOqpas/7NwJjBSl1K2rgJ8"
             }
@@ -115,7 +113,7 @@ And a groups file may look like:
         }
     }
     
-As of current, the only means to add a user into the database is via the REST interface as described in [Authentication database management](#db_management). This is due to the usage of storing PBKDF2 derived hash of the password instead of the password itself. Note that if you derive the password string appropriatly offline there is nothing preventing you from doing direct updates to the users_db.json file
+A user can be added to the users file either by directly inserting the user in the file, or by using the REST interface as described in [Authentication database management](#db_management). If the runtime at startup finds a password in cleartext, the password is hashed and replaced in the users.json file with the correspoding PBKDF2 value.
 
 The credentials are supplied when deploying an application (credentials for multiple domains may be supplied):
 
@@ -131,6 +129,8 @@ Fetch users database:
 Write a new set of users to the data base file:
 
     curl -X PUT -H "Content-Type: application/json" -d '{"users_db":[{"username":"user1","attributes":{"age":"11","last_name":"Andersson","first_name":"Anders","address": "Sabelgranden 7"},"password":"pass1"},{"username":"user2","attributes":{"age":"22","last_name":"Beritsdotter","first_name":"Berit","groups":["admin", "Ericsson Lund"],"address": "Sabelgranden 7"},"password":"pass2"}]}' -i http://localhost:5030/authentication/users_db
+
+Note that if the authorization policy has restrictions on the control_interface of the runtime serving as an authorization server, user credentials for a user allowed to manage the users_db and the groups_db need to be supplied also. In the current release, this is only applicable for commands based on PUT, and expects the credentials to be sent in the data. However, in the next release this will be changed so that it is required also for GET and the credentials are then to be sent in the header.
     
 ### Authorization 
 
@@ -298,7 +298,12 @@ Similarly, TLS for the control interface can be enabled by including the followi
         }
     }
 
-The framework assumes that runtime certificates credentials have been created and a certificate has been created by a Certificate Authority, the same certificates are used for transport security as for the secure DHT implementation. All runtimes on the same device share truststore for trusted CAs, currently only on CA is supported. The truststore can be found at `<path to security_dir>/runtimes/truststore_for_transport/`.
+The framework assumes that runtime certificates credentials have been created and a certificate has been created by a Certificate Authority, the same certificates are used for transport security as for the secure DHT implementation. All runtimes on the same device share truststore for trusted CAs, currently only one CA is supported. The truststore can be found at `<path to security_dir>/runtimes/truststore_for_transport/`. 
 
-Runtime certificates contain both the hostname and the calvin node name in the subjectAltNames section of X509 certificates. The python request package used by the test framework will require that the hostname of the node matches the certificate. Twisted is more flexible, and allows us to during normal operation instead match the certificate towards the node name.
+Runtime certificates contain both the hostname and the calvin node name in the subjectAltNames section of X509 certificates. The python request package used by the test framework will require that the hostname of the node matches the certificate. Twisted is more flexible, and allows us to during normal operation instead match the certificate with the node name.
  
+###Runtime certificiates###
+Runtime certificates can be generated with the csmanage tool. As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapping is supported. It is possible to configure the nodeid of the CA runtime in the configuration file, if not, the runtime will try to find a CA using SSDP and automatically try all found CAs until one is found.
+
+###Challenge Password###
+The Certificate Authority now requires a challenge password appended to a Certificate Signed Request (CSR) for authorization of the CSR. The CSR and the password is then encrypted as a blob and sent to the CA, simlar to SCEP (the python OpenSSL and crypto packages does not support parsing the Attribute extension fields in CSR, hence we append the password to the CSR instead of settingin it in the CSR).
