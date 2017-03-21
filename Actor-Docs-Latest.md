@@ -1,101 +1,61 @@
 ## Module: Calvin <a name="Calvin"></a>
 
-A systematic approach to handling impedence mismatch in IoT\.
+Documentation for actors included in the latest release\.
 
 ### Modules:
 
-[chart](#chart)  
+[**chart**](#chart) : Actors related to charts
 
-Actors related to charts
+[**exception**](#exception) : This module provides actors related to exception handling\.
 
-[exception](#exception)  
+[**flow**](#flow) : This module provides actors related to handling of data flow\.
 
-This module provides actors related to exception handling\.
+[**io**](#io) : This module organizes actors related to input and output\.
 
-[io](#io)  
+[**json**](#json) : This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings\.
 
-This module organizes actors related to input and output\.
+[**math**](#math) : A collection of \(simple\) mathematical operations and functions
 
-[json](#json)  
+[**media**](#media) : This module provides actors related to media objects/functions\.
 
-This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings\.
+[**misc**](#misc) : This module organizes actors that cannot easily be categorized\.
 
-[media](#media)  
+[**net**](#net) : This module provides actors related to network access\.
 
-This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings\.
+[**sensor**](#sensor) : Actors related to sensors and other hardware
 
-[misc](#misc)  
+[**std**](#std) : This module organizes actors related to standard operations and is expected to be available anywhere\.
 
-This module organizes actors that cannot easily be categorized\.
+[**test**](#test) : This module organizes actors related to testing of Calvin and is only expected to be available during test\.
 
-[net](#net)  
+[**text**](#text) : This module organizes actors related to text processing\.
 
-This module provides actors related to network access\.
+[**time**](#time) : Actors related to timing\.
 
-[sensor](#sensor)  
-
-Actors related to sensors and other hardware
-
-[std](#std)  
-
-This module organizes actors related to standard operations and is expected to be available anywhere\.
-
-[test](#test)  
-
-This module organizes actors related to testing of Calvin and is only expected to be available during test\.
-
-[text](#text)  
-
-This module organizes actors related to text processing\.
-
-[time](#time)  
-
-Actors related to timing\.
-
-[web](#web)  
-
-Actors related to timing\.
-
-
-
+[**web**](#web) : This module provides actors related to web services\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: chart <a name="chart"></a>
 
 Actors related to charts
 
-
-
 ### Actors:
 
-[DynamicHBar](#chart_DynamicHBar)  
+[**DynamicHBar**](#chart_DynamicHBar) : An actor for creating dynamic horizontal bar charts\.
 
-An actor for creating dynamic horizontal bar charts\.
+[**DynamicLine**](#chart_DynamicLine) : An actor for creating dynamic line charts\.
 
-[DynamicLine](#chart_DynamicLine)  
+[**DynamicVBar**](#chart_DynamicVBar) : An actor for creating dynamic vertical bar charts\.
 
-An actor for creating dynamic line charts\.
+[**Meter**](#chart_Meter) : An actor for creating meter charts with the meter showing latest value
 
-[DynamicVBar](#chart_DynamicVBar)  
+[**StaticHBar**](#chart_StaticHBar) : An actor for creating horizontal bar charts\.
 
-An actor for creating dynamic vertical bar charts\.
-
-[Meter](#chart_Meter)  
-
-An actor for creating meter charts with the meter showing latest value
-
-[StaticHBar](#chart_StaticHBar)  
-
-An actor for creating horizontal bar charts\.
-
-[StaticVBar](#chart_StaticVBar)  
-
-An actor for creating vertical bar charts\.
-
+[**StaticVBar**](#chart_StaticVBar) : An actor for creating vertical bar charts\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: exception <a name="exception"></a>
 
 This module provides actors related to exception handling\.
@@ -103,588 +63,328 @@ This module provides actors related to exception handling\.
 A common case of exception is end\-of\-stream \(EOS\) that indicates that the source cannot produce anymore tokens, e\.g\. when a file reader reaches the end of the file\.
 Depending the application, this may or may not indicated that the process has completed execution, on possible scenario is that a file reader will start reading another file after reaching the end of a first file\. It is up to the application developer to decide how to interpret EOS tokens\.
 
-Another common use of EOS tokens is to create lists and dictionaries with varying number of members, see docs for module &#x27;json&#x27;, in particular &#x27;json\.List&#x27; and &#x27;json\.Dict&#x27;\.
-
-
+Another common use of EOS tokens is to create lists and dictionaries with varying number of members, see docs for module 'json', in particular 'json\.List' and 'json\.Dict'\.
 
 ### Actors:
 
-[ExceptionHandler](#exception_ExceptionHandler)  
+[**ExceptionHandler**](#exception_ExceptionHandler) : Scan tokens for Exceptions\.
 
-Scan tokens for Exceptions\.
-
-[IsEOS](#exception_IsEOS)  
-
-Return &#x27;true&#x27; if token is EOS\-token
-
+[**IsEOS**](#exception_IsEOS) : Return 'true' if token is EOS\-token
 
 [\[Top\]](#Calvin)
+***
+## Module: flow <a name="flow"></a>
 
+This module provides actors related to handling of data flow\.
+
+### Actors:
+
+[**Alternate**](#flow_Alternate) : Fetch tokens from the fan\-in port in the order given by the argument 'order'
+
+[**Alternate2**](#flow_Alternate2) : Alternating between two streams of tokens
+
+[**Collect**](#flow_Collect) : Collect tokens from many ports on the inport
+
+[**CollectCompleteDict**](#flow_CollectCompleteDict) : Collect tokens from token port, forming a dict according to mapping\. Will only produce
+
+[**CollectDict**](#flow_CollectDict) : Collect tokens from token port, forming a dict according to mapping\. May produce
+
+[**Dealternate**](#flow_Dealternate) : Route tokens to the ports connected to the fan\-out port token in the order given by the argument 'order'
+
+[**Dealternate2**](#flow_Dealternate2) : Split token stream into two streams of tokens \(odd and even tokens\)
+
+[**Deselect**](#flow_Deselect) : Route token from 'case\_true' or 'case\_false' to 'data' port depending on 'select'
+
+[**Dispatch**](#flow_Dispatch) : Dispatch tokens to all connected outports, aiming at keeping all queues equal, i\.e\. the token will end up in the smallest queue at all times\.
+
+[**DispatchDict**](#flow_DispatchDict) : Route tokens to the ports connected to the fan\-out port token according to 'mapping'
+
+[**Init**](#flow_Init) : Insert an initial token \(data\) before passing all others through
+
+[**Join**](#flow_Join) : Join two streams of tokens
+
+[**Select**](#flow_Select) : Route 'data' token to 'case\_true' or 'case\_false' port depending on 'select'
+
+[**Switch**](#flow_Switch) : Switch data paths depending on 'switch'
+
+[**Terminator**](#flow_Terminator) : Acts like a true sink\.
+
+[**Void**](#flow_Void) : Acts like a source but will never generate tokens\.
+
+[\[Top\]](#Calvin)
+***
 ## Module: io <a name="io"></a>
 
 This module organizes actors related to input and output\.
 
-
-
 ### Actors:
 
-[Display](#io_Display)  
+[**FileReader**](#io_FileReader) : Read a file line by line, and send each line as a token on output port
 
-Control a display
+[**FileWriter**](#io_FileWriter) : Writes input 'data' to file 'basename' \+ some counter \+ '\.' \+ suffix
 
-[FileReader](#io_FileReader)  
+[**GPIOPWM**](#io_GPIOPWM) : GPIO pulse width modulation on \<pin\>\.
 
-Read a file line by line, and send each line as a token on output port
+[**GPIOReader**](#io_GPIOReader) : Edge triggered GPIO state reader for pin \<pin\>
 
-[FileWriter](#io_FileWriter)  
+[**GPIOWriter**](#io_GPIOWriter) : Set state of GPIO pin \<pin\>\.
 
-Writes input &#x27;data&#x27; to file &#x27;basename&#x27; \+ some counter \+ &#x27;\.&#x27; \+ suffix
+[**Log**](#io_Log) : Write data to calvin log using specified loglevel\.
 
-[GPIOPWM](#io_GPIOPWM)  
+[**Print**](#io_Print) : Print data to standard out of runtime\. Note that what constitutes standard out varies\.
 
-GPIO pulse width modulation on \&lt;pin\&gt;\.
+[**SerialPort**](#io_SerialPort) : Read/write data from serial port\.
 
-[GPIOReader](#io_GPIOReader)  
-
-Edge triggered GPIO state reader for pin \&lt;pin\&gt;
-
-[GPIOWriter](#io_GPIOWriter)  
-
-Set state of GPIO pin \&lt;pin\&gt;\.
-
-[Log](#io_Log)  
-
-Write data to calvin log using specified loglevel\.
-
-[Print](#io_Print)  
-
-Print data to standard out of runtime\. Note that what constitutes standard out varies\.
-
-[SerialPort](#io_SerialPort)  
-
-Read/write data from serial port\.
-
-[StandardIn](#io_StandardIn)  
-
-Reads from Standard IN, and send each read line as a token on output port
-
+[**StandardIn**](#io_StandardIn) : Reads from Standard IN, and send each read line as a token on output port
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: json <a name="json"></a>
 
 This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings\.
 
+### Actors:
 
+[**Dict**](#json_Dict) : Create a dict
+
+[**FromString**](#json_FromString) : Transform JSON\-formatted string to value
+
+[**GetValue**](#json_GetValue) : Extract a value from a container using key/index
+
+[**GetValues**](#json_GetValues) : Extract values from a container using list of keys/indices
+
+[**Items**](#json_Items) : Produce all items from a list as a sequence of tokens\.
+
+[**List**](#json_List) : Create a list\.
+
+[**SetDefault**](#json_SetDefault) : Modify a dictionary part of container if key does not exist \(key must be string\)
+
+[**SetDefaults**](#json_SetDefaults) : Modify a dictionary part of container if key does not exist \(key must be string\)
+
+[**SetValue**](#json_SetValue) : Modify a container \(list or dictionary\)
+
+[**SetValues**](#json_SetValues) : Modify a container \(list or dictionary\)
+
+[**ToString**](#json_ToString) : Transform data to JSON\-string
+
+[\[Top\]](#Calvin)
+***
+## Module: math <a name="math"></a>
+
+A collection of \(simple\) mathematical operations and functions
 
 ### Actors:
 
-[CollectCompleteDict](#json_CollectCompleteDict)  
+[**Compute**](#math_Compute) : Perform a OP b where OP is the operator passed as \(a string\) argument\.
 
-Collect tokens from token port, forming a dict according to mapping\. Will only produce
+[**Evaluate**](#math_Evaluate) : Evaluate arithmetic expression 'expr' with two arguments, passed as \(a string\) argument\.
 
-[CollectDict](#json_CollectDict)  
-
-Collect tokens from token port, forming a dict according to mapping\. May produce
-
-[Dict](#json_Dict)  
-
-Create a dict
-
-[DispatchDict](#json_DispatchDict)  
-
-Route tokens to the ports connected to the fan\-out port token according to &#x27;mapping&#x27;
-
-[FromString](#json_FromString)  
-
-Transform JSON\-formatted string to value
-
-[GetValue](#json_GetValue)  
-
-Extract a value from a container using key/index
-
-[GetValues](#json_GetValues)  
-
-Extract values from a container using list of keys/indices
-
-[Items](#json_Items)  
-
-Produce all items from a list as a sequence of tokens\.
-
-[List](#json_List)  
-
-Create a list\.
-
-[SetDefault](#json_SetDefault)  
-
-Modify a dictionary part of container if key does not exist \(key must be string\)
-
-[SetDefaults](#json_SetDefaults)  
-
-Modify a dictionary part of container if key does not exist \(key must be string\)
-
-[SetValue](#json_SetValue)  
-
-Modify a container \(list or dictionary\)
-
-[SetValues](#json_SetValues)  
-
-Modify a container \(list or dictionary\)
-
-[ToString](#json_ToString)  
-
-Transform data to JSON\-string
-
+[**Random**](#math_Random) : Produce random integer in range \[lower \.\.\. upper\-1\]
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: media <a name="media"></a>
 
-This module provides container types List and Dict, accessors, and methods for reading and writing JSON formatted strings\.
-
-
+This module provides actors related to media objects/functions\.
 
 ### Actors:
 
-[Camera](#media_Camera)  
+[**Camera**](#media_Camera) : When input trigger goes high fetch image from given device\.
 
-When input trigger goes high fetch image from given device\.
+[**FaceDetect**](#media_FaceDetect) : Detect faces in a jpg\-image
 
-[FaceDetect](#media_FaceDetect)  
+[**ImageRenderer**](#media_ImageRenderer) : Render image\.
 
-Detect faces in a jpg\-image
+[**IPCamera**](#media_IPCamera) : When input trigger goes high, fetch image from given device\.
 
-[ImageRenderer](#media_ImageRenderer)  
-
-Render image\.
-
-[IPCamera](#media_IPCamera)  
-
-When input trigger goes high, fetch image from given device\.
-
-[MediaPlayer](#media_MediaPlayer)  
-
-Play media file  \&lt;mediafile\&gt;\.
-
-[Speak](#media_Speak)  
-
-Speak token out loud
-
+[**MediaPlayer**](#media_MediaPlayer) : Play media file  \<mediafile\>\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: misc <a name="misc"></a>
 
 This module organizes actors that cannot easily be categorized\.
 
-
-
 ### Actors:
 
-[CalvinDeployerA](#misc_CalvinDeployerA)  
-
-Deploys a calvin script to a runtime
-
-[ExplicitStateExample](#misc_ExplicitStateExample)  
-
-Demonstrate \(and test\) explicit state handling in actors\.
-
+[**ExplicitStateExample**](#misc_ExplicitStateExample) : Demonstrate \(and test\) explicit state handling in actors\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: net <a name="net"></a>
 
 This module provides actors related to network access\.
 
-
-
 ### Actors:
 
-[BasicAuthHeader](#net_BasicAuthHeader)  
+[**BasicAuthHeader**](#net_BasicAuthHeader) : Generate Basic Authorization header from username/password
 
-Generate Basic Authorization header from username/password
+[**HTTPGet**](#net_HTTPGet) : Get contents of URL
 
-[HTTPGet](#net_HTTPGet)  
+[**HTTPPost**](#net_HTTPPost) : POST data to URL, retrieving reply
 
-Get contents of URL
+[**HTTPPut**](#net_HTTPPut) : PUT data to URL, retrieving reply
 
-[HTTPPost](#net_HTTPPost)  
+[**MQTTPublisher**](#net_MQTTPublisher) : Publish all incoming messages to given broker"
 
-POST data to URL, retrieving reply
+[**MQTTSubscriber**](#net_MQTTSubscriber) : Subscribe to given topics \(list of mqtt \), output messages on message\-port
 
-[HTTPPut](#net_HTTPPut)  
+[**OPCUAPoller**](#net_OPCUAPoller) : An OPCUA Client\. Connects to given OPCUA server and polls given node id's at given interval
 
-PUT data to URL, retrieving reply
+[**OPCUASubscriber**](#net_OPCUASubscriber) : An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id's
 
-[LWM2MRead](#net_LWM2MRead)  
+[**SimpleUDPListener**](#net_SimpleUDPListener) : Listen for UDP messages on a given port\. Address is of the form "ip:port" \(note: ip is ipv4\)
 
-Read value of LWM2M device via a LWM2M server\.
+[**SimpleUDPSender**](#net_SimpleUDPSender) : Send all incoming tokens to given address/port over UDP
 
-[MQTTPublisher](#net_MQTTPublisher)  
+[**TCPClient**](#net_TCPClient) : Etablish a TCP connection and forward all tokens\.
 
-Publish all incoming messages to given broker&quot;
+[**TCPServer**](#net_TCPServer) : Etablish a TCP connection and forward all tokens except EOST on this connection\.
 
-[MQTTSubscriber](#net_MQTTSubscriber)  
+[**UDPListener**](#net_UDPListener) : Listen for UDP messages on a given port\.
 
-Subscribe to given topics \(list of mqtt \), output messages on message\-port
-
-[OPCUAPoller](#net_OPCUAPoller)  
-
-An OPCUA Client\. Connects to given OPCUA server and polls given node id&#x27;s at given interval
-
-[OPCUASubscriber](#net_OPCUASubscriber)  
-
-An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id&#x27;s
-
-[SimpleUDP](#net_SimpleUDP)  
-
-Send all incoming tokens to given address/port over UDP
-
-[TCPClient](#net_TCPClient)  
-
-Etablish a TCP connection and forward all tokens\.
-
-[TCPServer](#net_TCPServer)  
-
-Etablish a TCP connection and forward all tokens except EOST on this connection\.
-
-[UDPListener](#net_UDPListener)  
-
-Listen for UDP messages on a given port\.
-
-[UDPSender](#net_UDPSender)  
-
-Send all incoming tokens to given address/port over UDP
-
+[**UDPSender**](#net_UDPSender) : Send all incoming tokens to given address/port over UDP
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: sensor <a name="sensor"></a>
 
 Actors related to sensors and other hardware
 
-
-
 ### Actors:
 
-[Distance](#sensor_Distance)  
+[**Distance**](#sensor_Distance) : Measure distance\. Takes the frequency of measurements, in Hz, as input\.
 
-Measure distance\. Takes the frequency of measurements, in Hz, as input\.
+[**EnclosureCPUTemperature**](#sensor_EnclosureCPUTemperature) : Read CPU temperature of servers in an enclosure
 
-[EnclosureCPUTemperature](#sensor_EnclosureCPUTemperature)  
+[**EnclosureFanSpeed**](#sensor_EnclosureFanSpeed) : Read fan speeds of enclosure
 
-Read CPU temperature of servers in an enclosure
+[**EnclosurePowerUsage**](#sensor_EnclosurePowerUsage) : Read PowerUsage of enclosure
 
-[EnclosureFanSpeed](#sensor_EnclosureFanSpeed)  
+[**EnclosureRoomTemperature**](#sensor_EnclosureRoomTemperature) : Read Room temperature of enclosure
 
-Read fan speeds of enclosure
+[**Humidity**](#sensor_Humidity) : Read Humidity when told to
 
-[EnclosurePowerUsage](#sensor_EnclosurePowerUsage)  
+[**KubectlCpuUsage**](#sensor_KubectlCpuUsage) : Get cpu usage of Kubernetes cluster
 
-Read PowerUsage of enclosure
+[**KubectlMemUsage**](#sensor_KubectlMemUsage) : Get mem usage of Kubernetes cluster
 
-[EnclosureRoomTemperature](#sensor_EnclosureRoomTemperature)  
+[**RFIDReader**](#sensor_RFIDReader) : RFIDReader \- read MIFare Classic/ultralight when present, write incoming data to it\.
 
-Read Room temperature of enclosure
+[**RotaryEncoder**](#sensor_RotaryEncoder) : Read a knob to see which way it turned\.
 
-[Humidity](#sensor_Humidity)  
-
-Read Humidity when told to
-
-[KubectlCpuUsage](#sensor_KubectlCpuUsage)  
-
-Get cpu usage of Kubernetes cluster
-
-[KubectlMemUsage](#sensor_KubectlMemUsage)  
-
-Get mem usage of Kubernetes cluster
-
-[RFIDReader](#sensor_RFIDReader)  
-
-RFIDReader \- read MIFare Classic/ultralight when present, write incoming data to it\.
-
-[RotaryEncoder](#sensor_RotaryEncoder)  
-
-Read a knob to see which way it turned\.
-
-[Temperature](#sensor_Temperature)  
-
-Read temperature when told to
-
+[**Temperature**](#sensor_Temperature) : Read temperature when told to
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: std <a name="std"></a>
 
 This module organizes actors related to standard operations and is expected to be available anywhere\.
 
-
-
 ### Actors:
 
-[Alternate](#std_Alternate)  
+[**Burn**](#std_Burn) : forward a token unchanged and Burns cycles
 
-Fetch tokens from the fan\-in port in the order given by the argument &#x27;order&#x27;
+[**ClassicDelay**](#std_ClassicDelay) : After first token, pass on token once every 'delay' seconds\.
 
-[Alternate2](#std_Alternate2)  
+[**Compare**](#std_Compare) : Perform a REL b where REL is a comparison relation passed as \(a string\) argument\.
 
-Alternating between two streams of tokens
+[**Constant**](#std_Constant) : Send predetermined data on output\. Defaults to a never ending sequence\.
 
-[Alternate3](#std_Alternate3)  
+[**Constantify**](#std_Constantify) : Consume a token and produce a constant
 
-Alternating between three streams of tokens
+[**Counter**](#std_Counter) : Produce next integer in a sequence 1,2,3,\.\.\.
 
-[Burn](#std_Burn)  
+[**CountTimer**](#std_CountTimer) : Produce a counter token on the output every period seconds
 
-forward a token unchanged and Burns cycles
+[**Delay**](#std_Delay) : Pass input after a given delay
 
-[ClassicDelay](#std_ClassicDelay)  
+[**FiniteCounter**](#std_FiniteCounter) : Produce next token in a sequence start, start\+1, \.\.\., start\+steps\-1, EOSToken
 
-After first token, pass on token once every &#x27;delay&#x27; seconds\.
+[**Identity**](#std_Identity) : forward a token unchanged
 
-[Collect](#std_Collect)  
+[**Iterate**](#std_Iterate) : Produce sequence of items by iterating over 'token',
 
-Collect tokens from many ports on the inport
+[**RecTimer**](#std_RecTimer) : Pass input after a given delay
 
-[Compare](#std_Compare)  
+[**SampleHold**](#std_SampleHold) : Sample 'in' and hold it internally if 'sample' input is true, replacing any previous value\.
 
-Perform a OP b where OP is the comparison operator passed as \(a string\) argument\.
+[**Sequencer**](#std_Sequencer) : Interleave incoming tokens with EOS on outport\.
 
-[Compute](#std_Compute)  
+[**Stringify**](#std_Stringify) : Consume a token and stringify its value
 
-Perform a OP b where OP is the operator passed as \(a string\) argument\.
+[**Sum**](#std_Sum) : Read a number and compute a cumulative sum
 
-[Constant](#std_Constant)  
-
-Send predetermined data on output\.
-
-[Constantify](#std_Constantify)  
-
-Consume a token and produce a constant
-
-[Counter](#std_Counter)  
-
-Produce next integer in a sequence 1,2,3,\.\.\.
-
-[CountTimer](#std_CountTimer)  
-
-Produce a counter token on the output every period seconds
-
-[Dealternate](#std_Dealternate)  
-
-Route tokens to the ports connected to the fan\-out port token in the order given by the argument &#x27;order&#x27;
-
-[Dealternate2](#std_Dealternate2)  
-
-Split token stream into two streams of tokens \(odd and even tokens\)
-
-[Delay](#std_Delay)  
-
-Pass input after a given delay
-
-[Demux](#std_Demux)  
-
-Route tokens to the ports connected to the fan\-out port token given by the argument &#x27;select&#x27; mapping
-
-[Deselect](#std_Deselect)  
-
-Route token from &#x27;case\_true&#x27; or &#x27;case\_false&#x27; to &#x27;data&#x27; port depending on &#x27;select&#x27;
-
-[Dictify](#std_Dictify)  
-
-Collect tokens from many ports on the inport
-
-[Dispatch](#std_Dispatch)  
-
-Dispatch tokens to all connected outports, aiming at keeping all queues equal, i\.e\. the token will end up in the smallest queue at all times\.
-
-[Eval](#std_Eval)  
-
-Perform FUNC\(a, b\) where FUNC is an expression passed as \(a string\) argument\.
-
-[FiniteCounter](#std_FiniteCounter)  
-
-Produce next token in a sequence start, start\+1, \.\.\., start\+steps\-1, EOSToken
-
-[Identity](#std_Identity)  
-
-forward a token unchanged
-
-[Init](#std_Init)  
-
-Insert an initial token \(data\) before passing all others through
-
-[Iterate](#std_Iterate)  
-
-Produce sequence of items by iterating over &#x27;token&#x27;,
-
-[Join](#std_Join)  
-
-Join two streams of tokens
-
-[Mux](#std_Mux)  
-
-Fetch tokens from the fan\-in port corresponding to value at &#x27;select&#x27;
-
-[Random](#std_Random)  
-
-Produce random integer in range \[minimum \.\.\. maximum\]
-
-[RecTimer](#std_RecTimer)  
-
-Pass input after a given delay
-
-[SampleHold](#std_SampleHold)  
-
-Sample &#x27;in&#x27; and hold it internally if &#x27;sample&#x27; input is true, replacing any previous value\.
-
-[Select](#std_Select)  
-
-Route &#x27;data&#x27; token to &#x27;case\_true&#x27; or &#x27;case\_false&#x27; port depending on &#x27;select&#x27;
-
-[Sequencer](#std_Sequencer)  
-
-Interleave incoming tokens with EOS on outport\.
-
-[Stringify](#std_Stringify)  
-
-Consume a token and stringify its value
-
-[Sum](#std_Sum)  
-
-Read a number and compute a cumulative sum
-
-[Switch](#std_Switch)  
-
-Switch data paths depending on &#x27;switch&#x27;
-
-[Terminator](#std_Terminator)  
-
-Acts like a true sink\.
-
-[TokenTimer](#std_TokenTimer)  
-
-Compute the time between &#x27;first&#x27; and &#x27;last&#x27; tokens, print the result and
-
-[Trigger](#std_Trigger)  
-
-Pass on given \_data\_ every \_tick\_ seconds
-
-[Void](#std_Void)  
-
-Acts like a source but will never generate tokens\.
-
+[**Trigger**](#std_Trigger) : Pass on given \_data\_ every \_tick\_ seconds
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: test <a name="test"></a>
 
 This module organizes actors related to testing of Calvin and is only expected to be available during test\.
 
-
-
 ### Actors:
 
-[Sink](#test_Sink)  
+[**Sink**](#test_Sink) : Write tokens to standard output
 
-Write tokens to standard output
-
-[TestProcess](#test_TestProcess)  
-
-This is only intended to be used for testing\.
-
+[**TestProcess**](#test_TestProcess) : This is only intended to be used for testing\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: text <a name="text"></a>
 
 This module organizes actors related to text processing\.
 
-
-
 ### Actors:
 
-[Format](#text_Format)  
+[**Format**](#text_Format) : Format output according to 'fmt' using dict
 
-Format output according to &#x27;fmt&#x27; using dict
+[**Length**](#text_Length) : Return length of string
 
-[Length](#text_Length)  
+[**LineJoin**](#text_LineJoin) : Join strings into a text token using delimiter 'delim' \(defaults to '\\n'\)
 
-Return length of string
+[**Mustache**](#text_Mustache) : Formats string based on template and incoming dictionary
 
-[LineJoin](#text_LineJoin)  
+[**PrefixString**](#text_PrefixString) : Prepends \<prefix\> to input tokens and passes them to ouput port as strings
 
-Join strings into a text token using delimiter &#x27;delim&#x27; \(defaults to &#x27;\\n&#x27;\)
+[**RegexMatch**](#text_RegexMatch) : Apply the regex supplied as argument to the incoming text\.
 
-[Mustache](#text_Mustache)  
+[**Split**](#text_Split) : Split string into list of strings on delimiter 'delim'\. Consumes delimiter\.
 
-Formats string based on template and incoming dictionary
-
-[PrefixString](#text_PrefixString)  
-
-Prepends \&lt;prefix\&gt; to input tokens and passes them to ouput port as strings
-
-[RegexMatch](#text_RegexMatch)  
-
-Apply the regex supplied as argument to the incoming text\.
-
-[Split](#text_Split)  
-
-Split string into list of strings on delimiter &#x27;delim&#x27;\. Consumes delimiter\.
-
-[WordCount](#text_WordCount)  
-
-Count occurances of words in a stream of words\.
-
+[**WordCount**](#text_WordCount) : Count occurances of words in a stream of words\.
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: time <a name="time"></a>
 
 Actors related to timing\.
 
-
-
 ### Actors:
 
-[Datetime](#time_Datetime)  
+[**Datetime**](#time_Datetime) : Return a dictionary with current date and time\.
 
-Return a dictionary with current date and time\.
-
-[StrfTime](#time_StrfTime)  
-
-Return the current time as a string
-
-[Timestamp](#time_Timestamp)  
-
-Return the \(UTC\) time in seconds since Jan 1st 1970
-
+[**Timestamp**](#time_Timestamp) : Return the \(UTC\) time in seconds since Jan 1st 1970
 
 [\[Top\]](#Calvin)
-
+***
 ## Module: web <a name="web"></a>
 
-Actors related to timing\.
-
-
+This module provides actors related to web services\.
 
 ### Actors:
 
-[OpenWeatherMap](#web_OpenWeatherMap)  
+[**OpenWeatherMap**](#web_OpenWeatherMap) : Fetch weather data for given city\.
 
-Fetch weather data for given city\.
-
-[Twitter](#web_Twitter)  
-
-Post incoming tokens \(text\) as twitter status
-
+[**Twitter**](#web_Twitter) : Post incoming tokens \(text\) as twitter status
 
 [\[Top\]](#Calvin)
-
-## Actor: chart\.DynamicHBar(max\_req\_in\_progress=5, top\_to\_bottom=False, chart\_param=\{\}, dimension=8) <a name="chart_DynamicHBar"></a>
+***
+## Actor: chart\.DynamicHBar(max\_req\_in\_progress=5, top\_to\_bottom=false, chart\_param=\{\}, dimension=8) <a name="chart_DynamicHBar"></a>
 
 An actor for creating dynamic horizontal bar charts\.
+
 The chart is generating a dynamic bar chart from accumulated values and labels\.
+
 chart\_param:   Initial settings for the chart specific parameters
 dimension:     The number of accumulated values to show simultaneously
 top\_to\_bottom: If set to false the new values will roll in bottom instead
@@ -693,18 +393,25 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 ### Inports:
 
 **label** :  
+
 **value** :  
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
-## Actor: chart\.DynamicLine(max\_req\_in\_progress=5, left\_to\_right=False, chart\_param=\{\}, dimension=10) <a name="chart_DynamicLine"></a>
+***
+## Actor: chart\.DynamicLine(max\_req\_in\_progress=5, left\_to\_right=false, chart\_param=\{\}, dimension=10) <a name="chart_DynamicLine"></a>
 
 An actor for creating dynamic line charts\.
+
 The chart is generating a dynamic bar chart from accumulated values and labels\.
+
 chart\_param:         Initial settings for the chart specific parameters
 dimension:           The number of accumulated values to show simultaneously
 left\_to\_right:       If set to false the new values will roll in from right to left
@@ -713,18 +420,25 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 ### Inports:
 
 **label** :  
+
 **value** :  
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
-## Actor: chart\.DynamicVBar(max\_req\_in\_progress=5, left\_to\_right=True, chart\_param=\{\}, dimension=10) <a name="chart_DynamicVBar"></a>
+***
+## Actor: chart\.DynamicVBar(max\_req\_in\_progress=5, left\_to\_right=true, chart\_param=\{\}, dimension=10) <a name="chart_DynamicVBar"></a>
 
 An actor for creating dynamic vertical bar charts\.
+
 The chart is generating a dynamic bar chart from accumulated values and labels\.
+
 chart\_param:         Initial settings for the chart specific parameters
 dimension:           The number of accumulated values to show simultaneously
 left\_to\_right:       If set to false the new values will roll in from right to left
@@ -733,17 +447,23 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 ### Inports:
 
 **label** :  
+
 **value** :  
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
+***
 ## Actor: chart\.Meter(max\_req\_in\_progress=5, chart\_param=\{\}) <a name="chart_Meter"></a>
 
 An actor for creating meter charts with the meter showing latest value
+
 chart\_param: Initial settings for the chart specific parameters
 max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 
@@ -753,13 +473,18 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
+***
 ## Actor: chart\.StaticHBar(max\_req\_in\_progress=5, chart\_param=\{\}, dimension=8) <a name="chart_StaticHBar"></a>
 
 An actor for creating horizontal bar charts\.
+
 chart\_param:   Initial settings for the chart specific parameters
 dimension:     The number of accumulated values to show simultaneously
 max\_req\_in\_progress: Max nbr of async threads for requesting chart images
@@ -767,17 +492,23 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 ### Inports:
 
 **values** : list of values 
+
 **labels** : list of labels 
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
+***
 ## Actor: chart\.StaticVBar(max\_req\_in\_progress=5, chart\_param=\{\}, dimension=10) <a name="chart_StaticVBar"></a>
 
 An actor for creating vertical bar charts\.
+
 chart\_param:         Initial settings for the chart specific parameters
 dimension:           The number of accumulated values to show simultaneously
 max\_req\_in\_progress: Max nbr of async threads for requesting chart images
@@ -785,21 +516,27 @@ max\_req\_in\_progress: Max nbr of async threads for requesting chart images
 ### Inports:
 
 **values** : list of values 
+
 **labels** : list of labels 
 
 ### Outports:
 
-**img** : base64 representation of the chart. After decoding, use from_string()             in the image library to unpack the image. 
+**img** : base64 representation of the chart\. After decoding, use from\_string\(\)             in the image library to unpack the image\. 
+
+### Requires:
+
+calvinsys\.charts\.chart\_handler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: chart\]](#chart)
-
-## Actor: exception\.ExceptionHandler(replacement=None, replace=False) <a name="exception_ExceptionHandler"></a>
+***
+## Actor: exception\.ExceptionHandler(replacement=null, replace=false) <a name="exception_ExceptionHandler"></a>
 
 Scan tokens for Exceptions\.
+
 Any non\-exception or EOS is simply passed on\. Exceptions other than EOS are replaced
-with an EOS token on the ouput &#x27;token&#x27; port unless optional &#x27;replace&#x27; argument is true,
-in which case &#x27;replacement&#x27; argument \(defaults to null\) is produced\.
-Any exception \(including EOS\) are produces its reason on the &#x27;status&#x27; output port\.
+with an EOS token on the ouput 'token' port unless optional 'replace' argument is true,
+in which case 'replacement' argument \(defaults to null\) is produced\.
+Any exception \(including EOS\) are produces its reason on the 'status' output port\.
 
 ### Inports:
 
@@ -808,13 +545,14 @@ Any exception \(including EOS\) are produces its reason on the &#x27;status&#x27
 ### Outports:
 
 **token** : input token or EOS/replacement on exception 
-**status** : reason for any exception tokens encountered (including EOS) 
+
+**status** : reason for any exception tokens encountered \(including EOS\) 
 
 [\[Top\]](#Calvin) [\[Module: exception\]](#exception)
-
+***
 ## Actor: exception\.IsEOS() <a name="exception_IsEOS"></a>
 
-Return &#x27;true&#x27; if token is EOS\-token
+Return 'true' if token is EOS\-token
 
 ### Inports:
 
@@ -822,91 +560,347 @@ Return &#x27;true&#x27; if token is EOS\-token
 
 ### Outports:
 
-**status** : &#x27;true&#x27; if input token is EOS-token, false otherwise 
+**status** : 'true' if input token is EOS\-token, false otherwise 
 
 [\[Top\]](#Calvin) [\[Module: exception\]](#exception)
+***
+## Actor: flow\.Alternate(order) <a name="flow_Alternate"></a>
 
-## Actor: io\.Display() <a name="io_Display"></a>
-
-Control a display
+Fetch tokens from the fan\-in port in the order given by the argument 'order'
 
 ### Inports:
 
-**text** : text to display 
+**token** : incoming tokens from connected ports in order _Properties(routing:collect\-all\-tagged)_
 
+### Outports:
 
+**token** : tokens collected from ports as given by order 
 
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Alternate2() <a name="flow_Alternate2"></a>
 
-[\[Top\]](#Calvin) [\[Module: io\]](#io)
+Alternating between two streams of tokens
 
+### Inports:
+
+**token\_1** : first token stream 
+
+**token\_2** : second token stream 
+
+### Outports:
+
+**token** : resulting token stream 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Collect() <a name="flow_Collect"></a>
+
+Collect tokens from many ports on the inport
+
+### Inports:
+
+**token** : collecting token stream _Properties(routing:collect\-unordered)_
+
+### Outports:
+
+**token** : resulting token stream 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.CollectCompleteDict(mapping) <a name="flow_CollectCompleteDict"></a>
+
+Collect tokens from token port, forming a dict according to mapping\. Will only produce
+a complete dictionary\.
+
+### Inports:
+
+**token** : token _Properties(routing:collect\-all\-tagged)_
+
+### Outports:
+
+**dict** : Collected dictionary according to 'mapping' 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.CollectDict(mapping) <a name="flow_CollectDict"></a>
+
+Collect tokens from token port, forming a dict according to mapping\. May produce
+a partial dictionary\.
+
+### Inports:
+
+**token** : token _Properties(routing:collect\-any\-tagged)_
+
+### Outports:
+
+**dict** : Collected dictionary according to 'mapping' 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Dealternate(order) <a name="flow_Dealternate"></a>
+
+Route tokens to the ports connected to the fan\-out port token in the order given by the argument 'order'
+
+### Inports:
+
+**token** : Any token 
+
+### Outports:
+
+**token** : Dispatching tokens to connected ports in order _Properties(routing:dispatch\-ordered)_
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Dealternate2() <a name="flow_Dealternate2"></a>
+
+Split token stream into two streams of tokens \(odd and even tokens\)
+
+### Inports:
+
+**token** : incoming token stream 
+
+### Outports:
+
+**token\_1** : first token stream 
+
+**token\_2** : second token stream 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Deselect() <a name="flow_Deselect"></a>
+
+Route token from 'case\_true' or 'case\_false' to 'data' port depending on 'select'
+
+Deselect assumes 'false' or 'true' as input, values outside that
+range will default to 'case\_false'\.
+
+### Inports:
+
+**case\_false** : Token to output 'data' if select token is 'false' 
+
+**case\_true** : Token to output 'data' if select token is 'true' 
+
+**select** : Select which inport will propagate to 'data' port 
+
+### Outports:
+
+**data** : Token from 'case\_true' or 'case\_false' port 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Dispatch() <a name="flow_Dispatch"></a>
+
+Dispatch tokens to all connected outports, aiming at keeping all queues equal, i\.e\. the token will end up in the smallest queue at all times\.
+
+### Inports:
+
+**token** : incoming token stream 
+
+### Outports:
+
+**token** : outgoing token stream _Properties(routing:balanced)_
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.DispatchDict(mapping) <a name="flow_DispatchDict"></a>
+
+Route tokens to the ports connected to the fan\-out port token according to 'mapping'
+
+For unrecognized mappings tokens are routed to 'default' port\.
+
+### Inports:
+
+**dict** : dictionary 
+
+### Outports:
+
+**token** : Dispatching tokens to connected ports according to 'mapping' _Properties(routing:dispatch\-mapped)_
+
+**default** : Default route for unknown token values 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Init(data) <a name="flow_Init"></a>
+
+Insert an initial token \(data\) before passing all others through
+
+### Inports:
+
+**in** : Any token 
+
+### Outports:
+
+**out** : Data given as parameter followed by data from in port 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Join() <a name="flow_Join"></a>
+
+Join two streams of tokens
+
+### Inports:
+
+**token\_1** : first token stream 
+
+**token\_2** : second token stream 
+
+### Outports:
+
+**token** : resulting token stream 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Select() <a name="flow_Select"></a>
+
+Route 'data' token to 'case\_true' or 'case\_false' port depending on 'select'
+
+Select assumes false or true as input, values outside that
+range will default to 'case\_false'\.
+
+### Inports:
+
+**select** : Select output for token on 'data' port 
+
+**data** : Token to send to 'case\_true' or 'case\_false' port 
+
+### Outports:
+
+**case\_false** : Token from input 'data' if select token is false 
+
+**case\_true** : Token from input 'data' if select token is true 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Switch() <a name="flow_Switch"></a>
+
+Switch data paths depending on 'switch'
+
+Switch assumes 'false' or 'true' as input to 'switch', other values are considered 'false'\.
+
+### Inports:
+
+**switch** : Switch data paths a\-\>b, b\-\>a if 'true, else a\-\>a, b\-\>b 
+
+**a** : token 
+
+**b** : token 
+
+### Outports:
+
+**a** : token 
+
+**b** : token 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Terminator() <a name="flow_Terminator"></a>
+
+Acts like a true sink\.
+
+This behaviour is useful if an actor produces outputs that will never be used
+in a particular application\. Because of how the runtime works, all output
+ports must be connected before the application can run, so leaving a port
+unconnected is not an option\.
+
+### Inports:
+
+**void** : A port that will consume tokens 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
+## Actor: flow\.Void() <a name="flow_Void"></a>
+
+Acts like a source but will never generate tokens\.
+
+This behaviour is useful if an actor has inputs that will never be used
+in a particular application\. Because of how the runtime works, all input
+ports must be connected before the application can run, so leaving a port
+unconnected is not an option\.
+
+### Outports:
+
+**void** : A port that will never produce tokens 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
 ## Actor: io\.FileReader() <a name="io_FileReader"></a>
 
 Read a file line by line, and send each line as a token on output port
 
 ### Inports:
 
-**filename** : File to read. If file doesn&#x27;t exist, an ExceptionToken is produced 
+**filename** : File to read\. If file doesn't exist, an ExceptionToken is produced 
 
 ### Outports:
 
-**out** : Each token is a line of text, or EOSToken. 
+**out** : Each token is a line of text, or EOSToken\. 
+
+### Requires:
+
+calvinsys\.io\.filehandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
+## Actor: io\.FileWriter(basename, suffix="") <a name="io_FileWriter"></a>
 
-## Actor: io\.FileWriter(basename, suffix=&quot;&quot;) <a name="io_FileWriter"></a>
-
-Writes input &#x27;data&#x27; to file &#x27;basename&#x27; \+ some counter \+ &#x27;\.&#x27; \+ suffix
+Writes input 'data' to file 'basename' \+ some counter \+ '\.' \+ suffix
 End of stream token changes file
 
 ### Inports:
 
 **data** : data 
 
+### Requires:
 
-
+calvinsys\.io\.filehandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
+***
 ## Actor: io\.GPIOPWM(gpio\_pin, frequency, dutycycle) <a name="io_GPIOPWM"></a>
 
-GPIO pulse width modulation on \&lt;pin\&gt;\.
+GPIO pulse width modulation on \<pin\>\.
 
 ### Inports:
 
 **dutycycle** : change dutycycle 
+
 **frequency** : change frequency 
 
+### Requires:
 
-
+calvinsys\.io\.gpiohandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
+***
 ## Actor: io\.GPIOReader(gpio\_pin, edge, pull) <a name="io_GPIOReader"></a>
 
-Edge triggered GPIO state reader for pin \&lt;pin\&gt;
-
-
-
+Edge triggered GPIO state reader for pin \<pin\>
 
 ### Outports:
 
 **state** : 0/1 when low/high edge detected 
 
-[\[Top\]](#Calvin) [\[Module: io\]](#io)
+### Requires:
 
+calvinsys\.io\.gpiohandler
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
 ## Actor: io\.GPIOWriter(gpio\_pin) <a name="io_GPIOWriter"></a>
 
-Set state of GPIO pin \&lt;pin\&gt;\.
+Set state of GPIO pin \<pin\>\.
 
 ### Inports:
 
 **state** : 1/0 for state high/low 
 
+### Requires:
 
-
+calvinsys\.io\.gpiohandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
+***
 ## Actor: io\.Log(loglevel) <a name="io_Log"></a>
 
 Write data to calvin log using specified loglevel\.
@@ -916,11 +910,8 @@ Supported loglevels: INFO, WARNING, ERROR
 
 **data** : data to be logger 
 
-
-
-
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
+***
 ## Actor: io\.Print() <a name="io_Print"></a>
 
 Print data to standard out of runtime\. Note that what constitutes standard out varies\.
@@ -929,78 +920,52 @@ Print data to standard out of runtime\. Note that what constitutes standard out 
 
 **token** : data to write 
 
+### Requires:
 
-
+calvinsys\.io\.stdout
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
-## Actor: io\.SerialPort(devicename, baudrate, parity=&quot;N&quot;, bytesize=8, xonxoff=0, rtscts=0, timeout=0, stopbits=1) <a name="io_SerialPort"></a>
+***
+## Actor: io\.SerialPort(devicename, baudrate, parity="N", bytesize=8, xonxoff=0, rtscts=0, timeout=0, stopbits=1) <a name="io_SerialPort"></a>
 
 Read/write data from serial port\.
 
 ### Inports:
 
-**in** : Tokens to write. 
+**in** : Tokens to write\. 
 
 ### Outports:
 
-**out** : Tokens read. 
+**out** : Tokens read\. 
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
+***
 ## Actor: io\.StandardIn() <a name="io_StandardIn"></a>
 
 Reads from Standard IN, and send each read line as a token on output port
 
-
-
-
 ### Outports:
 
-**out** : Each token is a line of text, or EOSToken. 
+**out** : Each token is a line of text, or EOSToken\. 
+
+### Requires:
+
+calvinsys\.io\.filehandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
-
-## Actor: json\.CollectCompleteDict(mapping) <a name="json_CollectCompleteDict"></a>
-
-Collect tokens from token port, forming a dict according to mapping\. Will only produce
-a complete dictionary\.
-
-### Inports:
-
-**token** : token (_{&#x27;routing&#x27;: u&#x27;collect-all-tagged&#x27;}_)
-
-### Outports:
-
-**dict** : Collected dictionary according to &#x27;mapping&#x27;  
-
-[\[Top\]](#Calvin) [\[Module: json\]](#json)
-
-## Actor: json\.CollectDict(mapping) <a name="json_CollectDict"></a>
-
-Collect tokens from token port, forming a dict according to mapping\. May produce
-a partial dictionary\.
-
-### Inports:
-
-**token** : token (_{&#x27;routing&#x27;: u&#x27;collect-any-tagged&#x27;}_)
-
-### Outports:
-
-**dict** : Collected dictionary according to &#x27;mapping&#x27;  
-
-[\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.Dict(n=1) <a name="json_Dict"></a>
 
 Create a dict
-Consume &#x27;n&#x27; key/value pairs to produce a dictionary, &#x27;n&#x27; defaults to 1\.
-If &#x27;n&#x27; is zero or negative, consume key/value pairs until EOS encountered
+
+Consume 'n' key/value pairs to produce a dictionary, 'n' defaults to 1\.
+If 'n' is zero or negative, consume key/value pairs until EOS encountered
 on both input ports\. If EOS is only encountered on one port, produce an execption\.
 
 ### Inports:
 
 **key** : key must be string 
+
 **value** : can be any token 
 
 ### Outports:
@@ -1008,43 +973,29 @@ on both input ports\. If EOS is only encountered on one port, produce an execpti
 **dict** : dictionary or Exception 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
-## Actor: json\.DispatchDict(mapping) <a name="json_DispatchDict"></a>
-
-Route tokens to the ports connected to the fan\-out port token according to &#x27;mapping&#x27;
-For unrecognized mappings tokens are routed to &#x27;default&#x27; port\.
-
-### Inports:
-
-**dict** : dictionary 
-
-### Outports:
-
-**token** : Dispatching tokens to connected ports according to &#x27;mappgin&#x27;  (_{&#x27;routing&#x27;: u&#x27;dispatch-mapped&#x27;}_)
-**default** : Default route for unknown token values 
-
-[\[Top\]](#Calvin) [\[Module: json\]](#json)
-
-## Actor: json\.FromString(exception\_output=None) <a name="json_FromString"></a>
+***
+## Actor: json\.FromString(exception\_output=null) <a name="json_FromString"></a>
 
 Transform JSON\-formatted string to value
+
 Invalid input will produce an Exception token as output unless another value is supplied
-through the optional &#x27;exception\_output&#x27; argument\.
-N\.B\. Using &#x27;null&#x27; for &#x27;exception\_output&#x27; will produce an ExceptionToken rather than &#x27;null&#x27;\.
+through the optional 'exception\_output' argument\.
+N\.B\. Using 'null' for 'exception\_output' will produce an ExceptionToken rather than 'null'\.
 
 ### Inports:
 
-**string** : JSON-formatted string 
+**string** : JSON\-formatted string 
 
 ### Outports:
 
 **data** : data read from input string 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.GetValue() <a name="json_GetValue"></a>
 
 Extract a value from a container using key/index
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1053,17 +1004,19 @@ Produce an ExceptionToken if mapping between key and \(sub\-\)container is incor
 ### Inports:
 
 **container** : a dictionary, list or a nested mix of them 
-**key** : index (integer), key (string), or a (possibly mixed) list for nested containers 
+
+**key** : index \(integer\), key \(string\), or a \(possibly mixed\) list for nested containers 
 
 ### Outports:
 
 **value** : value for the key/index/list 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.GetValues() <a name="json_GetValues"></a>
 
 Extract values from a container using list of keys/indices
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1072,17 +1025,19 @@ Produce an ExceptionToken if mapping between key and \(sub\-\)container is incor
 ### Inports:
 
 **container** : a dictionary, list or a nested mix of them 
-**keys** : A list of items to access using index (integer), key (string), or a (possibly mixed) list for nested containers 
+
+**keys** : A list of items to access using index \(integer\), key \(string\), or a \(possibly mixed\) list for nested containers 
 
 ### Outports:
 
 **values** : A list of values for the specifiers in keys 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.Items() <a name="json_Items"></a>
 
 Produce all items from a list as a sequence of tokens\.
+
 Produce an exception token if data is not a list\.
 
 ### Inports:
@@ -1094,16 +1049,17 @@ Produce an exception token if data is not a list\.
 **item** : items of list in order 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
-## Actor: json\.List(pre\_list=None, post\_list=None, n=1) <a name="json_List"></a>
+***
+## Actor: json\.List(pre\_list=null, post\_list=null, n=1) <a name="json_List"></a>
 
 Create a list\.
-Consumes &#x27;n&#x27; tokens  to produce a list, &#x27;n&#x27; defaults to 1\. If &#x27;n&#x27; is zero or negative,
+
+Consumes 'n' tokens  to produce a list, 'n' defaults to 1\. If 'n' is zero or negative,
 consumes tokens until EOS encountered \(variable list length\)\.
 The optional arguments pre\_list and post\_list are used to prepend and extend the list before
 delivering the final list\.
-Will produce an ExceptionToken if EOS is encountered when n \&gt; 0, or if an ExceptionToken is
-encountered regardless of value of &#x27;n&#x27;\.
+Will produce an ExceptionToken if EOS is encountered when n \> 0, or if an ExceptionToken is
+encountered regardless of value of 'n'\.
 
 ### Inports:
 
@@ -1114,10 +1070,11 @@ encountered regardless of value of &#x27;n&#x27;\.
 **list** : a list of consumed items 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.SetDefault() <a name="json_SetDefault"></a>
 
 Modify a dictionary part of container if key does not exist \(key must be string\)
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1127,7 +1084,9 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 ### Inports:
 
 **container** : a list or dictionary 
-**key** : key (string), or a (possibly mixed) list for nested containers 
+
+**key** : key \(string\), or a \(possibly mixed\) list for nested containers 
+
 **value** : default value to set 
 
 ### Outports:
@@ -1135,10 +1094,11 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 **container** : a modified container 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.SetDefaults() <a name="json_SetDefaults"></a>
 
 Modify a dictionary part of container if key does not exist \(key must be string\)
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1148,7 +1108,9 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 ### Inports:
 
 **container** : a list or dictionary 
-**keys** : A list of keys (string), or a (possibly mixed) list for nested containers (must point to dictionary key) 
+
+**keys** : A list of keys \(string\), or a \(possibly mixed\) list for nested containers \(must point to dictionary key\) 
+
 **values** : A list of default values to set 
 
 ### Outports:
@@ -1156,10 +1118,11 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 **container** : a modified container 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.SetValue() <a name="json_SetValue"></a>
 
 Modify a container \(list or dictionary\)
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1169,7 +1132,9 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 ### Inports:
 
 **container** : a list or dictionary 
-**key** : index (integer), key (string), or a (possibly mixed) list for nested containers 
+
+**key** : index \(integer\), key \(string\), or a \(possibly mixed\) list for nested containers 
+
 **value** : value to set 
 
 ### Outports:
@@ -1177,10 +1142,11 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 **container** : a modified container 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
+***
 ## Actor: json\.SetValues() <a name="json_SetValues"></a>
 
 Modify a container \(list or dictionary\)
+
 If container is a list then the key must be an integer index \(zero\-based\), or a list of indices if for nested lists\.
 If container is a dictionary the key must be a string or list of \(string\) keys for nested dictionaries\.
 It is OK to make a key list of mixed strings and integers if the container comprises nested dictionaries and lists\.
@@ -1190,7 +1156,9 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 ### Inports:
 
 **container** : a list or dictionary 
-**keys** : A list of indices (integer), keys (string), or a (possibly mixed) list for nested containers 
+
+**keys** : A list of indices \(integer\), keys \(string\), or a \(possibly mixed\) list for nested containers 
+
 **values** : A list of values to set for the corresponding keys 
 
 ### Outports:
@@ -1198,12 +1166,13 @@ N\.B\. This actor will incur a performance penalty from a deep copy operation\. 
 **container** : a modified container 
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
-
-## Actor: json\.ToString(exception\_output=None) <a name="json_ToString"></a>
+***
+## Actor: json\.ToString(exception\_output=null) <a name="json_ToString"></a>
 
 Transform data to JSON\-string
-Exception tokens will produce &quot;null&quot; as output unless another value is supplied
-through the optional &#x27;exception\_output&#x27; argument\.
+
+Exception tokens will produce "null" as output unless another value is supplied
+through the optional 'exception\_output' argument\.
 
 ### Inports:
 
@@ -1211,10 +1180,75 @@ through the optional &#x27;exception\_output&#x27; argument\.
 
 ### Outports:
 
-**string** : JSON-formatted string 
+**string** : JSON\-formatted string 
+
+### Requires:
+
+calvinsys\.native\.python\-json
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
+***
+## Actor: math\.Compute(op) <a name="math_Compute"></a>
 
+Perform a OP b where OP is the operator passed as \(a string\) argument\.
+
+Allowed values for OP are:
+\+, \-, \*, /, div \(integer division\), mod \(modulo\)
+
+### Inports:
+
+**a** : a token 
+
+**b** : a token 
+
+### Outports:
+
+**result** : result of 'a' OP 'b' 
+
+### Requires:
+
+calvinsys\.math\.arithmetic
+
+[\[Top\]](#Calvin) [\[Module: math\]](#math)
+***
+## Actor: math\.Evaluate(expr) <a name="math_Evaluate"></a>
+
+Evaluate arithmetic expression 'expr' with two arguments, passed as \(a string\) argument\.
+
+### Inports:
+
+**x** : a number 
+
+**y** : a number 
+
+### Outports:
+
+**result** : value expr with x and y substituted for given values 
+
+### Requires:
+
+calvinsys\.math\.eval
+
+[\[Top\]](#Calvin) [\[Module: math\]](#math)
+***
+## Actor: math\.Random(lower, upper) <a name="math_Random"></a>
+
+Produce random integer in range \[lower \.\.\. upper\-1\]
+
+### Inports:
+
+**trigger** : Any token 
+
+### Outports:
+
+**integer** : Random integer in range \[lower \.\.\. upper\-1\] 
+
+### Requires:
+
+calvinsys\.math\.rng
+
+[\[Top\]](#Calvin) [\[Module: math\]](#math)
+***
 ## Actor: media\.Camera(device=0, width=640, height=480) <a name="media_Camera"></a>
 
 When input trigger goes high fetch image from given device\.
@@ -1227,8 +1261,12 @@ When input trigger goes high fetch image from given device\.
 
 **image** : generated image 
 
-[\[Top\]](#Calvin) [\[Module: media\]](#media)
+### Requires:
 
+calvinsys\.media\.camerahandler
+
+[\[Top\]](#Calvin) [\[Module: media\]](#media)
+***
 ## Actor: media\.FaceDetect() <a name="media_FaceDetect"></a>
 
 Detect faces in a jpg\-image
@@ -1239,10 +1277,14 @@ Detect faces in a jpg\-image
 
 ### Outports:
 
-**faces** : non-zero if face detected 
+**faces** : non\-zero if face detected 
+
+### Requires:
+
+calvinsys\.media\.image
 
 [\[Top\]](#Calvin) [\[Module: media\]](#media)
-
+***
 ## Actor: media\.ImageRenderer(width=640, height=480) <a name="media_ImageRenderer"></a>
 
 Render image\.
@@ -1251,11 +1293,12 @@ Render image\.
 
 **image** : image to render 
 
+### Requires:
 
-
+calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: media\]](#media)
-
+***
 ## Actor: media\.IPCamera() <a name="media_IPCamera"></a>
 
 When input trigger goes high, fetch image from given device\.
@@ -1267,60 +1310,29 @@ When input trigger goes high, fetch image from given device\.
 ### Outports:
 
 **image** : generated image 
+
 **status** : 200/404/whatever 
 
-[\[Top\]](#Calvin) [\[Module: media\]](#media)
+### Requires:
 
+calvinsys\.attribute\.private, calvinsys\.native\.python\-base64, calvinsys\.network\.httpclienthandler
+
+[\[Top\]](#Calvin) [\[Module: media\]](#media)
+***
 ## Actor: media\.MediaPlayer(media\_file) <a name="media_MediaPlayer"></a>
 
-Play media file  \&lt;mediafile\&gt;\.
+Play media file  \<mediafile\>\.
 
 ### Inports:
 
-**play** : Play &lt;mediafile&gt; when True 
+**play** : Play \<mediafile\> when True 
 
+### Requires:
 
-
+calvinsys\.media\.mediaplayer
 
 [\[Top\]](#Calvin) [\[Module: media\]](#media)
-
-## Actor: media\.Speak() <a name="media_Speak"></a>
-
-Speak token out loud
-
-### Inports:
-
-**token** : any token 
-
-
-
-
-[\[Top\]](#Calvin) [\[Module: media\]](#media)
-
-## Actor: misc\.CalvinDeployerA(control\_uri=None) <a name="misc_CalvinDeployerA"></a>
-
-Deploys a calvin script to a runtime
-
-### Inports:
-
-**control_uri** : a control_uri instead of as argument (connect Void actor if using argument) 
-**name** : deployed apps name as string 
-**script** : Script as text 
-**deploy_info** : deploy_info as text or None 
-**status** : Connected from HTTPPost Actor 
-**header** : Connected from HTTPPost Actor 
-**data** : Connected from HTTPPost Actor 
-
-### Outports:
-
-**app_info** : Application id and placement in dictionary or exception token when failed 
-**URL** : Connected to HTTPPost Actor 
-**params** : Connected to HTTPPost Actor 
-**header** : Connected to HTTPPost Actor 
-**data** : Connected to HTTPPost Actor 
-
-[\[Top\]](#Calvin) [\[Module: misc\]](#misc)
-
+***
 ## Actor: misc\.ExplicitStateExample() <a name="misc_ExplicitStateExample"></a>
 
 Demonstrate \(and test\) explicit state handling in actors\.
@@ -1333,24 +1345,28 @@ we need to explicitly handle set/get state for the custom wrap object\.
 
 ### Outports:
 
-**token** : a string with input token wrapped in &#x27;(((&#x27; and &#x27;)))&#x27; 
+**token** : a string with input token wrapped in '\(\(\(' and '\)\)\)' 
 
 [\[Top\]](#Calvin) [\[Module: misc\]](#misc)
-
+***
 ## Actor: net\.BasicAuthHeader() <a name="net_BasicAuthHeader"></a>
 
 Generate Basic Authorization header from username/password
 
 ### Inports:
 
-**credential** : JSon with values for &quot;username&quot; and &quot;password&quot; 
+**credential** : JSon with values for "username" and "password" 
 
 ### Outports:
 
 **header** : Authorization header 
 
-[\[Top\]](#Calvin) [\[Module: net\]](#net)
+### Requires:
 
+calvinsys\.native\.python\-base64
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
 ## Actor: net\.HTTPGet() <a name="net_HTTPGet"></a>
 
 Get contents of URL
@@ -1358,17 +1374,25 @@ Get contents of URL
 ### Inports:
 
 **URL** : URL to get 
+
 **params** : Optional parameters to request as a JSON dictionary 
+
 **header** : JSON dictionary with headers to include in request 
 
 ### Outports:
 
 **status** : 200/404/whatever 
+
 **header** : JSON dictionary of incoming headers 
+
 **data** : body of request 
 
-[\[Top\]](#Calvin) [\[Module: net\]](#net)
+### Requires:
 
+calvinsys\.network\.httpclienthandler
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
 ## Actor: net\.HTTPPost() <a name="net_HTTPPost"></a>
 
 POST data to URL, retrieving reply
@@ -1376,18 +1400,27 @@ POST data to URL, retrieving reply
 ### Inports:
 
 **URL** : URL to post to 
+
 **params** : Optional parameters to request as a JSON dictionary 
+
 **header** : JSON dictionary with headers to include in request 
+
 **data** : data to send to URL 
 
 ### Outports:
 
 **status** : 200/404/whatever 
+
 **header** : JSON dictionary of incoming headers 
+
 **data** : body of request 
 
-[\[Top\]](#Calvin) [\[Module: net\]](#net)
+### Requires:
 
+calvinsys\.native\.python\-json, calvinsys\.network\.httpclienthandler
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
 ## Actor: net\.HTTPPut() <a name="net_HTTPPut"></a>
 
 PUT data to URL, retrieving reply
@@ -1395,118 +1428,167 @@ PUT data to URL, retrieving reply
 ### Inports:
 
 **URL** : URL to get 
+
 **params** : Optional parameters to request as a JSON dictionary 
+
 **header** : JSON dictionary with headers to include in request 
+
 **data** : data to send to URL 
 
 ### Outports:
 
 **status** : 200/404/whatever 
+
 **header** : JSON dictionary of incoming headers 
+
 **data** : body of request 
 
-[\[Top\]](#Calvin) [\[Module: net\]](#net)
+### Requires:
 
-## Actor: net\.LWM2MRead(uri) <a name="net_LWM2MRead"></a>
-
-Read value of LWM2M device via a LWM2M server\.
-Argument \`uri\` includes the resource path, e\.g\.
-\&lt;host\&gt;:\&lt;port\&gt;/api/clients/\&lt;client\&gt;/3303/0/5700
-
-### Inports:
-
-**trigger** : any token to trigger reading 
-
-### Outports:
-
-**status** : 200/404/whatever 
-**data** : response value or null on error 
+calvinsys\.native\.python\-json, calvinsys\.network\.httpclienthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.MQTTPublisher(host, port, settings) <a name="net_MQTTPublisher"></a>
 
-Publish all incoming messages to given broker&quot;
+Publish all incoming messages to given broker"
+
 Arguments:
-host: \&lt;ip/name of of mqtt broker\&gt;,
-port: \&lt;port to use on mqtt broker\&gt;,
+  host: \<ip/name of of mqtt broker\>,
+  port: \<port to use on mqtt broker\>,
+
 Settings is a dictionary with optional arguments:
-\{
-&quot;ca\-cert\-file&quot;: \&lt;ca certificate file\&gt;,
-&quot;verify\-hostname&quot;: \&lt;False iff hostname in cert should not be verified\&gt;,
-&quot;client\-cert\-file&quot; : \&lt;client certificate file\&gt;,
-&quot;client\-key\-file&quot; : \&lt;client key file\&gt;,
-&quot;username&quot;: \&lt;self explanatory\&gt;,
-&quot;password&quot;: \&lt;self explanatory\&gt;,
-&quot;will\-topic&quot; : \&lt;topic of mqtt will\&gt;
-&quot;will\-payload&quot; : \&lt;payload of mqtt will\&gt;
-\}
+
+    {
+      "ca-cert-file": <ca certificate file>,
+      "verify-hostname": <False iff hostname in cert should not be verified>,
+      "client-cert-file" : <client certificate file>,
+      "client-key-file" : <client key file>,
+      "username": <self explanatory>,
+      "password": <self explanatory>,
+      "will-topic" : <topic of mqtt will>
+      "will-payload" : <payload of mqtt will>
+    }
 
 ### Inports:
 
 **topic** : topic of message 
+
 **payload** : payload of message 
 
+### Requires:
 
-
+calvinsys\.network\.mqtthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.MQTTSubscriber(host, port, topics, settings) <a name="net_MQTTSubscriber"></a>
 
 Subscribe to given topics \(list of mqtt \), output messages on message\-port
+
 Arguments:
-host: \&lt;ip/name of mqtt broker\&gt;,
-port: \&lt;port to use on mqtt broker\&gt;,
-topics: \&lt;list of topics to subscribe to\&gt;
+  host: \<ip/name of mqtt broker\>,
+  port: \<port to use on mqtt broker\>,
+  topics: \<list of topics to subscribe to\>
+
 settings is a dictionary with optional arguments :
-&quot;ca\-cert\-file&quot;: \&lt;ca certificate file\&gt;,
-&quot;verify\-hostname&quot;: \&lt;False iff hostname in cert should not be verified\&gt;,
-&quot;client\-cert\-file&quot; : \&lt;client certificate file\&gt;,
-&quot;client\-key\-file&quot; : \&lt;client key file\&gt;,
-&quot;username&quot;: \&lt;self explanatory\&gt;,
-&quot;password&quot;: \&lt;self explanatory\&gt;,
-&quot;will\-topic&quot; : \&lt;topic of mqtt will\&gt;
-&quot;will\-payload&quot; : \&lt;payload of mqtt will\&gt;
 
-
-
+    {
+      "ca-cert-file": <ca certificate file>,
+      "verify-hostname": <False iff hostname in cert should not be verified>,
+      "client-cert-file" : <client certificate file>,
+      "client-key-file" : <client key file>,
+      "username": <self explanatory>,
+      "password": <self explanatory>,
+      "will-topic" : <topic of mqtt will>
+      "will-payload" : <payload of mqtt will>
+    }
 
 ### Outports:
 
-**message** : dictionary {&quot;topic&quot;: &lt;topic&gt;, &quot;payload&quot;: &lt;payload&gt;} 
+**message** : dictionary \{"topic": \<topic\>, "payload": \<payload\>\} 
+
+### Requires:
+
+calvinsys\.network\.mqtthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.OPCUAPoller(endpoint, interval, nodeids) <a name="net_OPCUAPoller"></a>
 
-An OPCUA Client\. Connects to given OPCUA server and polls given node id&#x27;s at given interval
-nodeids are of the form ns=\&lt;\#\&gt;;s=\&lt;string\&gt;
+An OPCUA Client\. Connects to given OPCUA server and polls given node id's at given interval
+nodeids are of the form ns=\<\#\>;s=\<string\>\.
 
-
-
+    {
+      "Status": {
+        "Doc": <human readable description of status code>,
+        "Code": <status code>,
+        "Name": <name of status code>
+        },
+      "Name": <name of variable>,
+      "ServerTimestamp": <server timestamp>,
+      "SourceTimestamp": <source timestamp>,
+      "CalvinTimestamp": <local timestamp>
+      "Value": <variable value>,
+      "Type": <type of variable (or contents for compound variables)>,
+      "Id": <id of variable>
+    }
 
 ### Outports:
 
-**variable** : { 
+**variable** :  
+
+### Requires:
+
+calvinsys\.events\.timer, calvinsys\.opcua\.client
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.OPCUASubscriber(endpoint, nodeids) <a name="net_OPCUASubscriber"></a>
 
-An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id&#x27;s
-nodeids are of the form ns=\&lt;\#\&gt;;s=\&lt;string\&gt;
+An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id's
+nodeids are of the form ns=\<\#\>;s=\<string\>\.
 
-
-
+    {
+      "Status": {
+        "Doc": <human readable description of status code>,
+        "Code": <status code>,
+        "Name": <name of status code>
+        },
+      "Name": <name of variable>,
+      "ServerTimestamp": <server timestamp>,
+      "SourceTimestamp": <source timestamp>,
+      "CalvinTimestamp": <local timestamp>
+      "Value": <variable value>,
+      "Type": <type of variable (or contents for compound variables)>,
+      "Id": <id of variable>
+    }
 
 ### Outports:
 
-**variable** : { 
+**variable** :  
+
+### Requires:
+
+calvinsys\.opcua\.client
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
+## Actor: net\.SimpleUDPListener(address) <a name="net_SimpleUDPListener"></a>
 
-## Actor: net\.SimpleUDP(address, port) <a name="net_SimpleUDP"></a>
+Listen for UDP messages on a given port\. Address is of the form "ip:port" \(note: ip is ipv4\)
+
+### Outports:
+
+**data** : data in packets received on the UDP port will forwarded as tokens\. 
+
+### Requires:
+
+calvinsys\.network\.serverhandler
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
+## Actor: net\.SimpleUDPSender(address, port) <a name="net_SimpleUDPSender"></a>
 
 Send all incoming tokens to given address/port over UDP
 
@@ -1514,28 +1596,34 @@ Send all incoming tokens to given address/port over UDP
 
 **data** : Each received token will be sent to address set via control port 
 
+### Requires:
 
-
+calvinsys\.network\.socketclienthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
-## Actor: net\.TCPClient(delimiter=&quot;\\r\\n&quot;, mode=&quot;delimiter&quot;) <a name="net_TCPClient"></a>
+***
+## Actor: net\.TCPClient(delimiter="\\r\\n", mode="delimiter") <a name="net_TCPClient"></a>
 
 Etablish a TCP connection and forward all tokens\.
 Any recevied data on the TCP connection is forwarded according to protocol\.
 
 ### Inports:
 
-**data_in** : Each received token will be sent out through the TCP connection. 
-**control_in** : Each z&lt;a token will be sent out through the TCP connection. 
+**data\_in** : Each received token will be sent out through the TCP connection\. 
+
+**control\_in** : Each received token will be sent out through the TCP connection\. 
 
 ### Outports:
 
-**data_out** : Data received on the TCP connection will be sent as tokens. 
+**data\_out** : Data received on the TCP connection will be sent as tokens\. 
+
+### Requires:
+
+calvinsys\.native\.python\-re, calvinsys\.network\.socketclienthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
-## Actor: net\.TCPServer(delimiter=&quot;\\r\\n&quot;, max\_length=8192, mode=&quot;line&quot;) <a name="net_TCPServer"></a>
+***
+## Actor: net\.TCPServer(delimiter="\\r\\n", max\_length=8192, mode="line") <a name="net_TCPServer"></a>
 
 Etablish a TCP connection and forward all tokens except EOST on this connection\.
 Any recevied data on the TCP connection is forwarded according to either Line mode or Raw mode\.
@@ -1543,120 +1631,143 @@ Any recevied data on the TCP connection is forwarded according to either Line mo
 ### Inports:
 
 **host** : The host name as a string 
+
 **port** : The port number 
-**handle** : A handle to the connection for which the data is meant. 
-**token** : Each received token will be sent to the client matching the handle. 
+
+**handle** : A handle to the connection for which the data is meant\. 
+
+**token** : Each received token will be sent to the client matching the handle\. 
 
 ### Outports:
 
-**handle** : A handle to the connection from which the data was received. 
-**token** : Data received on the TCP connection will be sent as tokens. 
+**handle** : A handle to the connection from which the data was received\. 
+
+**token** : Data received on the TCP connection will be sent as tokens\. 
+
+### Requires:
+
+calvinsys\.network\.serverhandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.UDPListener() <a name="net_UDPListener"></a>
 
 Listen for UDP messages on a given port\.
+
 Control port takes control commands of the form \(uri only applicable for connect\.\)
-\{
-&quot;command&quot; : &quot;connect&quot;/&quot;disconnect&quot;,
-&quot;uri&quot;: &quot;udp://\&lt;ipv4 address\&gt;:\&lt;port\&gt;&quot;
-\}
+
+    {
+        "command" : "listen"/"stop",
+        "uri": "udp://<ipv4 address>:<port>"
+    }
 
 ### Inports:
 
-**control_in** : JSON containing host &amp; port to listen to. 
+**control\_in** : JSON containing host & port to listen to\. 
 
 ### Outports:
 
-**data_out** : Data received on the UDP port will be sent as tokens. 
+**data\_out** : Data received on the UDP port will be sent as tokens\. 
+
+### Requires:
+
+calvinsys\.native\.python\-re, calvinsys\.network\.serverhandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: net\.UDPSender() <a name="net_UDPSender"></a>
 
 Send all incoming tokens to given address/port over UDP
+
 Control port takes control commands of the form \(uri only applicable for connect\.\)
-\{
-&quot;command&quot; : &quot;connect&quot;/&quot;disconnect&quot;,
-&quot;uri&quot;: &quot;udp://\&lt;address\&gt;:\&lt;port\&gt;&quot;
-\}
+
+    {
+        "command" : "connect"/"disconnect",
+        "uri": "udp://<address>:<port>"
+    }
 
 ### Inports:
 
-**data_in** : Each received token will be sent to address set via control port 
-**control_in** : Control port 
+**data\_in** : Each received token will be sent to address set via control port 
 
+**control\_in** : Control port 
 
+### Requires:
 
+calvinsys\.native\.python\-json, calvinsys\.native\.python\-re, calvinsys\.network\.socketclienthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
-
+***
 ## Actor: sensor\.Distance(frequency) <a name="sensor_Distance"></a>
 
 Measure distance\. Takes the frequency of measurements, in Hz, as input\.
-
-
-
 
 ### Outports:
 
 **meters** : Measured distance, in meters 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.distance
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.EnclosureCPUTemperature(servers) <a name="sensor_EnclosureCPUTemperature"></a>
 
 Read CPU temperature of servers in an enclosure
 
-
-
-
 ### Outports:
 
-**temperatures** : dict of the form {&quot;server-n&quot;: temp | 1 &lt;= n &lt;= 16 } 
+**temperatures** : dict of the form \{"server\-n": temp | 1 \<= n \<= 16 \} 
+
+### Requires:
+
+calvinsys\.sensors\.enclosure
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
-
+***
 ## Actor: sensor\.EnclosureFanSpeed(fans) <a name="sensor_EnclosureFanSpeed"></a>
 
 Read fan speeds of enclosure
 
-
-
-
 ### Outports:
 
-**rpms** : rpm values for fans in enclosure (as dict) 
+**rpms** : rpm values for fans in enclosure \(as dict\) 
+
+### Requires:
+
+calvinsys\.sensors\.enclosure
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
-
+***
 ## Actor: sensor\.EnclosurePowerUsage(power\_supplies) <a name="sensor_EnclosurePowerUsage"></a>
 
 Read PowerUsage of enclosure
 
-
-
-
 ### Outports:
 
-**watts** : wattage values for powersupplies in enclosure (as dict) 
+**watts** : wattage values for powersupplies in enclosure \(as dict\) 
+
+### Requires:
+
+calvinsys\.sensors\.enclosure
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
-
+***
 ## Actor: sensor\.EnclosureRoomTemperature() <a name="sensor_EnclosureRoomTemperature"></a>
 
 Read Room temperature of enclosure
-
-
-
 
 ### Outports:
 
 **centigrade** : temperature around enclosure 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.enclosure
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.Humidity() <a name="sensor_Humidity"></a>
 
 Read Humidity when told to
@@ -1669,62 +1780,74 @@ Read Humidity when told to
 
 **percent** : The measured humidity in percent 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.environmental
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.KubectlCpuUsage() <a name="sensor_KubectlCpuUsage"></a>
 
 Get cpu usage of Kubernetes cluster
-
-
-
 
 ### Outports:
 
 **usage** : cpu usage in millicores 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.kubectl
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.KubectlMemUsage() <a name="sensor_KubectlMemUsage"></a>
 
 Get mem usage of Kubernetes cluster
-
-
-
 
 ### Outports:
 
 **usage** : mem usage in bytes 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.kubectl
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.RFIDReader() <a name="sensor_RFIDReader"></a>
 
 RFIDReader \- read MIFare Classic/ultralight when present, write incoming data to it\.
 
 ### Inports:
 
-**data** : {&quot;data&quot;: &lt;data&gt;} 
+**data** : \{"data": \<data\>\} 
 
 ### Outports:
 
-**data** : {&quot;cardno&quot;: uid, &quot;data&quot;: &lt;data&gt;, &quot;timestamp&quot;: &lt;timestamp&gt;} 
+**data** : \{"cardno": uid, "data": \<data\>, "timestamp": \<timestamp\>\} 
+
+### Requires:
+
+calvinsys\.events\.timer, calvinsys\.sensors\.rfid
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
-
+***
 ## Actor: sensor\.RotaryEncoder() <a name="sensor_RotaryEncoder"></a>
 
 Read a knob to see which way it turned\.
 
-
-
-
 ### Outports:
 
-**direction** : clockwise or anti-clockwise 
+**direction** : clockwise or anti\-clockwise 
+
 **button** : True if button was pressed 
 
-[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+### Requires:
 
+calvinsys\.sensors\.rotary\_encoder
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
 ## Actor: sensor\.Temperature() <a name="sensor_Temperature"></a>
 
 Read temperature when told to
@@ -1737,54 +1860,13 @@ Read temperature when told to
 
 **centigrade** : The measured temperature in centigrade 
 
+### Requires:
+
+calvinsys\.sensors\.environmental
+
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
-
-## Actor: std\.Alternate(order) <a name="std_Alternate"></a>
-
-Fetch tokens from the fan\-in port in the order given by the argument &#x27;order&#x27;
-
-### Inports:
-
-**token** : incoming tokens from connected ports in order (_{&#x27;routing&#x27;: u&#x27;collect-all-tagged&#x27;}_)
-
-### Outports:
-
-**token** : tokens collected from ports as given by order 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Alternate2() <a name="std_Alternate2"></a>
-
-Alternating between two streams of tokens
-
-### Inports:
-
-**token_1** : first token stream 
-**token_2** : second token stream 
-
-### Outports:
-
-**token** : resulting token stream 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Alternate3() <a name="std_Alternate3"></a>
-
-Alternating between three streams of tokens
-
-### Inports:
-
-**token_1** : first token stream 
-**token_2** : second token stream 
-**token_3** : third token stream 
-
-### Outports:
-
-**token** : resulting token stream 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Burn(duration=0\.1, dump=False) <a name="std_Burn"></a>
+***
+## Actor: std\.Burn(duration=0\.1, dump=false) <a name="std_Burn"></a>
 
 forward a token unchanged and Burns cycles
 
@@ -1797,10 +1879,10 @@ forward a token unchanged and Burns cycles
 **token** : the same token 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.ClassicDelay(delay=0\.1) <a name="std_ClassicDelay"></a>
 
-After first token, pass on token once every &#x27;delay&#x27; seconds\.
+After first token, pass on token once every 'delay' seconds\.
 
 ### Inports:
 
@@ -1810,69 +1892,45 @@ After first token, pass on token once every &#x27;delay&#x27; seconds\.
 
 **token** : anything 
 
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
+### Requires:
 
-## Actor: std\.Collect() <a name="std_Collect"></a>
-
-Collect tokens from many ports on the inport
-
-### Inports:
-
-**token** : collecting token stream (_{&#x27;routing&#x27;: u&#x27;collect-unordered&#x27;}_)
-
-### Outports:
-
-**token** : resulting token stream 
+calvinsys\.events\.timer
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Compare(op) <a name="std_Compare"></a>
 
-Perform a OP b where OP is the comparison operator passed as \(a string\) argument\.
-Allowed values for OP are:
-=, \&lt;, \&gt;, \&lt;=, \&gt;=, \!=
+Perform a REL b where REL is a comparison relation passed as \(a string\) argument\.
+
+Allowed values for REL are:
+=, \<, \>, \<=, \>=, \!=
 
 ### Inports:
 
 **a** : a token 
+
 **b** : a token 
 
 ### Outports:
 
-**result** : true or false according to result of &#x27;a&#x27; OP &#x27;b&#x27; 
+**result** : true or false according to result of 'a' REL 'b' 
+
+### Requires:
+
+calvinsys\.math\.compare
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
+***
+## Actor: std\.Constant(data, dump=false, n=\-1) <a name="std_Constant"></a>
 
-## Actor: std\.Compute(op) <a name="std_Compute"></a>
-
-Perform a OP b where OP is the operator passed as \(a string\) argument\.
-Allowed values for OP are:
-\+, \-, \*, /, div \(integer division\), mod \(modulo\)
-
-### Inports:
-
-**a** : a token 
-**b** : a token 
-
-### Outports:
-
-**result** : result of &#x27;a&#x27; OP &#x27;b&#x27; 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Constant(data, dump=False, n=1) <a name="std_Constant"></a>
-
-Send predetermined data on output\.
-
-
-
+Send predetermined data on output\. Defaults to a never ending sequence\.
 
 ### Outports:
 
 **token** : Some data 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Constantify(constant) <a name="std_Constantify"></a>
 
 Consume a token and produce a constant
@@ -1886,63 +1944,32 @@ Consume a token and produce a constant
 **out** :  
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Counter() <a name="std_Counter"></a>
 
 Produce next integer in a sequence 1,2,3,\.\.\.
-
-
-
 
 ### Outports:
 
 **integer** : Integer 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.CountTimer(start=1, sleep=0\.1, steps=9223372036854775807) <a name="std_CountTimer"></a>
 
 Produce a counter token on the output every period seconds
 and for steps times, using a timer\.
 
-
-
-
 ### Outports:
 
 **integer** : Integer counter 
 
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
+### Requires:
 
-## Actor: std\.Dealternate(order) <a name="std_Dealternate"></a>
-
-Route tokens to the ports connected to the fan\-out port token in the order given by the argument &#x27;order&#x27;
-
-### Inports:
-
-**token** : Any token 
-
-### Outports:
-
-**token** : Dispatching tokens to connected ports in order (_{&#x27;routing&#x27;: u&#x27;dispatch-ordered&#x27;}_)
+calvinsys\.events\.timer
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Dealternate2() <a name="std_Dealternate2"></a>
-
-Split token stream into two streams of tokens \(odd and even tokens\)
-
-### Inports:
-
-**token** : incoming token stream 
-
-### Outports:
-
-**token_1** : first token stream 
-**token_2** : second token stream 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Delay(delay=0\.1) <a name="std_Delay"></a>
 
 Pass input after a given delay
@@ -1955,101 +1982,24 @@ Pass input after a given delay
 
 **token** : anything 
 
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
+### Requires:
 
-## Actor: std\.Demux(select) <a name="std_Demux"></a>
-
-Route tokens to the ports connected to the fan\-out port token given by the argument &#x27;select&#x27; mapping
-For values of the &#x27;select&#x27; token not present in select mapping tokens are routed to &#x27;default&#x27; port\.
-
-### Inports:
-
-**token** : Any token 
-**select** : Route &#x27;token&#x27; accordingly 
-
-### Outports:
-
-**token** : Dispatching tokens to connected ports according to &#x27;select&#x27; token value (_{&#x27;routing&#x27;: u&#x27;dispatch-mapped&#x27;}_)
-**default** : Default route for unknown &#x27;select&#x27; token values 
+calvinsys\.events\.timer
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Deselect() <a name="std_Deselect"></a>
-
-Route token from &#x27;case\_true&#x27; or &#x27;case\_false&#x27; to &#x27;data&#x27; port depending on &#x27;select&#x27;
-Deselect assumes &#x27;false&#x27; or &#x27;true&#x27; as input, values outside that
-range will default to &#x27;case\_false&#x27;\.
-
-### Inports:
-
-**case_false** : Token to output &#x27;data&#x27; if select token is &#x27;false&#x27; 
-**case_true** : Token to output &#x27;data&#x27; if select token is &#x27;true&#x27; 
-**select** : Select which inport will propagate to &#x27;data&#x27; port 
-
-### Outports:
-
-**data** : Token from &#x27;case_true&#x27; or &#x27;case_false&#x27; port 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Dictify(key\_to\_port) <a name="std_Dictify"></a>
-
-Collect tokens from many ports on the inport
-
-### Inports:
-
-**token** : collecting token stream (_{&#x27;routing&#x27;: [u&#x27;collect-any-tagged&#x27;, u&#x27;collect-all-tagged&#x27;]}_)
-
-### Outports:
-
-**token** : resulting token stream 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Dispatch() <a name="std_Dispatch"></a>
-
-Dispatch tokens to all connected outports, aiming at keeping all queues equal, i\.e\. the token will end up in the smallest queue at all times\.
-
-### Inports:
-
-**token** : incoming token stream 
-
-### Outports:
-
-**token** : outgoing token stream (_{&#x27;routing&#x27;: u&#x27;balanced&#x27;}_)
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Eval(op) <a name="std_Eval"></a>
-
-Perform FUNC\(a, b\) where FUNC is an expression passed as \(a string\) argument\.
-
-### Inports:
-
-**a** : a number 
-**b** : a number 
-
-### Outports:
-
-**result** : result of FUNC(a, b) 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.FiniteCounter(start=0, replicate\_mult=False, repeat=False, steps=9223372036854775807, stopped=False) <a name="std_FiniteCounter"></a>
+***
+## Actor: std\.FiniteCounter(start=0, replicate\_mult=false, repeat=false, steps=9223372036854775807, stopped=false) <a name="std_FiniteCounter"></a>
 
 Produce next token in a sequence start, start\+1, \.\.\., start\+steps\-1, EOSToken
 If repeat is True will repeat sequence
-
-
-
 
 ### Outports:
 
 **integer** : Integer 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Identity(dump=False) <a name="std_Identity"></a>
+***
+## Actor: std\.Identity(dump=false) <a name="std_Identity"></a>
 
 forward a token unchanged
 
@@ -2062,27 +2012,15 @@ forward a token unchanged
 **token** : the same token 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Init(data) <a name="std_Init"></a>
-
-Insert an initial token \(data\) before passing all others through
-
-### Inports:
-
-**in** : Any token 
-
-### Outports:
-
-**out** : Data given as parameter followed by data from in port 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Iterate() <a name="std_Iterate"></a>
 
-Produce sequence of items by iterating over &#x27;token&#x27;,
-or simply pass &#x27;token&#x27; along if not iterable \(i\.e\. list, dict, or string\)
-N\.B\. Empty iterables produces a &#x27;null&#x27; token\.
-FIXME: Is &#x27;null&#x27; production the right thing? Exception? Nothing?
+Produce sequence of items by iterating over 'token',
+or simply pass 'token' along if not iterable \(i\.e\. list, dict, or string\)
+
+N\.B\. Empty iterables produces a 'null' token\.
+
+FIXME: Is 'null' production the right thing? Exception? Nothing?
 
 ### Inports:
 
@@ -2090,55 +2028,12 @@ FIXME: Is &#x27;null&#x27; production the right thing? Exception? Nothing?
 
 ### Outports:
 
-**item** : item (or value if input is dictionary) 
-**index** : index of item (or key if input is dictionary) 
+**item** : item \(or value if input is dictionary\) 
+
+**index** : index of item \(or key if input is dictionary\) 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Join() <a name="std_Join"></a>
-
-Join two streams of tokens
-
-### Inports:
-
-**token_1** : first token stream 
-**token_2** : second token stream 
-
-### Outports:
-
-**token** : resulting token stream 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Mux(mapping) <a name="std_Mux"></a>
-
-Fetch tokens from the fan\-in port corresponding to value at &#x27;select&#x27;
-
-### Inports:
-
-**token** : incoming tokens from connected ports to select from (_{&#x27;routing&#x27;: u&#x27;collect-all-tagged&#x27;}_)
-**select** : key to select among incoming values 
-
-### Outports:
-
-**token** : token selected as given by select 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Random(minimum, maximum) <a name="std_Random"></a>
-
-Produce random integer in range \[minimum \.\.\. maximum\]
-
-### Inports:
-
-**trigger** : Any token 
-
-### Outports:
-
-**integer** : Random integer in range [minimum ... maximum] 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.RecTimer(delay=0\.1) <a name="std_RecTimer"></a>
 
 Pass input after a given delay
@@ -2151,58 +2046,46 @@ Pass input after a given delay
 
 **token** : anything 
 
+### Requires:
+
+calvinsys\.events\.timer
+
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
+***
+## Actor: std\.SampleHold(default=null) <a name="std_SampleHold"></a>
 
-## Actor: std\.SampleHold(default=None) <a name="std_SampleHold"></a>
+Sample 'in' and hold it internally if 'sample' input is true, replacing any previous value\.
 
-Sample &#x27;in&#x27; and hold it internally if &#x27;sample&#x27; input is true, replacing any previous value\.
-Produce the held token on the &#x27;out&#x27; port regardless of wether &#x27;sample&#x27; is true or false\.
-Assumes &#x27;false&#x27; or &#x27;true&#x27; as input to &#x27;sample&#x27;, other values are considered &#x27;false&#x27;\.
+Produce the held token on the 'out' port regardless of wether 'sample' is true or false\.
+Assumes 'false' or 'true' as input to 'sample', other values are considered 'false'\.
 
 ### Inports:
 
-**sample** : Sample &#x27;in&#x27; if true. 
+**sample** : Sample 'in' if true\. 
+
 **in** : A token 
 
 ### Outports:
 
-**out** : The currently held token, or the &#x27;default&#x27; argument if not sampled yet. 
+**out** : The currently held token, or the 'default' argument if not sampled yet\. 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Select() <a name="std_Select"></a>
-
-Route &#x27;data&#x27; token to &#x27;case\_true&#x27; or &#x27;case\_false&#x27; port depending on &#x27;select&#x27;
-Select assumes false or true as input, values outside that
-range will default to &#x27;case\_false&#x27;\.
-
-### Inports:
-
-**select** : Select output for token on &#x27;data&#x27; port 
-**data** : Token to send to &#x27;case_true&#x27; or &#x27;case_false&#x27; port 
-
-### Outports:
-
-**case_false** : Token from input &#x27;data&#x27; if select token is false 
-**case_true** : Token from input &#x27;data&#x27; if select token is true 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Sequencer() <a name="std_Sequencer"></a>
 
 Interleave incoming tokens with EOS on outport\.
 
 ### Inports:
 
-**data_in** : Tokens, any kind. 
+**data\_in** : Tokens, any kind\. 
 
 ### Outports:
 
-**data_out** : Tokens seen on input, interleaved with EOS 
+**data\_out** : Tokens seen on input, interleaved with EOS 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Stringify(encoding=None) <a name="std_Stringify"></a>
+***
+## Actor: std\.Stringify(encoding=null) <a name="std_Stringify"></a>
 
 Consume a token and stringify its value
 
@@ -2215,7 +2098,7 @@ Consume a token and stringify its value
 **out** :  
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Sum() <a name="std_Sum"></a>
 
 Read a number and compute a cumulative sum
@@ -2229,87 +2112,22 @@ Read a number and compute a cumulative sum
 **integer** : Cumulative sum 
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Switch() <a name="std_Switch"></a>
-
-Switch data paths depending on &#x27;switch&#x27;
-Switch assumes &#x27;false&#x27; or &#x27;true&#x27; as input to &#x27;switch&#x27;, other values are considered &#x27;false&#x27;\.
-
-### Inports:
-
-**switch** : Switch data paths a-&gt;b, b-&gt;a if &#x27;true, else a-&gt;a, b-&gt;b 
-**a** : token 
-**b** : token 
-
-### Outports:
-
-**a** : token 
-**b** : token 
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.Terminator() <a name="std_Terminator"></a>
-
-Acts like a true sink\.
-This behaviour is useful if an actor produces outputs that will never be used
-in a particular application\. Because of how the runtime works, all output
-ports must be connected before the application can run, so leaving a port
-unconnected is not an option\.
-
-### Inports:
-
-**void** : A port that will consume tokens 
-
-
-
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: std\.TokenTimer(first, last) <a name="std_TokenTimer"></a>
-
-Compute the time between &#x27;first&#x27; and &#x27;last&#x27; tokens, print the result and
-raise an Exception\. Testing use only\.
-
-### Inports:
-
-**token** : token 
-
-
-
-
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
-
+***
 ## Actor: std\.Trigger(tick, data) <a name="std_Trigger"></a>
 
 Pass on given \_data\_ every \_tick\_ seconds
-
-
-
 
 ### Outports:
 
 **data** : given data 
 
-[\[Top\]](#Calvin) [\[Module: std\]](#std)
+### Requires:
 
-## Actor: std\.Void() <a name="std_Void"></a>
-
-Acts like a source but will never generate tokens\.
-This behaviour is useful if an actor has inputs that will never be used
-in a particular application\. Because of how the runtime works, all input
-ports must be connected before the application can run, so leaving a port
-unconnected is not an option\.
-
-
-
-
-### Outports:
-
-**void** : A port that will never produce tokens 
+calvinsys\.events\.timer
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
-
-## Actor: test\.Sink(store\_tokens=False, active=True, quiet=False) <a name="test_Sink"></a>
+***
+## Actor: test\.Sink(store\_tokens=false, active=true, quiet=false) <a name="test_Sink"></a>
 
 Write tokens to standard output
 
@@ -2317,12 +2135,9 @@ Write tokens to standard output
 
 **token** : Any token 
 
-
-
-
 [\[Top\]](#Calvin) [\[Module: test\]](#test)
-
-## Actor: test\.TestProcess(eval\_str, replicate\_str=None, dump=False, kwargs=None) <a name="test_TestProcess"></a>
+***
+## Actor: test\.TestProcess(eval\_str, replicate\_str=null, dump=false, kwargs=null) <a name="test_TestProcess"></a>
 
 This is only intended to be used for testing\.
 Perform processing on input token and send out\.
@@ -2336,11 +2151,12 @@ Perform processing on input token and send out\.
 **result** : result of processing 
 
 [\[Top\]](#Calvin) [\[Module: test\]](#test)
-
+***
 ## Actor: text\.Format(fmt) <a name="text_Format"></a>
 
-Format output according to &#x27;fmt&#x27; using dict
-Format string uses &quot;\{access\.key\.path\}&quot; to access dict
+Format output according to 'fmt' using dict
+
+Format string uses "\{access\.key\.path\}" to access dict
 
 ### Inports:
 
@@ -2350,8 +2166,12 @@ Format string uses &quot;\{access\.key\.path\}&quot; to access dict
 
 **text** : Formatted string 
 
-[\[Top\]](#Calvin) [\[Module: text\]](#text)
+### Requires:
 
+calvinsys\.native\.python\-re
+
+[\[Top\]](#Calvin) [\[Module: text\]](#text)
+***
 ## Actor: text\.Length() <a name="text_Length"></a>
 
 Return length of string
@@ -2365,10 +2185,11 @@ Return length of string
 **length** :  
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
+***
+## Actor: text\.LineJoin(delim="\\n") <a name="text_LineJoin"></a>
 
-## Actor: text\.LineJoin(delim=&quot;\\n&quot;) <a name="text_LineJoin"></a>
+Join strings into a text token using delimiter 'delim' \(defaults to '\\n'\)
 
-Join strings into a text token using delimiter &#x27;delim&#x27; \(defaults to &#x27;\\n&#x27;\)
 Consume consecutive strings until an end\-of\-stream \(EOSToken\) is received,
 which triggers an output of the joined lines\. After receiving the EOFToken,
 the LineJoin is reset and ready for new lines to join\.
@@ -2382,11 +2203,12 @@ the LineJoin is reset and ready for new lines to join\.
 **text** : strings joined by 
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
-
+***
 ## Actor: text\.Mustache(fmt) <a name="text_Mustache"></a>
 
 Formats string based on template and incoming dictionary
-Format string uses &quot;\{\{access\.key\.path\}\}&quot; to access dict
+
+Format string uses "\{\{access\.key\.path\}\}" to access dict
 Also refer to Mustache documentation \(http://mustache\.github\.io/\)
 
 ### Inports:
@@ -2397,11 +2219,15 @@ Also refer to Mustache documentation \(http://mustache\.github\.io/\)
 
 **text** : formatted string 
 
+### Requires:
+
+calvinsys\.native\.python\-mustache
+
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
+***
+## Actor: text\.PrefixString(prefix="\-") <a name="text_PrefixString"></a>
 
-## Actor: text\.PrefixString(prefix=&quot;\-&quot;) <a name="text_PrefixString"></a>
-
-Prepends \&lt;prefix\&gt; to input tokens and passes them to ouput port as strings
+Prepends \<prefix\> to input tokens and passes them to ouput port as strings
 
 ### Inports:
 
@@ -2412,15 +2238,16 @@ Prepends \&lt;prefix\&gt; to input tokens and passes them to ouput port as strin
 **out** : Prefixed text token 
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
-
+***
 ## Actor: text\.RegexMatch(regex) <a name="text_RegexMatch"></a>
 
 Apply the regex supplied as argument to the incoming text\.
-If the regex matches, the text is routed to the &#x27;match&#x27; output,
-otherwise it is routed to the &#x27;no\_match&#x27; output\.
+
+If the regex matches, the text is routed to the 'match' output,
+otherwise it is routed to the 'no\_match' output\.
 If a \(single\) capture group is present, the captured result will
-be routed to &#x27;match&#x27; instead of the full match, but it the match
-fails, the full input text will be routed to &#x27;no\_match&#x27; just as
+be routed to 'match' instead of the full match, but it the match
+fails, the full input text will be routed to 'no\_match' just as
 if no capture group was present\. Any additional capture groups
 will be ignored\.
 
@@ -2431,13 +2258,18 @@ will be ignored\.
 ### Outports:
 
 **match** : matching text or capture if capture group present 
-**no_match** : input text if match fails 
+
+**no\_match** : input text if match fails 
+
+### Requires:
+
+calvinsys\.native\.python\-re
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
-
+***
 ## Actor: text\.Split(delim) <a name="text_Split"></a>
 
-Split string into list of strings on delimiter &#x27;delim&#x27;\. Consumes delimiter\.
+Split string into list of strings on delimiter 'delim'\. Consumes delimiter\.
 
 ### Inports:
 
@@ -2448,7 +2280,7 @@ Split string into list of strings on delimiter &#x27;delim&#x27;\. Consumes deli
 **lines** : list of strings 
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
-
+***
 ## Actor: text\.WordCount() <a name="text_WordCount"></a>
 
 Count occurances of words in a stream of words\.
@@ -2462,10 +2294,11 @@ Count occurances of words in a stream of words\.
 **out** : count for each word 
 
 [\[Top\]](#Calvin) [\[Module: text\]](#text)
-
+***
 ## Actor: time\.Datetime() <a name="time_Datetime"></a>
 
 Return a dictionary with current date and time\.
+
 The dictionary contains entries for:
 century, year, month, day, hour, minute, second, timezone
 
@@ -2477,26 +2310,16 @@ century, year, month, day, hour, minute, second, timezone
 
 **datetime** : dictionary 
 
-[\[Top\]](#Calvin) [\[Module: time\]](#time)
+### Requires:
 
-## Actor: time\.StrfTime(formating) <a name="time_StrfTime"></a>
-
-Return the current time as a string
-Detailed information
-
-### Inports:
-
-**trigger** : any token 
-
-### Outports:
-
-**timestamp** : a string on the choosen format 
+calvinsys\.native\.python\-time
 
 [\[Top\]](#Calvin) [\[Module: time\]](#time)
-
+***
 ## Actor: time\.Timestamp() <a name="time_Timestamp"></a>
 
 Return the \(UTC\) time in seconds since Jan 1st 1970
+
 Detailed information
 
 ### Inports:
@@ -2507,8 +2330,12 @@ Detailed information
 
 **timestamp** : floating point number 
 
-[\[Top\]](#Calvin) [\[Module: time\]](#time)
+### Requires:
 
+calvinsys\.native\.python\-time
+
+[\[Top\]](#Calvin) [\[Module: time\]](#time)
+***
 ## Actor: web\.OpenWeatherMap() <a name="web_OpenWeatherMap"></a>
 
 Fetch weather data for given city\.
@@ -2520,10 +2347,15 @@ Fetch weather data for given city\.
 ### Outports:
 
 **status** : 200/404/whatever 
+
 **forecast** : json with requested data 
 
-[\[Top\]](#Calvin) [\[Module: web\]](#web)
+### Requires:
 
+calvinsys\.attribute\.private, calvinsys\.native\.python\-json, calvinsys\.network\.httpclienthandler
+
+[\[Top\]](#Calvin) [\[Module: web\]](#web)
+***
 ## Actor: web\.Twitter() <a name="web_Twitter"></a>
 
 Post incoming tokens \(text\) as twitter status
@@ -2532,8 +2364,9 @@ Post incoming tokens \(text\) as twitter status
 
 **status** : A string 
 
+### Requires:
 
-
+calvinsys\.web\.twitter
 
 [\[Top\]](#Calvin) [\[Module: web\]](#web)
-
+***
