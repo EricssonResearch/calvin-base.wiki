@@ -22,7 +22,7 @@
 All security features assume that runtime certificates and keys have been established. Currently, runtimes only trust runtimes within the same security domain, runtimes with a X.509 certificate signed by the same CA. Runtime certificates can be enrolled in different ways, common for them all is that a runtime specific enrollment password is required. generated with the csmanage tool.
 
 ## Setting up a Certificate Authority and enroll runtime certificate using csmanage <a name="csmanage"></a>
-Below follows a step by step guide for how to create a Certificate Authority, runtime credential, generationg a Certificate Signing Request in the runtime and creating a certificate from the CSR. Note that there is an example bash script at calvin/test/security_test/generate_transport_certificates_realistic.sh for scripting the procedure below for multiple runtimes.
+Below follows a step by step guide for how to create a Certificate Authority; runtime credentials; a Certificate Signing Request in the runtime; and creating a certificate from the CSR. Note that there is an example bash script at calvin/test/security_test/generate_transport_certificates_realistic.sh for scripting the procedure below for multiple runtimes.
 
 If no specific directory is supplied to the commands below, i.e., by using the "--dir" option. The credentials are stored under the default directory "~/.calvin/security/"
 ```
@@ -37,7 +37,7 @@ Export CA certificate into the runtimes truststore for transport security (which
 $ csmanage ca export $DOMAIN_NAME $DIR/runtimes/truststore_for_transport --dir=$DIR
 
 expected output:
-exported to:/home/ehakeng/.calvin/testdir/runtimes/truststore_for_transport/fba18c26.0
+exported to:~/.calvin/testdir/runtimes/truststore_for_transport/fba18c26.0
 ```
 
 The first step for the runtime is to create the runtime credentials, this creates a assymetric ECDSA key pair, an openssl config file and the basic folder structure for the runtime credentials. Optionally up to three hostname ca be supplied (this is only supported ont the develop branch as of now). If none are given, the hostname and the FQDN of the device will be set in the certificate.
@@ -50,7 +50,7 @@ expected output:
 node_name_start<org.testexample----testnode1>node_name_stop
 ```
 
-Request a enrollment password for a runtime named "org.testexample----testnode1". Note that the password is randomly generated, and your output will differ from the value in the example below, i.e., "hoJ)amuDfb%S/tAmeC}O"
+Request a enrollment password for a runtime named "org.testexample----testnode1". Note that the password is randomly generated, and your output will differ from the value in the example below, i.e., "jYBfBDGFbFFwy#(qecfM"
 
 ```
 $ csmanage ca enrollment_password $DOMAIN_NAME "org.testexample----testnode1" --dir=$DIR
@@ -93,7 +93,7 @@ Now everything should be set for the runtime to use the credentials. If a custom
     }
 }
 ```
-## Automatic enrollment with configure CA control uri
+## Automatic enrollment with configured CA control uri <a name="configured_ca"></a>
 It is possible to have the runtime automatically contact the CA over the control interface and request a certificate. A runtime acts as a CA if the following flag is set in the calvin configuration:
 ```
 {
@@ -103,9 +103,9 @@ It is possible to have the runtime automatically contact the CA over the control
     }
 }
 ```
-If the CA flag is set, the runtime will automatically generate CA credentials if not found during first startup. Similar, the runtime running that runtime will also generate a valid runtime certificate directly after the CA is setup.
+If the CA flag is set, the runtime will automatically generate CA credentials if not found during first startup. Similarly, the runtime operating a CA will also generate a valid runtime certificate for itself directly at first startup.
 
-The prerequisit for runtimes not operating as a CA, is that the CA control uri of a CA, and the enrollment password is configured in the calvin configuration file. See [enrollment using csmanage](#csmanage) for details on how to use csmanage to query a password for a runtime (given the runtime name). Below is an example configuration file:
+The prerequisit for a runtime not operating as a CA, is that the enrollment password is configured in the calvin configuration file. See [enrollment using csmanage](#csmanage) for details on how to use csmanage to query a password for a runtime (given the runtime name). Additonally, the CA control uri of a CA can be configured, below is an example configuration file:
 ```
 {
     "security": {
@@ -118,7 +118,7 @@ The prerequisit for runtimes not operating as a CA, is that the CA control uri o
 
 ## Automatic enrollment with automatic findig of CA via SSDP
 
-As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapping is supported. It is possible to configure the nodeid of the CA runtime in the configuration file, if not, the runtime will try to find a CA using SSDP and automatically try all found CAs until one is found. The storage option Proxy storage does currently not support SSDP, and hence not the automatic discovery of CAs either. Below is the only configuration needed for a runtime using automatic enrollment over SSDP
+As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapping is supported.  As mentioned [in previous section](#configured_ca), it is possible to configure the nodeid of the CA runtime in the configuration file. If this is not done, the runtime will try to find a CA using SSDP and automatically try all found CAs until one is found. The storage option Proxy storage does currently not support SSDP, and hence not the automatic discovery of CAs either. Below is the only configuration needed for a runtime using automatic enrollment over SSDP
 ```
 {
     "global": {
@@ -132,7 +132,7 @@ As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapp
 ```
 ### Challenge Password
 
-The Certificate Authority now requires a challenge password appended to a Certificate Signed Request (CSR) for authorization of the CSR. The CSR and the password is then encrypted as a blob and sent to the CA, simlar to SCEP (the python OpenSSL and crypto packages does not support parsing the Attribute extension fields in CSR, hence we append the password to the CSR instead of settingin it in the CSR). Currently, the CA also always requires TLS (withoug client authenticaiton) for enrollment request over the control interface. A future improvements is to instead fully implement the Enrollment over Secure Transport (EST) protocol and skip the current block encryption of the CSR.
+The Certificate Authority now requires a challenge password appended to a Certificate Signed Request (CSR) for authorization of the CSR. The CSR and the password is then encrypted as a blob and sent to the CA, simlar to SCEP (the python OpenSSL and crypto packages does not support parsing the Attribute extension fields in CSR, hence we append the password to the CSR instead of settingin it in the CSR). Currently, the CA also always requires TLS (without client authentication) for enrollment requests over the control interface. A future improvements is to instead fully implement the Enrollment over Secure Transport (EST) protocol and skip the current blob encryption of the CSR.
 
 # Security configuration
 
