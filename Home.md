@@ -2,7 +2,7 @@
 
 Here you will find some miscellaneous information on Calvin, how to use it, and possibly why.
 
-For returning visitors, there is a description of what has changed recently in the [Release Notes](ReleaseNotes).
+For returning visitors, there is a description of what has changed recently in the [Release Notes](Release-Notes).
 
 ## Using Calvin
 
