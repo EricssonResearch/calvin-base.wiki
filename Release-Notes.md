@@ -1,4 +1,4 @@
-## Calvin version 0.7
+## Calvin v0.7
 
 Calvin v0.7 is now available at https://www.github.com/EricssonResearch/calvin-base.
 
@@ -83,3 +83,56 @@ As always, a lot of work has been done behind the scenes. There have been some p
 ### Known Issues
 
 Port references does not currently work across component boundaries. A workaround until this is fixed is to insert an identity actor between a component port and then use the identity port in the reference. (See `HTTPResponseTemplate` in the webserver example for details.)
+
+
+***
+
+## Calvin v0.6
+
+The focus of this release has been to rework some of the innards of Calvin in order to prepare for future extensions. Of course, it is inevitable that some new features sneak in, such as the new authentication framework (described in the wiki), or just plain improvements, such as the new keyword voidport in CalvinScript - a shortcut to mark a port as unused in a script.
+
+### Dockers
+
+The instructions for using Calvin in Dockers have been reworked and expanded. The creation of images have been simplified. See here.
+
+### Examples
+
+Some documentation have been added to the examples, and the necessary requirements are included as an option in the installation script available here.
+
+### Security
+
+This version introduces a new flexible authentication framework for establishing the authenticity of the user that deploys and application, within a domain, the authentication procedure results in a set of user attributes associated with the instances of actors, the attributes are used as input for the authorization procedure. Similarly, a new flexible attribute based authorization framework is introduced. The framework is similar to XACML but designed to be more compact and efficient, it uses JSON and JSON Web Tokens for rules and transport. The certificate and key management has been substantially updated. Note: As for previous releases, all security features are disabled by default.
+
+### Under the hood
+
+A lot of work has gone into restructuring and refactoring in preparation of the features planned for later this year. The parser and compiler has received a much needed overhaul in order to simplify extensions to CalvinScript, and the implementation of actor ports have been improved to allow for a more dynamic and configurable handling of tokens.
+
+***
+
+## Calvin v0.5
+
+### Dockers
+
+There are now a couple of examples of how to use Calvin with Dockers. It is still in an early phase, but if you are somewhat familiar with dockers, then a quick way of testing Calvin is to download an image and have a look. 
+
+### Capabilities
+
+There is now support for some new webservices, such as tweeting, and checking the forecast. There is also support for some new hardware.
+
+### Examples
+
+There are a selection of new examples demonstrating how to use some features of Calvin's, such as using runtime attributes to store hardware configuration, such as which GPIO-pins are in use on a Raspberry Pi, and credentials, such as an API-key. Check the `examples` folder for details.
+
+### Security
+
+This version introduces signing of actors and applications, as well as verification of signatures, policy controlled runtime authorization for actors, and an option for using a secure DHT implementation for the internal registry. None of this is currently active by default.
+
+### Visuals and use
+
+If an actor is hogging the scheduler for longer than 200 ms, a warning will be issued in the log. There is a new extended trace functionality with detailed metering of actors events. CSWeb has been given a new look and supports the extended trace logging. Deployment of applications can specify and update actor requirements to guide the deployment on runtimes.
+
+### Under the hood
+
+Location of configuration files can now be specified using a special CALVIN_CONFIG_PATH environmental variable. There have also been changes to the configuration of the internal registry - check this if you have issues with a previously working installation.
+
+In addition to this, new tests have been added, as well as some refactoring for pythonicity.
