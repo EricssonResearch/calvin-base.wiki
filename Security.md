@@ -33,26 +33,64 @@ All security features assume that runtime certificates and keys have been establ
 2. [Automatic enrollment with configured CA control uri](#automatic-enrollment-with-configured-ca-control-uri)
 3. [Automatic enrollment with automatic findig of CA via SSDP](#automatic-enrollment-with-automatic-findig-of-ca-via-ssdp)
 
-After successfull enrollment, a folder structure similar to the example below should be in place. In the example, two runtimes are placed on the same device, and one of them acts as a Certificate Authority for the security domain called "testdomain".
+After successfull enrollment, a folder structure similar to the example below should be in place. In the example, the follwing security services is running on the same device:
+- Two runtimes are placed on the same device.
+- One of the runtime acts as a Certificate Authority for the security domain called "testdomain".
+- A code signer called "examplecodesigner" is created on the device.
+- An idenity provider (authenticaiton services) is running on one of the runtimes
 
 <pre>
 ~/.calvin/security
 ├── runtimes
 │   ├── org.testexample----testnode1
 │   │   ├── mine
+│   │   │   └──69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem
 │   │   ├── others
-│   │   └── private
+│   │   ├── private
+│   │   │   └──private.key
+│   │   └── openssl.conf
 │   ├── org.testexample----testnode2
 │   │   ├── mine
+│   │   │   └──815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem
 │   │   ├── others
-│   │   └── private
+│   │   ├── private
+│   │   │   └──private.key
+│   │   └── openssl.conf
 │   ├── truststore_for_signing
+│   │   └── 93d58fef.0
 │   └── truststore_for_transport
+│       └── 6b5516ab.0
+├── code_signers (only available if a code signer has been created on this device)
+│   └── examplecodesigner
+│       ├── new_signed_code
+│       ├── private
+│       │   ├── cs.key
+│       │   └── cs_password
+│       └── cscert.pem  (given name 93d58fef.* when exported)
+├── identity_provider (manually created for the authentication server running on this device)
+│   ├── groups.json
+│   └── users.json
 └── testdomain (only available if CA called testdomain is running on this device)
     ├── certs
     ├── crl
     ├── newcerts
-    └── private
+    │   ├── 1001.pem  (temporary certificate file for testnode1)
+    │   ├── 1002.pem  (temporary certificate file for testnode2)
+    │   ├── 69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem  (certificate created for testnode1)
+    │   ├── 815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem  (certificate created for testnode2)
+    │   ├── org.testexample----testNode1.csr
+    │   ├── org.testexample----testNode1.csr.challenge_password
+    │   ├── org.testexample----testNode2.csr
+    │   └── org.testexample----testNode2.csr.challenge_password
+    ├─── private
+    │     ├── ca.key
+    │     └── ca_password
+    ├── cacert.pem    (given name 6b5516ab.* when exported)
+    ├── enrollment_challenge_db.json
+    ├── index.txt   (index of all created certificates)
+    ├── index.txt.attr
+    ├── openssl.conf
+    └── serial  (serial number to be used for next to be created certificate)
 </pre>
 
 ## Setting up a Certificate Authority and enroll runtime certificate using csmanage
