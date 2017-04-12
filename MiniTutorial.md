@@ -72,7 +72,7 @@ Now, it is time to deploy the application with the deployment requirements we cr
 
 This will deploy the application, with the `src` actor being placed on runtime-0 and the `snk` actor being placed on runtime-1. When starting `csruntime` from the command line, the output will appear in the console, when using the `setup_system.sh` command, it is logged to a file corresponding to the name of the runtime, i.e. `runtime-0.log` and `runtime-1.log` in this case.
 
-For further details about how to configure your system when using multiple runtimes, see [Configuration](Configuration) section.
+For further details about how to configure your system when using multiple runtimes, see [Configuration](Configuration#Registry) section.
 
 ## Writing a component
 
