@@ -25,6 +25,8 @@
 4. Select a runtime to act as authorization server (potentially same runtime as is CA and/or authenticaiton server). Configure it and populate it with policies according to Section [Authorization](#authorization)
 5. Enable transport layer security as described in Section [TLS](#tls)
 
+One example of how to setup up two runtimes according to this flow can be found in [Example setup](#example setup).
+
 # Runtime keys and certificates
 
 All security features assume that runtime certificates and keys have been established. Currently, runtimes only trust runtimes within the same security domain, runtimes with a X.509 certificate signed by the same CA. Runtime certificates can be enrolled in different ways, common for them all is that a runtime specific enrollment password is required.
