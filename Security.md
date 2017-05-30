@@ -862,7 +862,7 @@ $ csmanage cs create Ericsson
 $ csmanage cs export Ericsson ~/.calvin/security/runtimes/truststore_for_signing/
 ```
 
-Sign the application (.calvin file) or actor (.py file):
+Sign the application we are going to test (test1.calvin),  and the actors used by the application (CountTimer.py and Print.py):
 
 ```
 $ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
@@ -870,7 +870,7 @@ $ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/actorstore/systemactors/std/
 $ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/actorstore/systemactors/io/Print.py
 ```
 
-Note that these signed actors have to be distributed and used on all runtimes in the domain, but in this example, all runtimes run from the same repository and on the same machine.
+Note that these signed actors have to be distributed and used on all runtimes in the domain. Howver, in this example, all runtimes run from the same repository and on the same machine.
 
 
 Now start the first runtime 
@@ -899,7 +899,7 @@ Let's set attributes for a second runtime ($CALVIN_BASE_DIR/node1/node1_attribut
     }
 }
 ```
-We need to query or set a challenge password for node1 at the CA. Note that only the Admin user (i.e., user0) is allowed to do this according to the policy we have set previously. In this example we will use the option to set a chosen password "abrakadabra123456789"
+We need to query or set a certificate enrollment password for node1 at the CA. Note that only the Admin user (i.e., user0 with password pass0) is allowed to do this according to the policy we have set previously. In this example we will use the option to set a chosen certificate enrollment password "abrakadabra123456789"
 ```
 $ URL=https://$HOSTNAME:5030/certificate_authority/certificate_enrollment_password/Ericsson----node1
 $ curl -X PUT -H "Content-Type: application/json" -d '{"enrollment_password":"abrakadabra123456789"}' $URL -u user0:pass0 -k
@@ -944,7 +944,7 @@ $ csruntime -n $HOSTNAME -p 5001 -c 5031 --attr-file node1_attributes.json
 
 ## Deploy signed application
 
-Open a new terminal, and eploy the signed application as user Anders (i.e., user0)
+Open a new terminal, and deploy the signed application as user Anders (i.e., user0)
 ```
 $ CALVIN_BASE_DIR=~/calvin-base
 $ cscontrol https://$HOSTNAME:5031 deploy --credentials '{"user":"user1","password":"pass1"}' $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
