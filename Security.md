@@ -27,71 +27,97 @@
 
 # Runtime keys and certificates
 
-All security features assume that runtime certificates and keys have been established. Currently, runtimes only trust runtimes within the same security domain, runtimes with a X.509 certificate signed by the same CA. Runtime certificates can be enrolled in different ways, common for them all is that a runtime specific enrollment password is required. The alternatives are:
+All security features assume that runtime certificates and keys have been established. Currently, runtimes only trust runtimes within the same security domain, runtimes with a X.509 certificate signed by the same CA. Runtime certificates can be enrolled in different ways, common for them all is that a runtime specific enrollment password is required.
 
-1. [Setting up a Certificate Authority and enroll runtime certificate using csmanage](#setting-up-a-certificate-authority-and-enroll-runtime-certificate-using-csmanage)
+## Setting up a Certificate Authority runtime
+
+- Certifying authorization and authentication servers:
+
+The primary means of setting up a Certificate Authority (CA) is by the csmanage tool. The following command ti usse to settup a CA with domain name "testdomain", if no specific directory is supplied to the commands below, i.e., by using the "--dir" option. The credentials are stored under the default directory "~/.calvin/security/"
+
+```
+$ export DOMAIN_NAME=testdomain
+$ export DIR=~/.calvin/testdir
+$ csmanage ca create $DOMAIN_NAME --dir=$DIR
+```
+
+Export CA certificate, in this example into the runtimes truststore for transport security (which is shared for all runtime on the same device)
+
+```
+$ csmanage ca export $DOMAIN_NAME $DIR/runtimes/truststore_for_transport --dir=$DIR
+
+expected output:
+exported to:~/.calvin/testdir/runtimes/truststore_for_transport/fba18c26.0
+```
+
+## Runtime certificates
+
+The alternatives are:
+
+1. [Using csmanage](#setting-up-a-certificate-authority-and-enroll-runtime-certificate-using-csmanage)
 2. [Automatic enrollment with configured CA control uri](#automatic-enrollment-with-configured-ca-control-uri)
 3. [Automatic enrollment with automatic findig of CA via SSDP](#automatic-enrollment-with-automatic-findig-of-ca-via-ssdp)
 
 After successfull enrollment, a folder structure similar to the example below should be in place. In the example, the follwing security services is running on the same device:
+
 - Two runtimes are placed on the same device.
 - One of the runtime acts as a Certificate Authority for the security domain called "testdomain".
 - A code signer called "examplecodesigner" is created on the device.
 - An idenity provider (authenticaiton services) is running on one of the runtimes
 
-<pre>
+```
 ~/.calvin/security
 ├── runtimes
-│   ├── org.testexample----testnode1
-│   │   ├── mine
-│   │   │   └──69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem
-│   │   ├── others
-│   │   ├── private
-│   │   │   └──private.key
-│   │   └── openssl.conf
-│   ├── org.testexample----testnode2
-│   │   ├── mine
-│   │   │   └──815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem
-│   │   ├── others
-│   │   ├── private
-│   │   │   └──private.key
-│   │   └── openssl.conf
-│   ├── truststore_for_signing
-│   │   └── 93d58fef.0
-│   └── truststore_for_transport
-│       └── 6b5516ab.0
+│   ├── org.testexample----testnode1
+│   │   ├── mine
+│   │   │   └──69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem
+│   │   ├── others
+│   │   ├── private
+│   │   │   └──private.key
+│   │   └── openssl.conf
+│   ├── org.testexample----testnode2
+│   │   ├── mine
+│   │   │   └──815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem
+│   │   ├── others
+│   │   ├── private
+│   │   │   └──private.key
+│   │   └── openssl.conf
+│   ├── truststore_for_signing
+│   │   └── 93d58fef.0
+│   └── truststore_for_transport
+│       └── 6b5516ab.0
 ├── code_signers (only available if a code signer has been created on this device)
-│   └── examplecodesigner
-│       ├── new_signed_code
-│       ├── private
-│       │   ├── cs.key
+│   └── examplecodesigner
+│       ├── new_signed_code
+│       ├── private
+│       │   ├── cs.key
 │       │   └── cs_password
-│       └── cscert.pem  (given name 93d58fef.* when exported)
+│       └── cscert.pem  (given name 93d58fef.* when exported)
 ├── identity_provider (manually created for the authentication server running on this device)
-│   ├── groups.json
-│   └── users.json
+│   ├── groups.json
+│   └── users.json
 └── testdomain (only available if CA called testdomain is running on this device)
     ├── certs
     ├── crl
     ├── newcerts
-    │   ├── 1001.pem  (temporary certificate file for testnode1)
-    │   ├── 1002.pem  (temporary certificate file for testnode2)
-    │   ├── 69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem  (certificate created for testnode1)
-    │   ├── 815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem  (certificate created for testnode2)
-    │   ├── org.testexample----testNode1.csr
-    │   ├── org.testexample----testNode1.csr.challenge_password
-    │   ├── org.testexample----testNode2.csr
-    │   └── org.testexample----testNode2.csr.challenge_password
+    │   ├── 1001.pem  (temporary certificate file for testnode1)
+    │   ├── 1002.pem  (temporary certificate file for testnode2)
+    │   ├── 69ff6db3-e160-429f-9a11-8f5d5d82f5ca.pem  (certificate created for testnode1)
+    │   ├── 815f9e06-3bea-4582-af7a-bcec4d14a1ee.pem  (certificate created for testnode2)
+    │   ├── org.testexample----testNode1.csr
+    │   ├── org.testexample----testNode1.csr.challenge_password
+    │   ├── org.testexample----testNode2.csr
+    │   └── org.testexample----testNode2.csr.challenge_password
     ├─── private
-    │     ├── ca.key
-    │     └── ca_password
+    │     ├── ca.key
+    │     └── ca_password
     ├── cacert.pem    (given name 6b5516ab.* when exported)
     ├── enrollment_challenge_db.json
     ├── index.txt   (index of all created certificates)
     ├── index.txt.attr
     ├── openssl.conf
     └── serial  (serial number to be used for next to be created certificate)
-</pre>
+```
 
 ## Setting up a Certificate Authority and enroll runtime certificate using csmanage
 
@@ -171,7 +197,7 @@ Now everything should be set for the runtime to use the credentials. If a custom
 }
 ```
 
-## Automatic enrollment with configured CA control uri 
+## Automatic enrollment with configured CA control uri
 
 It is possible to have the runtime automatically contact the CA over the control interface and request a certificate. A runtime acts as a CA if the following flag is set in the calvin configuration:
 
@@ -183,6 +209,7 @@ It is possible to have the runtime automatically contact the CA over the control
     }
 }
 ```
+
 If the CA flag is set, the runtime will automatically generate CA credentials if not found during first startup. Similarly, the runtime operating a CA will also generate a valid runtime certificate for itself directly at first startup.
 
 The prerequisit for a runtime not operating as a CA, is that the enrollment password is configured in the calvin configuration file. See [enrollment using csmanage](#setting-up-a-certificate-authority-and-enroll-runtime-certificate-using-csmanage) for details on how to use csmanage to query a password for a runtime (given the runtime name). Additonally, the CA control uri of a CA can be configured, below is an example configuration file:
@@ -190,6 +217,7 @@ The prerequisit for a runtime not operating as a CA, is that the enrollment pass
 ```
 {
     "security": {
+        "domain_name":"testdomain",
         "certificate_authority_control_uri": "https://<hostname of Calvin runtime running CA>:<control port of runtime running CA>"
         "enrollment_password": "jYBfBDGFbFFwy#(qecfM"
         }
@@ -209,7 +237,8 @@ As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapp
         "storage_type": "dht/securedht" #If not specified, default storage type is dht
     },
     "security": {
-        "enrollment_password": "jYBfBDGFbFFwy#(qecfM"   
+        "domain_name":"testdomain",
+        "enrollment_password": "jYBfBDGFbFFwy#(qecfM"
         }
     }
 }
@@ -217,7 +246,29 @@ As an alternative, when using DHT or SecureDHT, automatic certificate bootstrapp
 
 ### Challenge Password
 
-The Certificate Authority now requires a challenge password appended to a Certificate Signed Request (CSR) for authorization of the CSR. The CSR and the password is then encrypted as a blob and sent to the CA, simlar to SCEP (the python OpenSSL and crypto packages does not support parsing the Attribute extension fields in CSR, hence we append the password to the CSR instead of settingin it in the CSR). Currently, the CA also always requires TLS (without client authentication) for enrollment requests over the control interface. A future improvements is to instead fully implement the Enrollment over Secure Transport (EST) protocol and skip the current blob encryption of the CSR.
+The Certificate Authority now requires a challenge password appended to a Certificate Signed Request (CSR) for authorization of the CSR. The CSR and the password is then encrypted as a blob and sent to the CA, simlar to SCEP (the python OpenSSL and crypto packages does not support parsing the Attribute extension fields in CSR, hence we append the password to the CSR instead of settingin it in the CSR). Currently, the CA also always requires TLS (without client authentication) for enrollment requests over the control interface. A future improvements is to instead fully implement the Enrollment over Secure Transport (EST) protocol and skip the current blob encryption of the CSR. A enrollment can be quiried or set in the CA in the following ways:
+
+Query a password using csmanage:
+
+```
+    enrollment_password = ca.cert_enrollment_add_new_runtime(node_name)
+```
+
+Query a password using control interface of CA runtime (note that there might be access restrictions to whom is allowed to query such passwords). In the example below user0 is admin given such privileges, and he is querying a password for a runtime named "org.testexample----testNode1"):
+
+```
+URL=http://$HOSTNAME:5030/certificate_authority/certificate_enrollment_password/org.testexample----testNode1
+curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET $URL
+```
+
+Set a password using control interface of CA runtime (note that there might be access restrictions to whom is allowed to query such passwords, in the example below user0 is admin given such privileges). This option is primarily useful when setting multiple devices with the same password, although this offers lower security it is more convenient:
+
+```
+ENROLLMENT_PASSWORD = "abrakadabra123456789"
+URL=https://$HOSTNAME:5030/certificate_authority/certificate_enrollment_password/org.testexample----testNode1
+curl -X PUT -H "Content-Type: application/json" -d '{"enrollment_password":"abrakadabra123456789"}' $URL -u user0:pass0 -k
+
+```
 
 # Authentication
 
@@ -227,28 +278,25 @@ The subject attributes as well as password are stored in the users_db.json file,
 
 ```
 {
-    "users_db": [
-        {
-            "username": "user1",
-               "attributes": {
-                "age": "11",
-                "last_name": "Andersson",
-                "first_name": "Anders",
-                "address": "Mobilvagen 1"
+    "user0": {
+        "attributes": {
+            "age": "11",
+            "last_name": "Andersson",
+            "first_name": "Anders",
+            "address": "Mobilvagen 1"
+         },
+         "password": "$pbkdf2-sha256$200000$FAKg1BqDkNI6J2QsRUip1Q$2DfZLQd5WWTQd6808vKGBbmsuX32LzptdYEoEMcpsOU"
+     },
+     "user1",
+         "attributes": {
+            "age": "22",
+            "last_name": "Beritsdotter",
+            "first_name": "Berit",
+            "groups": ["admin", "Ericsson Lund"],
+            "address": "Mobilvagen 1"
             },
-            "password": "$pbkdf2-sha256$200000$FAKg1BqDkNI6J2QsRUip1Q$2DfZLQd5WWTQd6808vKGBbmsuX32LzptdYEoEMcpsOU"
-        },{
-            "username": "user2",
-            "attributes": {
-                "age": "22",
-                "last_name": "Beritsdotter",
-                "first_name": "Berit",
-                "groups": ["admin", "Ericsson Lund"],
-                "address": "Mobilvagen 1"
-            },
-            "password": "$pbkdf2-sha256$200000$ZQxByDkHQChF6J0zxvi/1w$xBpJQ4IctZ0gx9FiuIV3LrOqpas/7NwJjBSl1K2rgJ8"
-        }
-    ]
+         "password": "$pbkdf2-sha256$200000$ZQxByDkHQChF6J0zxvi/1w$xBpJQ4IctZ0gx9FiuIV3LrOqpas/7NwJjBSl1K2rgJ8"
+     }
 }
 ```
 
@@ -276,7 +324,7 @@ The credentials are supplied when deploying an application (credentials for mult
 $ cscontrol http://localhost:5030 deploy calvin/examples/sample-scripts/test1.calvin --credentials '{"testdomain":{"user": "user1", "password": "pass1"}}'
 ```
 
-## Authentication database management 
+## Authentication database management
 
 The user and groups database utilized for authentication by the authentication server is managed via a REST interface. The support is rather limited currently, there is no support for adding a single user, the entire file need to be updated.
 
@@ -289,12 +337,12 @@ curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET
 Write a new set of users to the data base file:
 
 ```
-curl -X PUT -H "Content-Type: application/json" -d '{"users_db":[{"username":"user1","attributes":{"age":"11","last_name":"Andersson","first_name":"Anders","address": "Sabelgranden 7"},"password":"pass1"},{"username":"user2","attributes":{"age":"22","last_name":"Beritsdotter","first_name":"Berit","groups":["admin", "Ericsson Lund"],"address": "Sabelgranden 7"},"password":"pass2"}]}' -i http://localhost:5030/authentication/users_db
+curl -X PUT -H "Content-Type: application/json" -d '{"user0": {"attributes": {"age": "0", "last_name": "Adminsdottir", "first_name": "Admin", "groups": ["admin"], "address": "Mobilvagen 1"}, "password": "pass0"}, "user1": {"attributes": {"organization": "Calvin user", "age": "11", "last_name": "Andersson", "first_name": "Anders", "address": "Mobilvagen 1"}, "password": "pass1"}}' -i http://localhost:5030/authentication/users_db
 ```
 
 Note that if the authorization policy has restrictions on the control_interface of the runtime serving as an authorization server, user credentials for a user allowed to manage the users_db and the groups_db need to be supplied also. In the current release, this is only applicable for commands based on PUT, and expects the credentials to be sent in the data. However, in the next release this will be changed so that it is required also for GET and the credentials are then to be sent in the header.
 
-# Authorization 
+# Authorization
 
 The same authorization framework is used to control access to all resources in Calvin. Both for accessing the control interface of runtimes as well as controling who/what/when is allowed to execute actors/applications on which runtimes and which resources they are allowed to use.
 
@@ -480,7 +528,6 @@ Post-instantiation access control for actors can be used to make it possible to 
 
 When external authorization is used (see configuration settings in Section [Security configuration](#security-configuration), certificates are needed to verify signed [JSON Web Tokens](https://jwt.io/) (JWT) that contain the authorization request/response. Another runtime that can act as authorization server must have `"accept_external_requests": true` in the security configuration. The authorization will only work if both the authorization server runtime and the runtime that sends the authorization request have the certificate of the other runtime in their ~/.calvin/security. If not already locally stored by the runtime, the target certificate is fetched from storage automatically.
 
-
 ## Policy management
 
 The [Calvin Control API](https://github.com/EricssonResearch/calvin-base/wiki/Calvin-Control-API) can be used for policy management (create, update, delete policies, etc.).
@@ -533,7 +580,7 @@ Runtime certificates contain both the hostname and the calvin node name in the s
 
 # Security configuration
 
-This section describes what security configuration that can be made in the Calvin configurations. 
+This section describes what security configuration that can be made in the Calvin configurations.
 
 By default, all security features are disabled, but this will likely change in future releases. Different features can be enabled by using different configuration flags in a _calvin.conf file.
 
@@ -567,22 +614,337 @@ The `security_conf` section contains information about authentication and author
 - `enrollment_password` -- Password from the CA that is used for authorization of the CSR sent from the runtime to the CA runtime. Used when certificates are enrolled according to [Automatic enrollment with configured CA control uri](#automatic-enrollment-with-configured-ca-control-uri) or [Automatic enrollment with automatic findig of CA via SSDP](#automatic-enrollment-with-automatic-findig-of-ca-via-ssdp)
 - `certificate_authority_control_uri` -- The control uri of the runtime running the CA service, used when enrolling certificates according to [Automatic enrollment with configured CA control uri](#automatic-enrollment-with-configured-ca-control-uri).
 - `security_conf` section:
+
   - `authentication` -- configuration of user authentication.
+
     - `procedure` -- authentication procedure, currently `local`, `external`, and `radius` are supported.
-      - `local` means that local authentication is used, i.e. usernames, passwords and subject attributes are stored in the file `users.json` in the `identity_provider_path` directory on the same machine as the runtime..
+
+      - `local` means that local authentication is used, i.e. usernames, passwords and subject attributes are stored in the file `users.json` in the `identity_provider_path` directory on the same machine as the runtime.
+
+      - `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accepts authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
+
       - `external` means that another runtime acts as authentication server and performs the authentication on behalf of this runtime.
       - `radius` means using requests to a RADIUS server, which verifies username/password and replies with subject attributes.
+
     - `identity_provider_path` -- Only used when procedure is `local`. The path to the directory with the JSON file containing usernames, passwords and subject attributes.
+
     - `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authentication server.
+
     - `server_ip` -- Only used when procedure is `radius`. The IP address of the RADIUS server.
+
     - `secret` -- Only used when procedure is `radius`. The shared secret between the RADIUS client and the RADIUS server.
+
   - `authorization` -- configuration of authorization (attribute-based access control).
+
     - `procedure` -- authorization procedure, currently `local` and `external` are supported.
+
       - `local` means that local authorization is used, i.e. policies are stored in JSON files in the `policy_storage_path` directory on the same machine as the runtime.
       - `external` means that another runtime act as authorization server and performs the authorization on behalf of this runtime.
+
     - `policy_storage_path` -- Only used when procedure is `local`. The directory where the policy files are stored. Default value: `~/.calvin/security/policies`.
+
     - `policy_combining` -- Only used when procedure is `local`. Default value: `permit_overrides`.
+
       - `permit_overrides` means that if multiple policies match the request and at least one of them returns _permit_, the access decision will be _permit_.
       - `deny_overrides` means that if multiple policies match the request and at least one of them returns _deny_, the access decision will be _deny_.
+
     - `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accepts authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
+
     - `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authorization server.
+
+# Example setup
+In the following example, we assume that the an environmental variable "CALVIN_BASE_DIR" has been to the path of the downloaded calvin-base source directly. Below is an example:
+```
+$ CALVIN_BASE_DIR=~/calvin-base
+```
+## Setup CA/Authentication/Authorization runtime
+In the CALVIN_BASE_DIR, let's create a folder for specific configurations for our first runtime.
+```
+$ mkdir $CALVIN_BASE_DIR/node0
+$ touch $CALVIN_BASE_DIR/node0/node0_attributes.json
+$ touch $CALVIN_BASE_DIR/node0/calvin.conf
+```
+Let's first fill the node attribute file (node0_attributes.json) with information about the runtime:
+Note that these attributes will result in a node name "Ericsson--CA-authserver-authzserver--node0" which we will use later on. This node will act as a Certificate Authority, as the global authorization and authentication server for all runtimes in this domain. This is hence described in the purpose attribute.
+```
+{
+    "indexed_public":{
+        "node_name":{
+            "name":"node0",
+            "organization":"Ericsson",
+            "purpose": "CA-authserver-authzserver"
+        }
+    }
+}
+```
+
+Let us now setup the configuration file for node 0 (i.e., the calvin.conf file). The node will require TLS to be enabled for both runtime-to-runtime communication as well as for the control interface.
+
+```
+{
+    "global": { 
+        "storage_type": "local"
+    },
+    "security": {
+        "certificate_authority": "True",
+        "domain_name": "Ericsson",
+        "runtime_to_runtime_security": "tls",
+        "control_interface_security": "tls",
+        "security_conf": {
+            "comment": "Authorization and Authentication server",
+            "authentication": {
+                "procedure": "local",
+                "identity_provider_path": "~/.calvin/security/identity_provider",
+                "accept_external_requests": "True"
+            },
+            "authorization": {
+                "procedure": "local",
+                "policy_storage_path": "~/.calvin/security/policies",
+                "accept_external_requests": "True"
+            }
+        }
+    }
+}
+```
+
+### Configure CA service
+Runtimes configured as CAs can genererated their certificate chains automatically when starting for the first time. However, we need to export the CA root certificate into the truststore of all runtimes, so we will do this manualy using the csmanage tool. As we in this example are running all runtimes on the same machine, this is easy (all runtimes on the machine share the same truststore if not otherwise configured).
+
+Create CA and export certificate to runtime as trusted root certificate:
+```
+$ csmanage ca create Ericsson
+$ csmanage ca export Ericsson ~/.calvin/security/runtimes/truststore_for_transport/
+```
+Runtimes will only trust other nodes to operate as authentication and authorization server if this is indicated by their certificate, more specifically by incorporating the "authserver" and "authzserver" strings in the CommonName. The CA only accepts requests for such certificates if this has been allowed by whitelists in the CA. So let's create such white lists. Add node0 to the list of nodes authorized to be authentication servers (~/.calvin/security/Ericsson/allowed_auth_list.json) with the follwing content:
+```
+Ericsson--CA-authserver-authzserver--node0
+```
+Add node0 to the list of nodes authorized to be authorization servers (~/.calvin/security/Ericsson/allowed_authz_list.json) with the follwing content:
+```
+Ericsson--CA-authserver-authzserver--node0
+```
+### Configure Authentication service
+Create a folder for the user databases
+```
+$ mkdir ~/.calvin/security/identity_provider
+```
+
+Create a users_db file (~/.calvin/security/identity_provider/users.json) with the following content:
+
+```
+{
+    "user0":{
+        "attributes": {
+            "age": "0",
+            "last_name": "Adminsdottir",
+            "first_name": "Admin",
+            "address": "Mobilvagen 1",
+            "groups":["admin"]
+        },
+        "password": "pass0"
+    },
+    "user1":{
+        "attributes": {
+            "age": "11",
+            "last_name": "Andersson",
+            "first_name": "Anders",
+            "address": "Mobilvagen 1",
+            "organization":"Calvin user"
+        },
+        "password": "pass1"
+    }
+}
+```
+
+and a groups_db file (~/.calvin/security/identity_provider/groups.json) with the follwing content:
+
+```
+{
+    "admin": {
+        "organization": "Ericsson",
+        "organizationalUnit": ["IT department"]
+    },
+    "Ericsson Lund": {
+        "organization": "Ericsson",
+        "location": "Lund",
+        "address": "Mobilvagen 1"
+    }
+}
+```
+### Configure Authorization service
+Create a folder to store authorization policies in
+```
+$ mkdir ~/.calvin/security/policies
+```
+Now the authentication server should be properly configured, let's setup up the policies for the authorization server also. Create a first policy giving the Admin user full access to configure the domain via the control interface (~/.calvin/security/policies/policy0.json) with the follwing content:
+
+```
+{
+    "id": "policy0",
+    "description": "Security policy for user0 (Admin) which has full access to the control interface of all runtimes",
+    "rule_combining": "permit_overrides",
+    "target": {
+        "subject": {
+            "control_interface": ".*"
+        }
+    },
+    "rules": [
+        {
+            "id": "policy0_rule0",
+            "description": "Give Admin full access to the control interface of testNode0",
+            "effect": "permit",
+            "target":{
+                "subject":{
+                    "first_name":["Admin"],
+                    "control_interface":".*"
+                }
+            }
+        }
+    ]
+}
+```
+
+Create a second policy, for user Anders, who's allowed to deploy applications, (~/.calvin/security/policies/policy1.json) with the follwing content:
+
+```
+{
+    "id": "policy1",
+    "description": "Security policy for user1 (Anders)",
+    "rule_combining": "permit_overrides",
+    "target": {
+        "subject": {
+            "first_name":["Anders"]
+        }
+    },
+    "rules": [
+        {
+            "id": "policy1_rule0",
+            "description": "Control interface",
+            "effect": "permit",
+            "target": {
+                "subject": {
+                    "control_interface":["handle_deploy"]
+                }
+            }
+        },{
+            "id": "policy1_rule1",
+            "description": "Runtime resources",
+            "effect": "permit",
+            "target": {
+                "subject":{
+                    "actor_signer": ["EricssonCS"]
+                },
+                "action": {
+                    "requires":["runtime", "calvinsys.io.*", "calvinsys.events.timer"]
+                }
+            }
+        },{
+            "id":"policy1_rule2",
+            "description":"Application signers",
+            "effect":"permit",
+            "target":{
+                "subject":{
+                    "application_signer": ["EricssonCS"]
+                }
+            }
+        }
+    ]
+}
+```
+
+### Create Code Signer and sign code
+Now node0 is properly configured. But the authorization policy we just setup only allows applications and actors that are signed by a Code Signer called Ericsson_CS, let's create this CS and sign all actors/applications we want to test. Similar to the CA certificate, the CS certificate has to be imported into the truststore used for code signature verification.
+
+```
+$ csmanage cs create Ericsson
+$ csmanage cs export Ericsson ~/.calvin/security/runtimes/truststore_for_signing/
+```
+
+Sign the application (.calvin file) or actor (.py file):
+
+```
+$ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
+$ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/actorstore/systemactors/std/CountTimer.py
+$ csmanage cs sign Ericsson $CALVIN_BASE_DIR/calvin/actorstore/systemactors/io/Print.py
+```
+
+Note that these signed actors have to be distributed and used on all runtimes in the domain, but in this example, all runtimes run from the same repository and on the same machine.
+
+
+Now start the first runtime 
+
+```
+$ cd $CALVIN_BASE_DIR/node0
+$ csruntime -n $HOSTNAME -p 5000 -c 5030 --attr-file node0_attributes.json
+```
+
+## Setup a second runtime
+Open a new terminal, and create a directory for configurations of our second runtime, called node1
+```
+$ CALVIN_BASE_DIR=~/calvin-base
+$ mkdir $CALVIN_BASE_DIR/node1
+$ touch $CALVIN_BASE_DIR/node1/node1_attributes.json
+$ touch $CALVIN_BASE_DIR/node1/calvin.conf
+```
+Let's set attributes for a second runtime ($CALVIN_BASE_DIR/node1/node1_attributes.json)
+```
+{
+    "indexed_public":{
+        "node_name":{
+            "name":"node1",
+            "organization":"Ericsson"
+        }
+    }
+}
+```
+We need to query or set a challenge password for node1 at the CA. Note that only the Admin user (i.e., user0) is allowed to do this according to the policy we have set previously. In this example we will use the option to set a chosen password "abrakadabra123456789"
+```
+$ URL=https://$HOSTNAME:5030/certificate_authority/certificate_enrollment_password/Ericsson----node1
+$ curl -X PUT -H "Content-Type: application/json" -d '{"enrollment_password":"abrakadabra123456789"}' $URL -u user0:pass0 -k
+```
+Note: -k means that the runtime certificate chain check is skipped. If you want to enable this, use --capath DIR
+For the configuration file for the second runtime, we will need the host name of runtime 0. The hostname can be found by running the following commonand on the machine where runtime 0 is running:
+```
+$ echo $HOSTNAME
+```
+The resulting hostname should be set in the below configurations instead of &lt; node0 hostname>. Set the following in configuration file ($CALVIN_BASE_DIR/node1/calvin.conf)
+
+```
+{
+    "global": { 
+        "storage_type": "proxy",
+        "storage_proxy":"calvinip://<node0 hostname>:5000"
+    },
+    "security": {
+        "certificate_authority_control_uri": "https://<node0 hostname>:5030",
+        "domain_name": "Ericsson",
+        "enrollment_password": "abrakadabra123456789",
+        "runtime_to_runtime_security": "tls",
+        "control_interface_security": "tls",
+        "security_conf": {
+            "comment": "Authorization and Authentication server",
+            "authentication": {
+                "procedure": "external"
+            },
+            "authorization": {
+                "procedure": "external"
+            }
+        }
+    }
+}
+```
+Now start the second runtime
+
+```
+$ cd $CALVIN_BASE_DIR/node1
+$ csruntime -n $HOSTNAME -p 5001 -c 5031 --attr-file node1_attributes.json
+```
+
+## Deploy signed application
+
+Open a new terminal, and eploy the signed application as user Anders (i.e., user0)
+```
+$ CALVIN_BASE_DIR=~/calvin-base
+$ cscontrol https://$HOSTNAME:5031 deploy --credentials '{"user":"user1","password":"pass1"}' $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
+```
+Check the console output of node1 and verify that is counting.
