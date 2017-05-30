@@ -947,6 +947,6 @@ $ csruntime -n $HOSTNAME -p 5001 -c 5031 --attr-file node1_attributes.json
 Open a new terminal, and deploy the signed application as user Anders (i.e., user0)
 ```
 $ CALVIN_BASE_DIR=~/calvin-base
-$ cscontrol https://$HOSTNAME:5031 deploy --credentials '{"user":"user1","password":"pass1"}' $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
+$ cscontrol --credentials '{"user":"user1","password":"pass1"}' https://$HOSTNAME:5031 deploy $CALVIN_BASE_DIR/calvin/examples/sample-scripts/test1.calvin
 ```
 Check the console output of node1 and verify that is counting.
