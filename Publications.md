@@ -1,9 +1,7 @@
 ## Conference proceedings
 
 * Per Persson, Ola Angelsmark, [Calvin - Merging Cloud and IoT](http://www.sciencedirect.com/science/article/pii/S1877050915008595)
-* Per Persson, Ola Angelsmark, Requirement-based Deployment of Calvin Applications (to appear)
-
-
+* Per Persson, Ola Angelsmark, [Requirement-based Deployment of Calvin Applications](https://link.springer.com/chapter/10.1007/978-3-319-56877-5_5)
 
 ## Blog posts
 
@@ -19,10 +17,11 @@ There are a few [Ericsson Research blog](http://www.ericsson.com/research-blog/)
 
 ## MSc Theses
 
-A collection of Calvin related MSc theses available online includes
+A growing collection of Calvin-related MSc theses are available on-line:
 
-* Niklas Lindskog, [Consistent Authentication in Distributed Networks](https://lup.lub.lu.se/student-papers/search/publication/8871006).
-* Jonatan Broberg, Philip Ståhl, [Dynamic Fault Tolerance and Task Scheduling in Distributed Systems](https://lup.lub.lu.se/student-papers/search/publication/8876351).
-* José María Roldán Gil, [Secure Domain Transition of Calvin Actors](https://lup.lub.lu.se/student-papers/search/publication/8881650).
-* Tomas Nilsson, [Authorization Aspects of the Distributed Dataflow-oriented IoT Framework Calvin](https://lup.lub.lu.se/student-papers/search/publication/8879081).
-* Jakob Mejvik, [Cloud Robotics for 5G](https://lup.lub.lu.se/student-papers/search/publication/8894262).
+* Alexander Najafi, [Mobile Devices In the Distributed IoT Platform Calvin](https://lup.lub.lu.se/student-papers/search/publication/8912745)
+* Niklas Lindskog, [Consistent Authentication in Distributed Networks](https://lup.lub.lu.se/student-papers/search/publication/8871006)
+* Jonatan Broberg, Philip Ståhl, [Dynamic Fault Tolerance and Task Scheduling in Distributed Systems](https://lup.lub.lu.se/student-papers/search/publication/8876351)
+* José María Roldán Gil, [Secure Domain Transition of Calvin Actors](https://lup.lub.lu.se/student-papers/search/publication/8881650)
+* Tomas Nilsson, [Authorization Aspects of the Distributed Dataflow-oriented IoT Framework Calvin](https://lup.lub.lu.se/student-papers/search/publication/8879081)
+* Jakob Mejvik, [Cloud Robotics for 5G](https://lup.lub.lu.se/student-papers/search/publication/8894262)
