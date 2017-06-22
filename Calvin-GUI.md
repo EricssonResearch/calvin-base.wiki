@@ -11,7 +11,10 @@ putting together applications before deploying them.
 
 In a web browser, goto [Calvin Development GUI](http://94.246.117.105), you should
 see the following welcome screen:
-![intro_welcome](https://user-images.githubusercontent.com/9357244/27337908-10db5c04-55d4-11e7-89d8-be53ce572d73.png)
+
+
+![intro_welcome](images/calvin_gui/intro_welcome.png)
+
 
 
 ### Start the Calvin GUI in a cloud sandbox (Not supported as of yet)
@@ -29,30 +32,59 @@ __First, create a file named calvin.conf containing the following:__
 
     {
       "global": {
-        "distance_plugin": "platform/ui_impl",
-        "environmental_sensor_plugin": "platform/ui_impl", 
         "stdout_plugin": "ui_impl"
       },
       "calvinsys": {
          "capabilities": [
            {
-             "name": "io.led",
+             "name": "calvinsys.io.light",
              "module": "ui.Actuator",
-             "attributes": {}
+             "attributes": {"ui_def": {"image":"KY-016", "control":{"sensor":false, "type":"boolean", "default":false}}}
            },
            {
-             "name": "io.switch",
+             "name": "calvinsys.io.switch",
              "module": "ui.Sensor",
-             "attributes": {}
+             "attributes": {"ui_def": {"image":"KY-004", "control":{"sensor":true, "type":"boolean", "default":false}}}
            },
            {
-             "name": "sensors.humidity",
-             "module": "ui.PollingSensor",
-             "attributes": {"ui_def": {"image":"KY-004", "control":{"sensor":true, "type":"float", "min":0.0, "max":100.0, "default":60.0}}}
+             "name": "calvinsys.io.button",
+             "module": "ui.Sensor",
+             "attributes": {"ui_def": {"image":"KY-004", "control":{"sensor":true, "type":"boolean", "default":0, "behaviour":"momentary"}}}
+           },
+           {
+             "name": "calvinsys.io.tiltswitch",
+             "module": "ui.Sensor",
+             "attributes": {"ui_def": {"image":"KY-020", "control":{"sensor":true, "type":"boolean", "default":false}}}
+           },
+           {
+             "name": "calvinsys.io.lightbreaker",
+             "module": "ui.Sensor",
+             "attributes": {"ui_def": {"image":"KY-010", "control":{"sensor":true, "type":"boolean", "default":false}}}
+           },
+           {
+               "name": "calvinsys.io.buzzer",
+               "module": "ui.Actuator",
+               "attributes": {"ui_def": {"image":"KY-006", "control":{"sensor":false, "type":"int", "default":false, "behaviour":"audio"}}}
+           },
+           {
+               "name": "calvinsys.io.pwm",
+               "module": "ui.Actuator",
+               "attributes": {"ui_def": {"image":"KY-Generic", "control":{"sensor":false, "type":"float", "default":0}}}
+           },
+           {
+             "name": "calvinsys.io.temperature",
+             "module": "ui.TriggeredSensor",
+             "attributes": {"ui_def": {"image":"KY-001", "control":{"sensor":true, "type":"float", "min":-20.0, "max":120.0, "default":20.0}}}
+           },
+           {
+             "name": "calvinsys.io.distance",
+             "module": "ui.TriggeredSensor",
+             "attributes": {"ui_def": {"image":"Distance", "control":{"sensor":true, "type":"float", "min":0.0, "max":4.0, "default":2.0}}}
            }
          ]
        }
     }
+
     
 This config file informs the runtime that specific UI components are available for
 a number of actors in the GUI. Without it the GUI wont be able to represent any
@@ -72,7 +104,7 @@ will start.
 
 
 ### The GUI workspace
-![intro_workspace](https://user-images.githubusercontent.com/9357244/27337909-10dc6630-55d4-11e7-9b5d-5ee642b0742d.png)
+![intro_workspace](images/calvin_gui/intro_workspace.png)
 
 1. __Actorstore__: All available actors are listed under there respective categories.
 Click on a category to see its actors.
@@ -96,7 +128,7 @@ the capabilities of the runtime. This information is useful when migrating an
 actor to another runtime.
 
 
-## Hello World example
+## Example 1: Hello World
 
 Lets start with a simple Hello World application with a small twist (migration)
 
@@ -105,7 +137,7 @@ First, create a constant actor which will initiate a message.
 
 - Pick the actor __Constant__ found in category __std__ in the __ActorStore__,
 drag and drop it in the Canvas area.
-![hello_constant](https://user-images.githubusercontent.com/9357244/27337895-10a69ff0-55d4-11e7-8873-34509ad68b21.png)
+![hello_constant](images/calvin_gui/hello_constant.png)
 
 
 The red dot in the corner of the actor indicates that one or more arguments needs
@@ -121,7 +153,7 @@ _Note! String arguments must be quoted, i.e. enclosed in __""__._
 - It is good practice to name the actors in the application according to their
 purpose. Change the name of the actor to e.g. Greeter.
 
-![hello_inspect_constant](https://user-images.githubusercontent.com/9357244/27337899-10ade418-55d4-11e7-8340-77f9f47c68ac.png)
+![hello_inspect_constant](images/calvin_gui/hello_inspect_constant.png)
 
 
 ### A Print
@@ -130,7 +162,7 @@ __Print__ actor can be found in the category __io__ in the __ActorStore__.
 
 - Drag and drop a __Print__ actor next to the __Constant__ actor.
 
-![hello_greet_print](https://user-images.githubusercontent.com/9357244/27337897-10a8c37a-55d4-11e7-93e4-9e9903ccbda0.png)
+![hello_greet_print](images/calvin_gui/hello_greet_print.png)
 
 ### A Delay
 The __Constant__ actor will send tokens in a continues stream. To be able to
@@ -138,12 +170,12 @@ distinguish each print a delay is needed.
 
 - From the category __std__, drag and drop a __ClassicDelay__ or a __Delay__ actor
 between the __Print__ and __Constant__ actors.
-![hello_add_delay](https://user-images.githubusercontent.com/9357244/27337896-10a78bae-55d4-11e7-861c-52cd0f093341.png)
+![hello_add_delay](images/calvin_gui/hello_add_delay.png)
 - Change the Value of the delay to 1 second by selecting the __ClassicDelay__ actor and
 updating the Value in the Inspector to 1.
 - Also change the name of the actor as you see fit.
 
-![hello_inspect_delay](https://user-images.githubusercontent.com/9357244/27337900-10b1d65e-55d4-11e7-90c5-4a8b16cf7932.png)
+![hello_inspect_delay](images/calvin_gui/hello_inspect_delay.png)
 
 
 ### Connect the actors
@@ -160,19 +192,19 @@ canvas (not on another port).
 
 - __Connect the actors.__
 
-![hello_connection](https://user-images.githubusercontent.com/9357244/27337898-10ac9b62-55d4-11e7-9e3d-80b47324c3f7.png)
+![hello_connection](images/calvin_gui/hello_connection.png)
 
 
 ### Start the application
 
 - __Start the application by clicking Run in the Project menu__
 
-![hello_run](https://user-images.githubusercontent.com/9357244/27337906-10cf6a8e-55d4-11e7-9733-34cd6d387e0e.png)
+![hello_run](images/calvin_gui/hello_run.png)
 
 The application is now running and a new window containing a representation for
 the terminal will pop up, if it doesn't please refer to the
 [Troubleshooting section](#troubleshooting) section.
-![hello_running](https://user-images.githubusercontent.com/9357244/27337907-10d49518-55d4-11e7-9e4c-01fe569187a0.png)
+![hello_running](images/calvin_gui/hello_running.png)
 
 
 ## Migrating actors between runtimes
@@ -200,17 +232,17 @@ calvin.conf file. See how calvin configurations are found by the runtime in [Con
 - Go back to the Calvin GUI and start the application if not already running.
 - Select the __Print__ actor, in the __Inspector__ a drop down meny is available.
 
-![hello_migrate](https://user-images.githubusercontent.com/9357244/27337901-10bf2d54-55d4-11e7-88ce-ea299393e2d4.png)
+![hello_migrate](images/calvin_gui/hello_migrate.png)
 
 - Select __`another_runtime`__ from the meny.
 - The Print component will disappear from the Device Simulation window.
 
-![hello_migrated](https://user-images.githubusercontent.com/9357244/27337904-10c35cb2-55d4-11e7-9a0b-764f6a16585d.png)
+![hello_migrated](images/calvin_gui/hello_migrated.png)
 
 - The __Print__ actor has migrated to the new terminal and the prints can now
 be seen there instead.
 
-![hello_migrate_terminal](https://user-images.githubusercontent.com/9357244/27337902-10c1dab8-55d4-11e7-801e-6c0e02999443.png)
+![hello_migrate_terminal](images/calvin_gui/hello_migrate_terminal.png)
 
 
 ### Migrate back and forth
@@ -219,6 +251,95 @@ be seen there instead.
 - Above the actors the runtime in which the actor currently resides is labeled,
 in addition migration status is stated during migration.
 
-![hello_runtime_label](https://user-images.githubusercontent.com/9357244/27337910-10ddc016-55d4-11e7-99d6-6f2b95b2541f.png)
+![hello_runtime_label](images/calvin_gui/hello_runtime_label.png)
 
 
+### Save an application
+
+An application can be saved for future development or...
+
+- Stop the application if it is running.
+
+![general_stop](images/calvin_gui/general_stop.png "stop")
+
+- Save it.
+
+![general_save_as](images/calvin_gui/general_save_as.png "save_as")
+
+- Pick a name for the project.
+
+![general_save_popup](images/calvin_gui/general_save_popup.png "save_popup")
+
+Now the application will be available for running or continues work in the
+future.
+
+__When creating large application, saving the project continuously is highly
+recommended.__
+
+## Example 2: Button and Light
+
+In the following example a simple application for controlling a light with a
+button is introduced. The application will comprise two actors, a __Button__
+actor and a __Light__ actor.
+
+- Start with creating a new project.
+
+
+![general_new_project](images/calvin_gui/general_new_project.png "new_project")
+
+
+### The Actors
+
+- From the category __io__, drag and drop one __Button__ actor and one __Light__
+actor to the Canvas area.
+- These actors have no arguments which needs to be initiated. However, the name
+of the actors can be changed in the same manner as for the actors in Example 1.
+- Connect the actor ports
+
+
+![light_connected](images/calvin_gui/light_connected.png "light_connected")
+
+
+### Start the application
+
+- Start the application as earlier described.
+
+A new window containing a representation of both the __Button__ and __Light__
+components will pop up.
+![light_components](images/calvin_gui/light_components.png "light_components")
+
+- Try the application out by clicking the __Button__ representation and see
+what happens with the __Light__ representation.
+
+
+### Migrate the actors to a Raspberry Pi
+The next step is to migrate the actors to a Raspberry Pi and try the application
+with real hardware. _(To be continued...)_
+
+
+## Troubleshooting
+
+### No device representation is seen in the GUI
+
+If running Calvin on a local or remote machine as opposed to running in a
+sandboxed environment, make sure the runtime have access to a calvin.conf
+file which specifies capabilities such that the actors can be represented
+in the Calvin GUI. See [calvin.conf](https://github.com/EricssonResearch/calvin-base/blob/develop/calvin/examples/ui_in_gui/calvin.conf)
+in the __`ui_in_gui`__ example in Calvin.
+
+
+### Strange output from application
+
+Make sure no old application is running in the background by stopping all
+applications before trying to run the application again.
+
+![general_stop_all](images/calvin_gui/general_stop_all.png "stop_all")
+
+
+### All settings are correct but it still doesn't work
+
+A simple way of debugging an application is to place an Identity actor between
+two actors in the application. The argument dump needs to be initiated to true.
+All tokens flowing trough the Identity actor will then be logged to the terminal
+window before continuing to the next actor. This approach might at least give a
+hint about where the problem occur.
