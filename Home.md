@@ -9,6 +9,7 @@ For returning visitors, there is a description of what has changed recently in t
 1. Start by [Installing Calvin](Installation)
 1. Read up on [CalvinScript and Applications](Applications)
 1. Learn a bit about what [Actors](Actors) are
+1. Write an application in the [Calvin GUI](Calvin-GUI) 
 
 You should now be ready to have a look at the [Tutorial](MiniTutorial). It is not complete, but it should give you an decent understanding of how Calvin applications work.
 
@@ -39,4 +40,3 @@ There are a couple of pages of particular interest when developing and deploying
 ## Learn more
 
 Finally, an all-you-can-read buffet of Calvin [publications](Publications) is available for your perusal.
-
