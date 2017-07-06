@@ -1,3 +1,23 @@
+## Calvin v0.8
+
+Calvin v0.8 is now available for download at https://www.github.com/EricssonResearch/calvin-base/
+
+### SensorKit v0.1
+
+In this release, we have added support for a collection of sensors and actuators on Raspberry Pi, complete with a recommended pin configration, accompanying actors, and examples on how to use them. Further applications using these are forthcoming. See https://github.com/EricssonResearch/calvin-base/wiki/SensorKit. This is one of the larger milestones for this year.
+
+In connection to the SensorKit, the graphical development environment now has support for graphical representation of some common sensors & actuators, making application development quite intutive. The possibility to try out Calvin in a sandboxed cloud environment will hopefully be enabled shortly. The IDE is available for testing on http://129.192.68.105/. 
+
+A majority of the old and new examples and associated devices have been checked to ensure they are still up to date, and where documentation was lacking, it has been improved. Of course, there are no guarantees that everything will work flawlessly - if discrepancies or problems are encountered, we welcome you to post an issue describing it.
+
+### Under the hood
+
+In order to make it easier to implement new functionality and capabilities in the platform,, the old CalvinSys is being replaced. Under the new system, the capability system is quite a bit more flexible and is now somewhat similar to e.g. a linux device driver, and now follows a `single function` paradigm. At the same time, library functionality not related to hardware capabilities are handled similarly, but separate. 
+
+This is still a work in progress, thus parts of the old CalvinSys will remain in place during a transition period until all parts have been ported. The frameworks co-exist peacefully, but no new functionality will be added in the old framework. This is also a large milestone.
+
+Tests have been partially reworked and are now using the same setup and teardown framework. As a result, the need for separate configuration of security tests have been eliminated and they are now enabled by default. This is part of the  milestone enabling security by default.
+
 ## Calvin v0.7
 
 Calvin v0.7 is now available at https://www.github.com/EricssonResearch/calvin-base.
