@@ -1,6 +1,6 @@
 ## Module: Calvin <a name="Calvin"></a>
 
-documentation for actors included in the latest release\.
+Documentation for actors included in the latest release\.
 
 ### Modules:
 
@@ -25,6 +25,8 @@ documentation for actors included in the latest release\.
 [**sensor**](#sensor) : Actors related to sensors and other hardware
 
 [**std**](#std) : This module organizes actors related to standard operations and is expected to be available anywhere\.
+
+[**test**](#test) : This module organizes actors related to testing of Calvin and is only expected to be available during test\.
 
 [**text**](#text) : This module organizes actors related to text processing\.
 
@@ -81,6 +83,8 @@ This module provides actors related to handling of data flow\.
 
 [**Alternate2**](#flow_Alternate2) : Alternating between two streams of tokens
 
+[**Bool**](#flow_Bool) : Any token on the inport will be tested for truth value\.
+
 [**Collect**](#flow_Collect) : Collect tokens from many ports on the inport
 
 [**CollectCompleteDict**](#flow_CollectCompleteDict) : Collect tokens from token port, forming a dict according to mapping\. Will only produce
@@ -99,7 +103,7 @@ This module provides actors related to handling of data flow\.
 
 [**Init**](#flow_Init) : Insert an initial token \(data\) before passing all others through
 
-[**Join**](#flow_Join) : Join two streams of tokens
+[**Join**](#flow_Join) : Join two streams of tokens\. Deprecated\.
 
 [**Select**](#flow_Select) : Route 'data' token to 'case\_true' or 'case\_false' port depending on 'select'
 
@@ -117,23 +121,33 @@ This module organizes actors related to input and output\.
 
 ### Actors:
 
+[**Button**](#io_Button) : Handle a button and trigger on state changes\.
+
+[**Buzzer**](#io_Buzzer) : Buzz
+
 [**FileReader**](#io_FileReader) : Read a file line by line, and send each line as a token on output port
 
 [**FileWriter**](#io_FileWriter) : Writes input 'data' to file 'basename' \+ some counter \+ '\.' \+ suffix
 
-[**GPIOPWM**](#io_GPIOPWM) : GPIO pulse width modulation on \<pin\>\.
-
 [**GPIOReader**](#io_GPIOReader) : Edge triggered GPIO state reader for pin \<pin\>
 
-[**GPIOWriter**](#io_GPIOWriter) : Set state of GPIO pin \<pin\>\.
+[**Knob**](#io_Knob) : Read a knob to see which way it turned\.
+
+[**Light**](#io_Light) : Set state of a light \(e\.g\. an LED or a lightbulb\)
 
 [**Log**](#io_Log) : Write data to calvin log using specified loglevel\.
 
 [**Print**](#io_Print) : Print data to standard out of runtime\. Note that what constitutes standard out varies\.
 
+[**PWM**](#io_PWM) : Pulse width modulation on runtime\-defined pin\.
+
 [**SerialPort**](#io_SerialPort) : Read/write data from serial port\.
 
 [**StandardIn**](#io_StandardIn) : Reads from Standard IN, and send each read line as a token on output port
+
+[**Switch**](#io_Switch) : Creates a on/off switch\.
+
+[**TiltSwitch**](#io_TiltSwitch) : React to changes in a TiltSwitch\.
 
 [\[Top\]](#Calvin)
 ***
@@ -177,7 +191,9 @@ A collection of \(simple\) mathematical operations and functions
 
 [**Evaluate**](#math_Evaluate) : Evaluate arithmetic expression 'expr' with two arguments, passed as \(a string\) argument\.
 
-[**Random**](#math_Random) : Produce random integer in range \[lower \.\.\. upper\-1\]
+[**RandomInteger**](#math_RandomInteger) : Produce random integer in range \[lower \.\.\. upper\-1\]
+
+[**RandomNumber**](#math_RandomNumber) : Produce random number \(floating point\) in range \[lower \.\.\. upper\)
 
 [\[Top\]](#Calvin)
 ***
@@ -217,6 +233,8 @@ This module provides actors related to network access\.
 
 [**BasicAuthHeader**](#net_BasicAuthHeader) : Generate Basic Authorization header from username/password
 
+[**HTTPDelete**](#net_HTTPDelete) : HTTP method DELETE
+
 [**HTTPGet**](#net_HTTPGet) : Get contents of URL
 
 [**HTTPPost**](#net_HTTPPost) : POST data to URL, retrieving reply
@@ -227,9 +245,7 @@ This module provides actors related to network access\.
 
 [**MQTTSubscriber**](#net_MQTTSubscriber) : Subscribe to given topics \(list of mqtt \), output messages on message\-port
 
-[**OPCUAPoller**](#net_OPCUAPoller) : An OPCUA Client\. Connects to given OPCUA server and polls given node id's at given interval
-
-[**OPCUASubscriber**](#net_OPCUASubscriber) : An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id's
+[**OPCUASubscriber**](#net_OPCUASubscriber) : An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given parameters\.
 
 [**SimpleUDPListener**](#net_SimpleUDPListener) : Listen for UDP messages on a given port\. Address is of the form "ip:port" \(note: ip is ipv4\)
 
@@ -242,6 +258,8 @@ This module provides actors related to network access\.
 [**UDPListener**](#net_UDPListener) : Listen for UDP messages on a given port\.
 
 [**UDPSender**](#net_UDPSender) : Send all incoming tokens to given address/port over UDP
+
+[**WSBroadcast**](#net_WSBroadcast) : Broadcast any received token data to all connected clients via websocket\.
 
 [\[Top\]](#Calvin)
 ***
@@ -261,17 +279,27 @@ Actors related to sensors and other hardware
 
 [**EnclosureRoomTemperature**](#sensor_EnclosureRoomTemperature) : Read Room temperature of enclosure
 
-[**Humidity**](#sensor_Humidity) : Read Humidity when told to
+[**HallEffect**](#sensor_HallEffect) : React to presence of magnetic field\.
 
 [**KubectlCpuUsage**](#sensor_KubectlCpuUsage) : Get cpu usage of Kubernetes cluster
 
 [**KubectlMemUsage**](#sensor_KubectlMemUsage) : Get mem usage of Kubernetes cluster
 
+[**LightBreaker**](#sensor_LightBreaker) : React to changes in a sensor\.
+
+[**RelativeHumidity**](#sensor_RelativeHumidity) : Read Relative Humidity when told to\.
+
 [**RFIDReader**](#sensor_RFIDReader) : RFIDReader \- read MIFare Classic/ultralight when present, write incoming data to it\.
 
 [**RotaryEncoder**](#sensor_RotaryEncoder) : Read a knob to see which way it turned\.
 
-[**Temperature**](#sensor_Temperature) : Read temperature when told to
+[**Temperature**](#sensor_Temperature) : Measure temperature\. Takes the frequency of measurements, in Hz, as input\.
+
+[**TriggeredDistance**](#sensor_TriggeredDistance) : Measure distance\.
+
+[**TriggeredSoilMoisture**](#sensor_TriggeredSoilMoisture) : Measure the moisture level in the soil\.
+
+[**TriggeredTemperature**](#sensor_TriggeredTemperature) : Measure temperature\.
 
 [\[Top\]](#Calvin)
 ***
@@ -287,7 +315,7 @@ This module organizes actors related to standard operations and is expected to b
 
 [**Compare**](#std_Compare) : Perform a REL b where REL is a comparison relation passed as \(a string\) argument\.
 
-[**Constant**](#std_Constant) : Send predetermined data on output\. Defaults to a never ending sequence\.
+[**Constant**](#std_Constant) : Send predetermined data on output\. Never ending sequence\.
 
 [**Constantify**](#std_Constantify) : Consume a token and produce a constant
 
@@ -314,6 +342,20 @@ This module organizes actors related to standard operations and is expected to b
 [**Sum**](#std_Sum) : Read a number and compute a cumulative sum
 
 [**Trigger**](#std_Trigger) : Pass on given \_data\_ every \_tick\_ seconds
+
+[**Watchdog**](#std_Watchdog) : Data on inport is passed on to outport unchanged\. If nothing has arrived on the inport after `timeout` seconds, then true is sent on the timeout port\.
+
+[\[Top\]](#Calvin)
+***
+## Module: test <a name="test"></a>
+
+This module organizes actors related to testing of Calvin and is only expected to be available during test\.
+
+### Actors:
+
+[**Sink**](#test_Sink) : Write tokens to standard output
+
+[**TestProcess**](#test_TestProcess) : This is only intended to be used for testing\.
 
 [\[Top\]](#Calvin)
 ***
@@ -360,6 +402,8 @@ This module provides actors related to web services\.
 ### Actors:
 
 [**OpenWeatherMap**](#web_OpenWeatherMap) : Fetch weather data for given city\.
+
+[**Pushbullet**](#web_Pushbullet) : Post incoming tokens \(text\) to runtime specific pushbullet channel with given title
 
 [**Twitter**](#web_Twitter) : Post incoming tokens \(text\) as twitter status
 
@@ -580,6 +624,29 @@ Alternating between two streams of tokens
 
 [\[Top\]](#Calvin) [\[Module: flow\]](#flow)
 ***
+## Actor: flow\.Bool() <a name="flow_Bool"></a>
+
+Any token on the inport will be tested for truth value\.
+The following values are considered false:
+
+null
+false
+zero of any numeric type, for example, 0, 0L, 0\.0, 0j
+any empty sequence, for example, "", \(\), \[\]
+any empty mapping, for example, \{\}
+
+All other values are considered true
+
+### Inports:
+
+**token** : a token to evaluate to either true or false 
+
+### Outports:
+
+**bool** : true or false 
+
+[\[Top\]](#Calvin) [\[Module: flow\]](#flow)
+***
 ## Actor: flow\.Collect() <a name="flow_Collect"></a>
 
 Collect tokens from many ports on the inport
@@ -723,7 +790,12 @@ Insert an initial token \(data\) before passing all others through
 ***
 ## Actor: flow\.Join() <a name="flow_Join"></a>
 
-Join two streams of tokens
+Join two streams of tokens\. Deprecated\.
+
+Note: This actor gives preference to token\_1, hence if there is
+always a token available on that port, then token\_2 will starve\.
+The actor you are looking for is probably flow\.Collect or possibly
+flow\.Alternate2
 
 ### Inports:
 
@@ -810,6 +882,34 @@ unconnected is not an option\.
 
 [\[Top\]](#Calvin) [\[Module: flow\]](#flow)
 ***
+## Actor: io\.Button(text="Button") <a name="io_Button"></a>
+
+Handle a button and trigger on state changes\.
+
+### Outports:
+
+**state** : Button state 1=pressed, 0=not pressed 
+
+### Requires:
+
+io\.button
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
+## Actor: io\.Buzzer() <a name="io_Buzzer"></a>
+
+Buzz
+
+### Inports:
+
+**volume** : 0\-100 \(%\) 
+
+### Requires:
+
+io\.buzzer
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
 ## Actor: io\.FileReader() <a name="io_FileReader"></a>
 
 Read a file line by line, and send each line as a token on output port
@@ -843,22 +943,6 @@ calvinsys\.io\.filehandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
 ***
-## Actor: io\.GPIOPWM(gpio\_pin, frequency, dutycycle) <a name="io_GPIOPWM"></a>
-
-GPIO pulse width modulation on \<pin\>\.
-
-### Inports:
-
-**dutycycle** : change dutycycle 
-
-**frequency** : change frequency 
-
-### Requires:
-
-calvinsys\.io\.gpiohandler
-
-[\[Top\]](#Calvin) [\[Module: io\]](#io)
-***
 ## Actor: io\.GPIOReader(gpio\_pin, edge, pull) <a name="io_GPIOReader"></a>
 
 Edge triggered GPIO state reader for pin \<pin\>
@@ -873,17 +957,31 @@ calvinsys\.io\.gpiohandler
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
 ***
-## Actor: io\.GPIOWriter(gpio\_pin) <a name="io_GPIOWriter"></a>
+## Actor: io\.Knob() <a name="io_Knob"></a>
 
-Set state of GPIO pin \<pin\>\.
+Read a knob to see which way it turned\.
 
-### Inports:
+### Outports:
 
-**state** : 1/0 for state high/low 
+**direction** : clockwise or anti\-clockwise 
 
 ### Requires:
 
-calvinsys\.io\.gpiohandler
+io\.knob
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
+## Actor: io\.Light() <a name="io_Light"></a>
+
+Set state of a light \(e\.g\. an LED or a lightbulb\)
+
+### Inports:
+
+**on** : true if light should be on, false if turned off 
+
+### Requires:
+
+io\.light
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
 ***
@@ -912,6 +1010,20 @@ calvinsys\.io\.stdout
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
 ***
+## Actor: io\.PWM() <a name="io_PWM"></a>
+
+Pulse width modulation on runtime\-defined pin\.
+
+### Inports:
+
+**dutycycle** : new dutycycle 
+
+### Requires:
+
+io\.pwm
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
 ## Actor: io\.SerialPort(devicename, baudrate, parity="N", bytesize=8, xonxoff=0, rtscts=0, timeout=0, stopbits=1) <a name="io_SerialPort"></a>
 
 Read/write data from serial port\.
@@ -937,6 +1049,34 @@ Reads from Standard IN, and send each read line as a token on output port
 ### Requires:
 
 calvinsys\.io\.filehandler
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
+## Actor: io\.Switch() <a name="io_Switch"></a>
+
+Creates a on/off switch\.
+
+### Outports:
+
+**state** : 0/1 according to switch state 
+
+### Requires:
+
+io\.switch
+
+[\[Top\]](#Calvin) [\[Module: io\]](#io)
+***
+## Actor: io\.TiltSwitch() <a name="io_TiltSwitch"></a>
+
+React to changes in a TiltSwitch\.
+
+### Outports:
+
+**open** : state true=closed, false=open 
+
+### Requires:
+
+io\.tiltswitch
 
 [\[Top\]](#Calvin) [\[Module: io\]](#io)
 ***
@@ -975,6 +1115,10 @@ N\.B\. Using 'null' for 'exception\_output' will produce an ExceptionToken rathe
 ### Outports:
 
 **data** : data read from input string 
+
+### Requires:
+
+json
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
 ***
@@ -1033,6 +1177,10 @@ Produce an exception token if data is not a list\.
 ### Outports:
 
 **item** : items of list in order 
+
+### Requires:
+
+copy
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
 ***
@@ -1170,7 +1318,7 @@ through the optional 'exception\_output' argument\.
 
 ### Requires:
 
-calvinsys\.native\.python\-json
+json
 
 [\[Top\]](#Calvin) [\[Module: json\]](#json)
 ***
@@ -1193,7 +1341,7 @@ Allowed values for OP are:
 
 ### Requires:
 
-calvinsys\.math\.arithmetic
+math\.arithmetic\.operator
 
 [\[Top\]](#Calvin) [\[Module: math\]](#math)
 ***
@@ -1213,11 +1361,11 @@ Evaluate arithmetic expression 'expr' with two arguments, passed as \(a string\)
 
 ### Requires:
 
-calvinsys\.math\.eval
+math\.arithmetic\.eval
 
 [\[Top\]](#Calvin) [\[Module: math\]](#math)
 ***
-## Actor: math\.Random(lower, upper) <a name="math_Random"></a>
+## Actor: math\.RandomInteger(lower, upper) <a name="math_RandomInteger"></a>
 
 Produce random integer in range \[lower \.\.\. upper\-1\]
 
@@ -1231,7 +1379,25 @@ Produce random integer in range \[lower \.\.\. upper\-1\]
 
 ### Requires:
 
-calvinsys\.math\.rng
+math\.random
+
+[\[Top\]](#Calvin) [\[Module: math\]](#math)
+***
+## Actor: math\.RandomNumber(lower, upper) <a name="math_RandomNumber"></a>
+
+Produce random number \(floating point\) in range \[lower \.\.\. upper\)
+
+### Inports:
+
+**trigger** : Any token 
+
+### Outports:
+
+**number** : Random number in range \[lower \.\.\. upper\) 
+
+### Requires:
+
+math\.random
 
 [\[Top\]](#Calvin) [\[Module: math\]](#math)
 ***
@@ -1249,7 +1415,7 @@ When input trigger goes high fetch image from given device\.
 
 ### Requires:
 
-calvinsys\.media\.camerahandler
+calvinsys\.media\.camerahandler, calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: media\]](#media)
 ***
@@ -1267,7 +1433,7 @@ Detect faces in a jpg\-image
 
 ### Requires:
 
-calvinsys\.media\.image
+calvinsys\.media\.image, calvinsys\.native\.python\-base64
 
 [\[Top\]](#Calvin) [\[Module: media\]](#media)
 ***
@@ -1350,6 +1516,28 @@ Generate Basic Authorization header from username/password
 ### Requires:
 
 calvinsys\.native\.python\-base64
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
+## Actor: net\.HTTPDelete() <a name="net_HTTPDelete"></a>
+
+HTTP method DELETE
+
+### Inports:
+
+**URL** : URL to get 
+
+**header** : JSON dictionary with headers to include in request 
+
+### Outports:
+
+**status** : 200/404/whatever 
+
+**header** : JSON dictionary of incoming headers 
+
+### Requires:
+
+calvinsys\.network\.httpclienthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
 ***
@@ -1500,59 +1688,38 @@ calvinsys\.network\.mqtthandler
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
 ***
-## Actor: net\.OPCUAPoller(endpoint, interval, nodeids) <a name="net_OPCUAPoller"></a>
+## Actor: net\.OPCUASubscriber(endpoint, config) <a name="net_OPCUASubscriber"></a>
 
-An OPCUA Client\. Connects to given OPCUA server and polls given node id's at given interval
-nodeids are of the form ns=\<\#\>;s=\<string\>\.
+An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given parameters\.
 
-    {
-      "Status": {
-        "Doc": <human readable description of status code>,
-        "Code": <status code>,
-        "Name": <name of status code>
-        },
-      "Name": <name of variable>,
-      "ServerTimestamp": <server timestamp>,
-      "SourceTimestamp": <source timestamp>,
-      "CalvinTimestamp": <local timestamp>
-      "Value": <variable value>,
-      "Type": <type of variable (or contents for compound variables)>,
-      "Id": <id of variable>
-    }
+Configuration input is of the form:
+\{
+  "namespace": \<namespace number\>,
+  "parameters": \{
+    "<tag>" : {"address": "<address>", "info": "<description>"}
+    ...
+  \}
 
-### Outports:
+\}
 
-**variable** :  
+Variable output is of the form \(sample values given\)
+\{
+    "id": "ns=2;s=/Channel/Parameter/rpa[u1,115]",
+    "tag": "R115",
+    "type": "Double",
+    "value": "0.0",
+    "serverts": "2017-03-20 15:42:41.600000",
+    "sourcets": "2017-03-20 15:42:41.542000",
+    "calvints": 1490021096110,
+    "status": "0, Good, The operation completed successfully."
+    "info": "description given for parameter"
+\}
 
-### Requires:
-
-calvinsys\.events\.timer, calvinsys\.opcua\.client
-
-[\[Top\]](#Calvin) [\[Module: net\]](#net)
-***
-## Actor: net\.OPCUASubscriber(endpoint, nodeids) <a name="net_OPCUASubscriber"></a>
-
-An OPCUA Client\. Connects to given OPCUA server and sets up subscriptions for given node id's
-nodeids are of the form ns=\<\#\>;s=\<string\>\.
-
-    {
-      "Status": {
-        "Doc": <human readable description of status code>,
-        "Code": <status code>,
-        "Name": <name of status code>
-        },
-      "Name": <name of variable>,
-      "ServerTimestamp": <server timestamp>,
-      "SourceTimestamp": <source timestamp>,
-      "CalvinTimestamp": <local timestamp>
-      "Value": <variable value>,
-      "Type": <type of variable (or contents for compound variables)>,
-      "Id": <id of variable>
-    }
+Note: calvints is time in ms since epoch and is always present\. Other timestamps may or may not be present depending on OPCUA server\.
 
 ### Outports:
 
-**variable** :  
+**variable** : json description of variable as shown above\. 
 
 ### Requires:
 
@@ -1684,17 +1851,31 @@ calvinsys\.native\.python\-json, calvinsys\.native\.python\-re, calvinsys\.netwo
 
 [\[Top\]](#Calvin) [\[Module: net\]](#net)
 ***
+## Actor: net\.WSBroadcast(host, port) <a name="net_WSBroadcast"></a>
+
+Broadcast any received token data to all connected clients via websocket\.
+
+### Inports:
+
+**token** : Data received on this port will be sent to all connected clients\. 
+
+### Requires:
+
+calvinsys\.network\.websockethandler
+
+[\[Top\]](#Calvin) [\[Module: net\]](#net)
+***
 ## Actor: sensor\.Distance(frequency) <a name="sensor_Distance"></a>
 
 Measure distance\. Takes the frequency of measurements, in Hz, as input\.
 
 ### Outports:
 
-**meters** : Measured distance, in meters 
+**meters** : distance, in meters 
 
 ### Requires:
 
-calvinsys\.sensors\.distance
+io\.distance, sys\.timer\.repeating
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
@@ -1754,21 +1935,17 @@ calvinsys\.sensors\.enclosure
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
-## Actor: sensor\.Humidity() <a name="sensor_Humidity"></a>
+## Actor: sensor\.HallEffect() <a name="sensor_HallEffect"></a>
 
-Read Humidity when told to
-
-### Inports:
-
-**measure** : Triggers a temperature reading 
+React to presence of magnetic field\.
 
 ### Outports:
 
-**percent** : The measured humidity in percent 
+**state** : true if magnetic field present, false otherwise 
 
 ### Requires:
 
-calvinsys\.sensors\.environmental
+io\.hallswitch
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
@@ -1797,6 +1974,38 @@ Get mem usage of Kubernetes cluster
 ### Requires:
 
 calvinsys\.sensors\.kubectl
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
+## Actor: sensor\.LightBreaker() <a name="sensor_LightBreaker"></a>
+
+React to changes in a sensor\.
+
+### Outports:
+
+**open** : state true=closed, false=open 
+
+### Requires:
+
+io\.lightbreaker
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
+## Actor: sensor\.RelativeHumidity() <a name="sensor_RelativeHumidity"></a>
+
+Read Relative Humidity when told to\.
+
+### Inports:
+
+**measure** : Triggers a temperature reading 
+
+### Outports:
+
+**percent** : The measured humidity in percent 
+
+### Requires:
+
+io\.humidity
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
@@ -1834,21 +2043,71 @@ calvinsys\.sensors\.rotary\_encoder
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
-## Actor: sensor\.Temperature() <a name="sensor_Temperature"></a>
+## Actor: sensor\.Temperature(frequency) <a name="sensor_Temperature"></a>
 
-Read temperature when told to
-
-### Inports:
-
-**measure** : Triggers a temperature reading 
+Measure temperature\. Takes the frequency of measurements, in Hz, as input\.
 
 ### Outports:
 
-**centigrade** : The measured temperature in centigrade 
+**centigrade** : temperature, in centigrade 
 
 ### Requires:
 
-calvinsys\.sensors\.environmental
+calvinsys\.events\.timer, io\.temperature
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
+## Actor: sensor\.TriggeredDistance() <a name="sensor_TriggeredDistance"></a>
+
+Measure distance\.
+
+### Inports:
+
+**trigger** : any token triggers meausurement 
+
+### Outports:
+
+**meters** : distance, in meters 
+
+### Requires:
+
+io\.distance
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
+## Actor: sensor\.TriggeredSoilMoisture() <a name="sensor_TriggeredSoilMoisture"></a>
+
+Measure the moisture level in the soil\.
+
+### Inports:
+
+**trigger** : any token triggers meausurement 
+
+### Outports:
+
+**level** : moisture level, in percent 
+
+### Requires:
+
+io\.soilmoisture
+
+[\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
+***
+## Actor: sensor\.TriggeredTemperature() <a name="sensor_TriggeredTemperature"></a>
+
+Measure temperature\.
+
+### Inports:
+
+**trigger** : any token triggers meausurement 
+
+### Outports:
+
+**centigrade** : temperature, in centigrade 
+
+### Requires:
+
+io\.temperature
 
 [\[Top\]](#Calvin) [\[Module: sensor\]](#sensor)
 ***
@@ -1880,11 +2139,11 @@ After first token, pass on token once every 'delay' seconds\.
 
 ### Requires:
 
-calvinsys\.events\.timer
+sys\.timer\.repeating
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
 ***
-## Actor: std\.Compare(op) <a name="std_Compare"></a>
+## Actor: std\.Compare(rel) <a name="std_Compare"></a>
 
 Perform a REL b where REL is a comparison relation passed as \(a string\) argument\.
 
@@ -1903,13 +2162,13 @@ Allowed values for REL are:
 
 ### Requires:
 
-calvinsys\.math\.compare
+math\.arithmetic\.eval
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
 ***
-## Actor: std\.Constant(data, dump=false, n=\-1) <a name="std_Constant"></a>
+## Actor: std\.Constant(data) <a name="std_Constant"></a>
 
-Send predetermined data on output\. Defaults to a never ending sequence\.
+Send predetermined data on output\. Never ending sequence\.
 
 ### Outports:
 
@@ -2018,6 +2277,10 @@ FIXME: Is 'null' production the right thing? Exception? Nothing?
 
 **index** : index of item \(or key if input is dictionary\) 
 
+### Requires:
+
+copy
+
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
 ***
 ## Actor: std\.RecTimer(delay=0\.1) <a name="std_RecTimer"></a>
@@ -2054,6 +2317,10 @@ Assumes 'false' or 'true' as input to 'sample', other values are considered 'fal
 ### Outports:
 
 **out** : The currently held token, or the 'default' argument if not sampled yet\. 
+
+### Requires:
+
+copy
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
 ***
@@ -2109,9 +2376,55 @@ Pass on given \_data\_ every \_tick\_ seconds
 
 ### Requires:
 
+sys\.timer\.repeating
+
+[\[Top\]](#Calvin) [\[Module: std\]](#std)
+***
+## Actor: std\.Watchdog(timeout, immediate) <a name="std_Watchdog"></a>
+
+Data on inport is passed on to outport unchanged\. If nothing has arrived on the inport after `timeout` seconds, then true is sent on the timeout port\.
+If parameter `immediate` is false, then the timer will not start until at least one token has arrived, otherwise it will start upon instantiation\.
+
+### Inports:
+
+**data** : anything 
+
+### Outports:
+
+**data** : whatever arrived on the inport of the same name 
+
+**timeout** : true iff timeout seconds has passed without tokens on inport 
+
+### Requires:
+
 calvinsys\.events\.timer
 
 [\[Top\]](#Calvin) [\[Module: std\]](#std)
+***
+## Actor: test\.Sink(store\_tokens=false, active=true, quiet=false) <a name="test_Sink"></a>
+
+Write tokens to standard output
+
+### Inports:
+
+**token** : Any token 
+
+[\[Top\]](#Calvin) [\[Module: test\]](#test)
+***
+## Actor: test\.TestProcess(eval\_str, replicate\_str=null, dump=false, kwargs=null) <a name="test_TestProcess"></a>
+
+This is only intended to be used for testing\.
+Perform processing on input token and send out\.
+
+### Inports:
+
+**data** : a token 
+
+### Outports:
+
+**result** : result of processing 
+
+[\[Top\]](#Calvin) [\[Module: test\]](#test)
 ***
 ## Actor: text\.Format(fmt) <a name="text_Format"></a>
 
@@ -2317,17 +2630,31 @@ calvinsys\.attribute\.private, calvinsys\.native\.python\-json, calvinsys\.netwo
 
 [\[Top\]](#Calvin) [\[Module: web\]](#web)
 ***
+## Actor: web\.Pushbullet(title) <a name="web_Pushbullet"></a>
+
+Post incoming tokens \(text\) to runtime specific pushbullet channel with given title
+
+### Inports:
+
+**message** : A message 
+
+### Requires:
+
+web\.pushbullet\.channel\.post
+
+[\[Top\]](#Calvin) [\[Module: web\]](#web)
+***
 ## Actor: web\.Twitter() <a name="web_Twitter"></a>
 
 Post incoming tokens \(text\) as twitter status
 
 ### Inports:
 
-**status** : A string 
+**status** : A text \(with a maximum length\) 
 
 ### Requires:
 
-calvinsys\.web\.twitter
+web\.twitter\.post
 
 [\[Top\]](#Calvin) [\[Module: web\]](#web)
 ***
