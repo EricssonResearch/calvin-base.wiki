@@ -236,6 +236,7 @@ The requirement expression types currently available are:
   - `device_scaling()` : Activate replication. Optional args `max` and `min` number of instances.
   - `performance_scaling()` : Activate parallelization. Optional args `max` and `min` number of instances.
   - `node_attr_match()` : The set of runtimes matching the mandatory `index` argument, which should be an attribute specification.
+  - `runtime_name()` : Shorthand for runtime name *only* in a `node_attr_match`
 
 
 ### Defining groups
@@ -348,180 +349,186 @@ tokens : COMMENT    (/\*(.|\n)*?\*/)|(\#.*)
          SLASH      '/'
          AND        '&'
          OR         '|'
-         NOT        '~'
-         STAR       '*'
+         UNOT        '~'
          FALSE      'false'
          TRUE       'true'
-         NULL       'null
+         NULL       'null,
+         AT         '@'
 ```
 
 N.B. Keywords are not allowed as identifiers.
 
 ```
-script                 ::= opt_constdefs opt_compdefs opt_program
+script                  ::= opt_constdefs opt_compdefs opt_program
 
-opt_constdefs          ::=
-                         | constdefs
+empty                   ::= 
 
-constdefs              ::= constdefs constdef
-                         | constdef
+opt_constdefs           ::= constdefs
+                          | empty
 
-constdef               ::= DEFINE identifier EQ argument
+constdefs               ::= constdefs constdef
+                          | constdef
 
-opt_compdefs           ::=
-                         | compdefs
+constdef                ::= DEFINE identifier EQ argument
 
-compdefs               ::= compdefs compdef
-                         | compdef
+opt_compdefs            ::= compdefs
+                          | empty
 
-compdef                ::= COMPONENT qualified_name LPAREN identifiers RPAREN identifiers RARROW identifiers LBRACE docstring comp_statements RBRACE
+compdefs                ::= compdefs compdef
+                          | compdef
 
-docstring              ::=
-                         | DOCSTRING
+compdef                 ::= COMPONENT qualified_name LPAREN opt_argnames RPAREN opt_argnames RARROW opt_argnames LBRACE docstring comp_statements RBRACE
 
-comp_statements        ::= comp_statements comp_statement
-                         | comp_statement
+docstring               ::= DOCSTRING
+                          | empty
 
-comp_statement         ::= assignment
-                         | port_property
-                         | internal_port_property
-                         | link
+comp_statements         ::= comp_statements comp_statement
+                          | comp_statement
 
-opt_program            ::=
-                         | program
+comp_statement          ::= assignment
+                          | port_property
+                          | internal_port_property
+                          | link
 
-program                ::= program statement
-                         | statement
+opt_program             ::= program
+                          | empty
 
-statement              ::= assignment
-                         | port_property
-                         | link
-                         | rule
-                         | group
-                         | apply
+program                 ::= program statement
+                          | statement
 
-group                  ::= GROUP identifier COLON ident_list
+statement               ::= assignment
+                          | port_property
+                          | link
+                          | define_rule
+                          | group
+                          | apply
 
-ident_list             ::=
-                         | ident_list identifier COMMA
-                         | ident_list identifier
+assignment              ::= IDENTIFIER COLON qualified_name LPAREN named_args RPAREN
 
-rule                   ::= RULE identifier COLON expression
+opt_direction           ::= LBRACK IDENTIFIER RBRACK
+                          | empty
 
-expression             ::= expression predicate
-                         | first_predicate
+port_property           ::= qualified_port opt_direction LPAREN named_args RPAREN
 
-first_predicate        ::= identifier
-                         | NOT identifier
-                         | identifier LPAREN named_args RPAREN
-                         | NOT identifier LPAREN named_args RPAREN
+internal_port_property  ::= unqualified_port opt_direction LPAREN named_args RPAREN
 
-predicate              ::= setop identifier
-                         | setop identifier LPAREN named_args RPAREN
+link                    ::= void GT void
 
-setop                  ::= AND
-                         | OR
-                         | AND NOT
-                         | OR NOT
+link                    ::= real_outport GT void
+                          | void GT real_inport_list
+                          | real_outport GT inport_list
+                          | implicit_outport GT inport_list
+                          | internal_outport GT inport_list
 
-apply                  ::= APPLY ident_list COLON expression
-                         | APPLY STAR ident_list COLON expression
+void                    ::= VOIDPORT
 
-assignment             ::= IDENTIFIER COLON qualified_name LPAREN named_args RPAREN
+inport_list             ::= inport_list COMMA inport
+                          | inport
 
-opt_direction          ::=
-                         | LBRACK IDENTIFIER RBRACK
+real_inport_list        ::= inport_list COMMA real_inport
+                          | real_inport
 
-port_property          ::= IDENTIFIER DOT IDENTIFIER opt_direction LPAREN named_args RPAREN
+inport                  ::= real_or_internal_inport
+                          | transformed_inport
 
-internal_port_property ::= DOT IDENTIFIER opt_direction LPAREN named_args RPAREN
+transformed_inport      ::= port_transform real_or_internal_inport
 
-link                   ::= outport GT port
-                         | outport GT portlist
-                         | outport GT void
-                         | implicit_port GT port
-                         | implicit_port GT portlist
-                         | internal_outport GT inport
-                         | internal_outport GT inportlist
-                         | void GT inport
-                         | void GT inportlist
+implicit_outport        ::= argument
+                          | label argument
 
-link                   ::= internal_outport GT internal_inport
+real_or_internal_inport ::= real_inport
+                          | internal_inport
 
-void                   ::= VOIDPORT
+opt_tag                 ::= AT tag_value
+                          | empty
 
-portlist               ::= portlist COMMA port
-                         | port COMMA port
+tag_value               ::= NUMBER
+                          | STRING
 
-inportlist             ::= inportlist COMMA inport
-                         | inport COMMA inport
+real_inport             ::= opt_tag qualified_port
 
-port                   ::= inport
-                         | internal_inport
-                         | transformed_inport
+real_outport            ::= qualified_port
 
-transformed_inport     ::= SLASH argument SLASH port
-                         | SLASH COLON identifier argument SLASH port
+internal_inport         ::= unqualified_port
 
-implicit_port          ::= argument
-                         | COLON identifier argument
+internal_outport        ::= unqualified_port
 
-inport                 ::= IDENTIFIER DOT IDENTIFIER
+port_transform          ::= SLASH argument SLASH
+                          | SLASH label argument SLASH
 
-outport                ::= IDENTIFIER DOT IDENTIFIER
+qualified_port          ::= IDENTIFIER DOT IDENTIFIER
 
-internal_inport        ::= DOT IDENTIFIER
+unqualified_port        ::= DOT IDENTIFIER
 
-internal_outport       ::= DOT IDENTIFIER
+label                   ::= COLON identifier
 
-named_args             ::=
-                         | named_args named_arg COMMA
-                         | named_args named_arg
+named_args              ::= named_args named_arg COMMA
+                          | named_args named_arg
+                          | empty
 
-named_arg              ::= identifier EQ argument
+named_arg               ::= identifier EQ argument
 
-argument               ::= value
-                         | identifier
+argument                ::= value
+                          | identifier
 
-identifier             ::= IDENTIFIER
+opt_argnames            ::= argnames
+                          | empty
 
-string                 ::= STRING
-                         | string STRING
+argnames                ::= argnames COMMA IDENTIFIER
+                          | IDENTIFIER
 
-value                  ::= dictionary
-                         | array
-                         | bool
-                         | null
-                         | NUMBER
-                         | string
-                         | portref
+identifiers             ::= identifiers COMMA identifier
+                          | identifier
 
-portref                ::= AND IDENTIFIER DOT IDENTIFIER opt_direction
-                         | AND DOT IDENTIFIER opt_direction
+identifier              ::= IDENTIFIER
 
-bool                   ::= TRUE
-                         | FALSE
+string                  ::= STRING
+                          | string STRING
 
-null                   ::= NULL
+value                   ::= dictionary
+                          | array
+                          | bool
+                          | null
+                          | NUMBER
+                          | string
 
-dictionary             ::= LBRACE members RBRACE
+bool                    ::= TRUE
+                          | FALSE
 
-members                ::=
-                         | members member COMMA
-                         | members member
+null                    ::= NULL
 
-member                 ::= string COLON value
+dictionary              ::= LBRACE members RBRACE
 
-values                 ::=
-                         | values value COMMA
-                         | values value
+members                 ::= members member COMMA
+                          | members member
+                          | empty
 
-array                  ::= LBRACK values RBRACK
+member                  ::= string COLON value
 
-identifiers            ::=
-                         | identifiers IDENTIFIER COMMA
-                         | identifiers IDENTIFIER
+values                  ::= values value COMMA
+                          | values value
+                          | empty
 
-qualified_name         ::= qualified_name DOT IDENTIFIER
-                         | IDENTIFIER
+array                   ::= LBRACK values RBRACK
+
+qualified_name          ::= qualified_name DOT IDENTIFIER
+                          | IDENTIFIER
+
+define_rule             ::= RULE identifier COLON rule
+
+rule                    ::= rule AND rule
+                          | rule OR rule
+
+rule                    ::= UNOT rule
+
+rule                    ::= LPAREN rule RPAREN
+
+rule                    ::= identifier
+                          | predicate
+
+predicate               ::= identifier LPAREN named_args RPAREN
+
+apply                   ::= APPLY identifiers COLON rule
+
+group                   ::= GROUP identifier COLON identifiers
 ```
