@@ -62,7 +62,7 @@ For location you want to know if a certain runtime is within a (longitude, latit
 
 Many other variants exist that would allow for searches of areas. The two indexes would be prefix-searched stopping at an index-stage level that covers the area and the intersection is made of the results. If the area is not rectangular it can be built up of several rectangular searches and the union is taken of all the results. Here I'm disregarding that the mesh of (longitude, latitude) is not really rectangular. This can be used also for other multi-dimensional index keys.
 
-## Qulifying calvinsys
+## Qualifying calvinsys
 Currently the calvinsys is only registering if present or not on a runtime. In the future we could have an expansion to allow for registrering specific qualities e.g.:
 
     /node/capabilities/calvinsys.io.display                 current key
