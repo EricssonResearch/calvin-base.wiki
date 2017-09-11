@@ -13,7 +13,7 @@ There are a few [Ericsson Research blog](http://www.ericsson.com/research-blog/)
 * Per Persson, [Calvin means business](http://www.ericsson.com/research-blog/cloud/calvin-means-business/)  
 * Per Persson, Ola Angelsmark, [Calvin smart IoT development](http://www.ericsson.com/research-blog/internet-of-things/calvin/)
 * Fredrik Svensson, Ola Angelsmark, [Why we want Calvin available on as many devices as possible](https://www.ericsson.com/research-blog/internet-of-things/want-calvin-available-many-devices-possible/)
-
+* Gerda Sidwall Thygesen, Linnea Dahlgren, Sabah Zafar, Vilhelm Kindberg, [Sneak peek into the new Ericsson Garage – Summer in the Labs](https://www.ericsson.com/research-blog/sneak-peek-new-ericsson-garage-summer-in-the-labs/)
 
 
 ## MSc Theses
