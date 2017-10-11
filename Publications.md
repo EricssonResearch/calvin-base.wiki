@@ -26,3 +26,4 @@ A growing collection of Calvin-related MSc theses are available on-line:
 * José María Roldán Gil, [Secure Domain Transition of Calvin Actors](https://lup.lub.lu.se/student-papers/search/publication/8881650)
 * Tomas Nilsson, [Authorization Aspects of the Distributed Dataflow-oriented IoT Framework Calvin](https://lup.lub.lu.se/student-papers/search/publication/8879081)
 * Jakob Mejvik, [Cloud Robotics for 5G](https://lup.lub.lu.se/student-papers/search/publication/8894262)
+* Lorenzo Corneo, [Calvin based IoT framework on resource constrained devices](http://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-204913)
