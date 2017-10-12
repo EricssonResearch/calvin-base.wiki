@@ -61,7 +61,7 @@ Actor search paths can be specified in three ways:
 2. relative to the location of the config file, e.g. `./actors`, which is useful in the example case above, and
 3. as absolute paths, e.g. `/opt/local/shared_actors`, which is useful for a config file residing in a home directory and applies to all Calvin projects.
 
-## Configuring transports plugins (currently only on the develop branch)
+## Configuring transports plugins
 
 By default Calvin registers calvinip as an possible transport interface, additional interfaces to register can be specified with "transports" in calvin.conf:
 
@@ -71,7 +71,7 @@ By default Calvin registers calvinip as an possible transport interface, additio
       }
     }
 
-## Configuring a Control API proxy (currently only on the develop branch)
+## Configuring a Control API proxy
 
 A remote Calvin runtime can be used as an proxy for the Control API by specifying the uri in calvin.conf:
 
@@ -124,18 +124,29 @@ The DHT implementation is _eventually consistent_ and stores the data on multipl
 During tests we have seen some issues with the DHT due to which runtimes are responsible for a key changes so quickly that the key is not redistributed correctly.
 
 ## Configuration
-Two configuration parameters, `storage_type` and `storage_proxy`, exist in the `global` section of the configuration. The reason for using the prefix `storage_` is historical, but the gist is that `storage_` should be pronounced `registry_`.
+Three configuration parameters, `storage_type`, `storage_proxy` and `storage_sql`, exist in the `global` section of the configuration. The reason for using the prefix `storage_` is historical, but the gist is that `storage_` should be pronounced `registry_`.
 
 ### Registry type
-Normally a runtime have an internal, local, registry and one remote registry (defaults to a Distributed Hash Table, DHT). The internal local registry is flushed to the remote as soon as it is operational (has started). The `storage_type` defaults to `dht` and the registry is started, but it could be set to `local` or `proxy` which prevents the DHT from starting.
+Normally a runtime have an internal, local, registry and one remote registry (defaults to a Distributed Hash Table, DHT). The internal local registry is flushed to the remote as soon as it is operational (has started). The `storage_type` defaults to `dht`, but it could be set to `local`, `proxy` or `sql` which starts respective other registry types.
 
-This is useful when running on only a single runtime or - as we see in next section - when wanting to act as the sole registry server for proxy clients.
+The `local` and `proxy` types are useful when running on only a single runtime or - as we see in next section - when wanting to act as the sole registry server for proxy clients. The `sql` type can be used when having access to a central SQL database.
 
 ### Registry proxy
 Normally this configuration is `null` (i.e. undefined) which configures the registry to act as a potential registry proxy. It will then perform registry operations on behalf of proxy clients connecting to it. When `storage_proxy` is set to a runtime URI e.g. of the format `calvinip://<addr>:<port>` the runtime will
 connect to the specified runtime and use it as remote registry.
 
-## Example Usage
+### Registry SQL (currently only in develop branch)
+The `storage_sql` contains a dictionary of keyword arguments used to connect to the SQL-database. The default is for a local mysql database having root user without password, good for testing but not much else (all runtimes need to access the same database). The keywords that can be set are:
+ * `dbmodule` - The default is `"MySQLdb"` which is a standard MySQL python module, this is the only that have been tested.
+ * `db` - The database name, must be identical on all that have a common registry.
+ * `host` - The server host name, must be identical on all that have a common registry.
+ * `port` - The database server port number, must be identical on all that have a common registry.
+ * `user` - The database user name, must currently have right to create database `db`.
+ * `passwd` - The user's password.
+
+In the future the SQL authorisation will use the normal Calvin security system.
+ 
+## Proxy Example Usage
 When wanting to have a simple registry e.g. for small test, one runtime can be created with `storage_type` set to `local` to act as an internal only registry server:
 
     CALVIN_GLOBAL_STORAGE_TYPE=\"local\" csruntime -n $IP_ADDR -p 5010 -c 5011 &
@@ -152,5 +163,17 @@ Now the registry is handled by the first runtime in its internal registry.
 N.B. the escaped quotes `\"` are required since the value we are passing must be a valid JSON type (string in this case).
 
 For a small device which is not powerful enough to handle being part of the DHT, start the runtime with `CALVIN_GLOBAL_STORAGE_TYPE` and `CALVIN_GLOBAL_STORAGE_PROXY` set to point to another runtime (that is not also a proxy client.) Then the larger runtimes will by default setup the DHT between them and maintain the distributed storage.
+
+## SQL Example Usage (currently only in develop branch)
+First a mysql server needs to be installed and started, you also might need to configure it for access and setting up users, see for example [MySQL getting started](https://dev.mysql.com/doc/mysql-getting-started/en/).
+
+Next you need the correct python module:
+
+    pip install MySQL-python
+
+Then you could start a runtime that connects to the local running MySQL server.
+
+    CALVIN_GLOBAL_STORAGE_TYPE=\"sql\" CALVIN_GLOBAL_STORAGE_SQL="{\"db\": \"calvin_registry\"}" csruntime -n $IP_ADDR -p 5010 -c 5011 &
+
 
 [2]: https://en.wikipedia.org/wiki/JSON "JSON"
