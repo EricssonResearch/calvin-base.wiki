@@ -144,7 +144,7 @@ The `storage_sql` contains a dictionary of keyword arguments used to connect to 
  * `user` - The database user name, must currently have right to create database `db`.
  * `passwd` - The user's password.
 
-In the future the SQL authorisation will use the normal Calvin security system.
+In the future the SQL authentication will use the normal Calvin security system.
  
 ## Proxy Example Usage
 When wanting to have a simple registry e.g. for small test, one runtime can be created with `storage_type` set to `local` to act as an internal only registry server:
