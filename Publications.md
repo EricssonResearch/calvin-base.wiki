@@ -1,3 +1,7 @@
+## Calvin in use
+
+Calvin is handling the data transport in the 5G enabled manufacturing (5GEM) project. An introduction to the project, together with a few videos is available: [Industrial Internet of Things](https://www.ericsson.com/en/networked-society/innovation/process-automation/skf).
+
 ## Conference proceedings
 
 * Per Persson, Ola Angelsmark, [Calvin - Merging Cloud and IoT](http://www.sciencedirect.com/science/article/pii/S1877050915008595)
