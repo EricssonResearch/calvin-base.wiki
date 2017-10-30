@@ -11,7 +11,7 @@ For returning visitors, there is a description of what has changed recently in t
 1. Learn a bit about what [Actors](Actors) are
 1. Write an application in the [Calvin GUI](Calvin-GUI) 
 
-You should now be ready to have a look at the [Tutorial](MiniTutorial). It is not complete, but it should give you an decent understanding of how Calvin applications work.
+You should now be ready to have a look at the [Tutorial](MiniTutorial). It is not complete, but it should give you a basic understanding of how Calvin applications work.
 
 ## Running Calvin
 
