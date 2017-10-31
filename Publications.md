@@ -5,7 +5,7 @@ Calvin is handling the data transport in the 5G enabled manufacturing (5GEM) pro
 ## Conference proceedings
 
 * Per Persson, Ola Angelsmark, [Calvin - Merging Cloud and IoT](http://www.sciencedirect.com/science/article/pii/S1877050915008595)
-* Per Persson, Ola Angelsmark, [Requirement-based Deployment of Calvin Applications](https://link.springer.com/chapter/10.1007/978-3-319-56877-5_5)
+* Ola Angelsmark, Per Persson, [Requirement-based Deployment of Calvin Applications](https://link.springer.com/chapter/10.1007/978-3-319-56877-5_5)
 * Amardeep Metha, et al., [Calvin Constrained - A Framework for IoT Applications in Heterogeneous Environments](http://ieeexplore.ieee.org/document/7980047/)
 
 ## Blog posts
