@@ -329,7 +329,7 @@ Below is the content of an example file for usernames/passwords and subject attr
          },
          "password": "$pbkdf2-sha256$200000$FAKg1BqDkNI6J2QsRUip1Q$2DfZLQd5WWTQd6808vKGBbmsuX32LzptdYEoEMcpsOU"
      },
-     "user1",
+     "user1": {
          "attributes": {
             "age": "22",
             "last_name": "Beritsdotter",
