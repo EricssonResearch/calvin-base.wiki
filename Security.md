@@ -17,12 +17,12 @@
 
 # Setting up a security domain
 
-1. Setup Certificate Authority. The CA is described in [Certificate Authority](#certificate-authority) and an example setup given in [Example-Setup CA/Authentication/Authorization runtime](#setup-ca/authentication/authorization-runtime).
+1. Setup Certificate Authority. The CA is described in [Certificate Authority](#certificate-authority) and an example setup given in [Example - Configure first runtime](#configure-first-runtime).
 2. Sign code is described in [Signing applications and actors](#signing-applications-and-actors) and an example is given in [Example-create codes signer and sign code](#create-code-signer-and-sign-code)
 
-3. Setup authentication server. Explained in [Authentication](#authentication), and an example is given in [Example-Setup CA/Authentication/Authorization runtime](#configure-ca/authentication/authorization-runtime).
+3. Setup authentication server. Explained in [Authentication](#authentication), and an example is given in [Example - Configure first runtime](#configure-first-runtime).
 
-4. Setup authorization server. Explained in  [Authorization](#authorization) [Example-Setup CA/Authentication/Authorization runtime](#configure-ca/authentication/authorization-runtime).
+4. Setup authorization server. Explained in  [Authorization](#authorization), and an example is given in [Example - Configure first runtime](#configure-first-runtime).
 
 5. Enable transport layer security as described in Section [TLS](#transport-layer-security).
 
@@ -331,7 +331,7 @@ In the following example, we assume that the an environmental variable "CALVIN_B
 $ CALVIN_BASE_DIR=~/calvin-base
 ```
 
-## Configure CA/Authentication/Authorization runtime
+## Configure first runtime
 
 The first runtime will operate all of the security services for the domain, it will run a CA service, as authentication services as well as and authorization services. So there is a bit of work needed to start up this runtime. However, adding further nodes will be much easier (as described in [setting up a second runtime](#setup-a-second-runtimes)).
 
