@@ -20,13 +20,13 @@
 1. Setup Certificate Authority. The CA is described in [Certificate Authority](#certificate-authority) and an example setup given in [Example-Setup CA/Authentication/Authorization runtime](#setup-ca/authentication/authorization-runtime).
 2. Sign code is described in [Signing applications and actors](#signing-applications-and-actors) and an example is given in [Example-create codes signer and sign code](#create-code-signer-and-sign-code)
 
-3. Setup authentication server[](#), and an example is given in [Example-Setup CA/Authentication/Authorization runtime](#setup-ca/authentication/authorization-runtime).
+3. Setup authentication server. Explained in [Authentication](#authentication), and an example is given in [Example-Setup CA/Authentication/Authorization runtime](#configure-ca/authentication/authorization-runtime).
 
-4. Se authorization server [](#) [Example-Setup CA/Authentication/Authorization runtime](#setup-ca/authentication/authorization-runtime).
+4. Setup authorization server. Explained in  [Authorization](#authorization) [Example-Setup CA/Authentication/Authorization runtime](#configure-ca/authentication/authorization-runtime).
 
-5. Enable transport layer security as described in Section [TLS](#tls).
+5. Enable transport layer security as described in Section [TLS](#transport-layer-security).
 
-One example of how to setup up two runtimes according to this flow can be found in [Example setup](#example-setup).
+One example of how to setup up two runtimes according to this flow can be found in [Example](#example).
 
 # Certificate Authority
 
@@ -88,7 +88,7 @@ And a groups file may look like:
 }
 ```
 
-A user can be added to the users file either by directly inserting the user in the file, or by using the REST interface as described in [Authentication database management](#db_management). If the runtime at startup finds a password in cleartext, the password is hashed and replaced in the users.json file with the correspoding PBKDF2 value.
+A user can be added to the users file either by directly inserting the user in the file, or by using the REST interface as described in [Authentication database management](#authentication-database-management). If the runtime at startup finds a password in cleartext, the password is hashed and replaced in the users.json file with the correspoding PBKDF2 value.
 
 The credentials are supplied when deploying an application (credentials for multiple domains may be supplied):
 
@@ -294,53 +294,33 @@ By default, all security features are disabled, but this will likely change in f
 The `security_conf` section contains information about authentication and authorization. Details for the `security` section:
 
 - `certificate_authority` -- configuration regarding the domain
-
   - `is_ca` -- boolean indicating if runtime shall act as a CA or not.
   - `domain_name` -- name of the security domain, i.e., CA name, of which the runtime is a part of
   - `enrollment_password` -- Password from the CA that is used for authorization of the CSR sent from the runtime to the CA runtime. Not needed if a runtime certificate has already been provisioned.
   - `ca_control_uri` -- The control uri of the runtime running the CA service, used when a runtime starts without a valid certificate.
-
 - `control_interface_security` -- Select security transport mechanism for control interface. Currently supported values are ["tls", None].
-
 - `runtime_to_runtime_security` -- Select security transport mechanism for protection of application data sent between runtime. Currently supported values are ["tls", None]. TLS is configured to require certificate based client authentication using, i.e., both runtimes communicating need keys and certificates.
-
 - `security_dir` -- The directory where to store runtime credentials if other than default, default is ~/.calvin/security.
-
 - `security_conf` section:
-
   - `authentication` -- configuration of user authentication.
-
     - `procedure` -- authentication procedure, currently `local`, `external`, and `radius` are supported.
-
       - `local` means that local authentication is used, i.e. usernames, passwords and subject attributes are stored in the file `users.json` in the `identity_provider_path` directory on the same machine as the runtime.
       - `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accepts authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
       - `external` means that another runtime acts as authentication server and performs the authentication on behalf of this runtime.
       - `radius` means using requests to a RADIUS server, which verifies username/password and replies with subject attributes.
-
     - `identity_provider_path` -- Only used when procedure is `local`. The path to the directory with the JSON file containing usernames, passwords and subject attributes.
-
     - `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authentication server.
-
     - `server_ip` -- Only used when procedure is `radius`. The IP address of the RADIUS server.
-
     - `secret` -- Only used when procedure is `radius`. The shared secret between the RADIUS client and the RADIUS server.
-
   - `authorization` -- configuration of authorization (attribute-based access control).
-
     - `procedure` -- authorization procedure, currently `local` and `external` are supported.
-
       - `local` means that local authorization is used, i.e. policies are stored in JSON files in the `policy_storage_path` directory on the same machine as the runtime.
       - `external` means that another runtime act as authorization server and performs the authorization on behalf of this runtime.
-
     - `policy_storage_path` -- Only used when procedure is `local`. The directory where the policy files are stored. Default value: `~/.calvin/security/policies`.
-
     - `policy_combining` -- Only used when procedure is `local`. Default value: `permit_overrides`.
-
       - `permit_overrides` means that if multiple policies match the request and at least one of them returns _permit_, the access decision will be _permit_.
       - `deny_overrides` means that if multiple policies match the request and at least one of them returns _deny_, the access decision will be _deny_.
-
     - `accept_external_requests` -- Only used when procedure is `local`. Boolean (true/false) indicating if the runtime accepts authorization requests from other runtimes, i.e. can act as authorization server for other runtimes.
-
     - `server_uuid` -- Only used when procedure is `external`. The uuid for the runtime that is used as authorization server.
 
 # Example
