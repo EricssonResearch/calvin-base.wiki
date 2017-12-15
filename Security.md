@@ -333,7 +333,7 @@ $ CALVIN_BASE_DIR=~/calvin-base
 
 ## Configure first runtime
 
-The first runtime will operate all of the security services for the domain, it will run a CA service, as authentication services as well as and authorization services. So there is a bit of work needed to start up this runtime. However, adding further nodes will be much easier (as described in [setting up a second runtime](#setup-a-second-runtimes)).
+The first runtime will operate all of the security services for the domain, it will run a CA service, as authentication services as well as and authorization services. So there is a bit of work needed to start up this runtime. However, adding further nodes will be much easier (as described in [setting up a second runtime](#setup-a-second-runtime)).
 
 In the CALVIN_BASE_DIR, let's create a folder for specific configurations for our first runtime.
 
