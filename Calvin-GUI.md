@@ -27,8 +27,9 @@ will start.
 
 ### Start the Calvin GUI with a local runtime
 
+When trying out this for the first time, start Calvin from the directory `calvin/examples/ui_in_gui/` inside the distribution. This we make Calvin read the configuration file below at boot. The purpose of this config file is to set up a number of virtual devices that you can manipulate without the need to connect real devices.
 
-__First, create a file named calvin.conf containing the following:__
+__The config file calvin.conf contains the following information:__
 
     {
       "calvinsys": {
@@ -89,17 +90,17 @@ __First, create a file named calvin.conf containing the following:__
        }
     }
 
-This config file, also part of the distribution in `calvin/examples/ui_in_gui/calvin.conf`, informs the runtime that specific UI components are available for
+This config file informs the runtime that specific UI components are available for
 a number of actors in the GUI. Without it the GUI wont be able to represent any
 hardware components. More information about calvin configurations [here](https://github.com/EricssonResearch/calvin-base/wiki/Configuration).
 
 __Start a local runtime:__
-- In a terminal run the following command: 
+- In a terminal, `cd` to the directory `calvin/examples/ui_in_gui/` and run the following commands: 
 
         $csruntime --host 127.0.0.1 --port 5000 --controlport 5001 --name local_runtime
 
  __Note!__ _Make sure to start the runtime from a directory containing the
- calvin.conf file just created._
+ calvin.conf file above._
 
 
 - Back to the Welcome Screen in the web browser, Choose __I have Calvin running on this machine__ and press __Start__ and the GUI
