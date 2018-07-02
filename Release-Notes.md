@@ -1,3 +1,20 @@
+## Calvin v1.0
+
+Calvin v1.0 is now available on GitHub.
+
+## Important changes
+
+ * Most of old calvinsys ported to new
+ * Updated and improved Raspberry Pi calvinsys
+ * Parser & compiler improvements (especially speed)
+ * Automatic (where applicable) handling of calvinsys states when migrating
+ * SQL-based registry available
+ * Csweb updated with new layout
+ * Scheduler refactored and made pluggable
+ * Cleanup & refactoring
+ * Additional tests
+ * and more
+
 ## Calvin v0.8
 
 Calvin v0.8 is now available for download at https://www.github.com/EricssonResearch/calvin-base/
