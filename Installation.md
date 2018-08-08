@@ -1,86 +1,23 @@
 # Install Calvin
 
-## Download
+## Quickstart
 
-The latest version of Calvin can be found on [github](https://github.com/EricssonResearch/calvin-base).
+The latest release of Calvin is available as a standard python package named __er-calvin__ and on most recent linux-based systems, and a few others, Calvin can be installed with 
 
-## Choose installation option
+    pip install --user er-calvin 
 
-There are two major options when it comes to installing Calvin: systemwide or in a virtual environment.
+That's it. This will install a basic Calvin, ready for use. Depending on your system, it may be necessary to install some external dependencies. For debian-based systems, you need  `libffi-dev` and `libssl-dev`. Of course, you also need to have `python` and `pip` installed.
 
-If you are considering making any changes to Calvin rather than just writing applications on top of it, installing in a virtual environment as outlined in [Alternative 2](#alternative-2-install-in-a-virtual-environment) below is a good idea. In fact, even if you are not planning on making changes to Calvin, it might still be a good idea, since you don't have to re-install if you pull an update from github.
+Note that there are some known (and probably some unknown) limitations to this, e.g. the examples directory will be located in the installation and not readily available for experimentation. In order to get access to the examples, either browse them on GitHub, and download the ones you are interested in, or download the source in its entirety.
 
-Actually, to be honest, there is a third option. If you don't like the idea of virtual environments, but still want to be able to pull updates without having to re-install Calvin, skip to [Installing Calvin](#installing-calvin) and do an "editable install".
+## Downloading the source
 
-For an easy step-by-step walkthrough of a clean Calvin installation on some common Linux distributions, see [Debian-based systems, manual installation](https://github.com/EricssonResearch/calvin-base/tree/develop/extras/install#debian-based-systems-manual-installation). 
+The most up-to-date Calvin can be found on [github](https://github.com/EricssonResearch/calvin-base). The develop-branch (often) is more feature rich, whereas the master-branch (usually) is more stable. (This may vary over time.)
 
-### Alternative 1: Install systemwide
+If you are considering making any changes to Calvin or just want to have a look at the code, we recommend installing from source in a virtual environment by following the steps below (assuming you have `git` and `pip` installed.)
 
-To install Calvin, use the accompanying `setup.py`
-
-    $ python setup.py install
-
-Alternatively, install the requirements using `pip`
-
-    $ pip install -r requirements.txt
-
-### Alternative 2: Install in a virtual environment
-
-#### Install `pip` and `virtualenv`
-
-Check if `pip` is installed: 
-  
-    which pip
-
-should list it. If not, use
- 
-    sudo easy_install pip
-    
-to install it.
-
-Next, use `pip` to install `virtualenv`: 
-
-    sudo pip install virtualenv
-
-**N.B.** From now on, _do not use sudo_ with you commands. 
-
-#### Create a virtual environment
-
-First create a location to store your virtual environments (I chose `~/.virtualenvs/`, use that or whatever suits your taste), then create a new virtual environment:
-
-    mkdir ~/.virtualenvs/
-    virtualenv ~/.virtualenvs/test-calvin
-
-Activate the new `test-calvin` environment
-
-    source ~/.virtualenvs/test-calvin/bin/activate
-
-and your prompt should change to indicate the activation by prepending `(test-calvin)` to whatever was there before. Use `deactivate` if you should want to leave the virtual environment. A good intro to using virtualenv can be found [here][3]
-
-#### Installing Calvin
-
-Go to a directory of your choice and clone calvin using _one_ of the following:
-
-    git clone git://github.com/EricssonResearch/calvin-base
-    git clone https://github.com/EricssonResearch/calvin-base
-    git clone http://github.com/EricssonResearch/calvin-base
-
-At least one of them should work. 
-  
-Step into `cavin-base` and use `pip` to install required packages and set up Calvin for development:
-
-    pip install -e .
-
-A quick check with `which csruntime` should return `~/.virtualenvs/test-calvin/bin/csruntime`. The beauty of `pip install -e .` is that you don't have to re-install calvin every time you change the code or pull update from github. See [this link][4] for more info on `pip` and `pip install -e .` (aka ["Editable Installs"][5]).
-
-If you want to run tests (and you know you do), you need to install the packages listed in `test-requirements.txt`:
-
-    pip install -r test-requirements.txt
-
----
-
-[1]: https://virtualenv.pypa.io/en/latest/
-[2]: https://github.com/EricssonResearch/calvin-base
-[3]: http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/
-[4]: https://pip.pypa.io/en/stable/index.html
-[5]: https://pip.pypa.io/en/stable/reference/pip_install.html#editable-installs
+1. Install and/or update `pip` and `virtualenv`: `pip install --update pip virtualenv`
+3. Clone calvin repository: `git clone https://www.github.com/EricssonResearch/calvin-base`
+4. Create virtual environment: `mkdir -p ~/.virtualenvs/test-calvin; virtualenv ~/.virtualenvs/test-calvin`
+5. Activate environment `source ~/.virtualenvs/test-calvin/bin/activate`
+6. Install (editable) Calvin: `pip install -r test-requirements.txt -e .`
