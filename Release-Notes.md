@@ -6,7 +6,7 @@ The default is to serve the GUI on localhost, port 8000:
 
     $ csruntime --host localhost --gui
 
-See []
+See [Calvin GUI](https://www.github.com/EricssonResearch/calvin-base/wiki/Calvin-GUI) for a tutorial on how to use the GUI.
 
 ## Calvin v1.0
 
