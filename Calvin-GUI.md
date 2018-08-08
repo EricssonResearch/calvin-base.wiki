@@ -6,7 +6,6 @@ in a sandboxed environment. This will also suit as an introduction to the Calvin
 GUI which is a great way to experiment with Calvin and to test different ways of
 putting together applications before deploying them.
 
-
 ## Introduction to the GUI
 
 In a web browser, goto [Calvin Development GUI](http://129.192.68.105/gui), you should
@@ -26,6 +25,11 @@ when running towards a local runtime.
 will start.
 
 ### Start the Calvin GUI with a local runtime
+
+As of version 1.1.0, the GUI can be enabled in a runtime using the `--gui`
+flag. By default, the GUI is available on `http://localhost:8000`, but this can be changed using runtime flags `--gui-if` and `--gui-port`.
+
+In prior versions, the following method can be used (and actually still works):
 
 When trying out this for the first time, start Calvin from the directory `calvin/examples/ui_in_gui/` inside the distribution. This we make Calvin read the configuration file below at boot. The purpose of this config file is to set up a number of virtual devices that you can manipulate without the need to connect real devices.
 
