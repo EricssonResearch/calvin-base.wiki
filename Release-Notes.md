@@ -1,3 +1,7 @@
+## Calvin v1.1
+
+Calvin v1.1 enables the option of starting the development GUI together with the runtime using `--gui` flag. (Still under development.)
+
 ## Calvin v1.0
 
 Calvin v1.0 is now available on GitHub.
