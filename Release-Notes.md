@@ -1,3 +1,7 @@
+## Calvin v1.1.1
+
+This version introduces the `--gui-mock-devices` flag which makes a collection of simple sensors and actuators available as virtual devices in the development gui. Note that `--gui` and `--gui-mock-devices` are mutually exclusive, only one should be enabled.
+
 ## Calvin v1.1
 
 Calvin v1.1 enables the option of starting the development GUI together with the runtime using the `--gui` flag. (Still under development.)
