@@ -33,7 +33,7 @@ There are a couple of pages of particular interest when developing and deploying
 
 ## Extra Credits
 
-1. Set up you ways of working with [Editor Support](Editors) _(under construction)_.
+1. Set up your ways of working with [Editor Support](Editors) _(under construction)_.
 1. Read [how to contribute](Pull-Requests-Guide), and do so.
 
 
