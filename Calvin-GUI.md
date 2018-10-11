@@ -8,7 +8,7 @@ putting together applications before deploying them.
 
 ## Introduction to the GUI
 
-In a web browser, goto [Calvin Development GUI](http://129.192.68.105/gui), you should
+In a web browser, goto [Calvin Development GUI](http://calvin.erdc.ericsson.net), you should
 see the following welcome screen:
 
 
