@@ -10,6 +10,7 @@ For returning visitors, there is a description of what has changed recently in t
 1. Read up on [CalvinScript and Applications](Applications)
 1. Learn a bit about what [Actors](Actors) are
 1. Write an application in the [Calvin GUI](Calvin-GUI) 
+1. Connect some [sensors and actuators](SensorKit) to your application
 
 You should now be ready to have a look at the [Tutorial](MiniTutorial). It is not complete, but it should give you a basic understanding of how Calvin applications work.
 
@@ -35,6 +36,7 @@ There are a couple of pages of particular interest when developing and deploying
 
 1. Set up your ways of working with [Editor Support](Editors) _(under construction)_.
 1. Read [how to contribute](Pull-Requests-Guide), and do so.
+1. Get familiar with the platform abstraction modules [calvinsys](CalvinSys) and calvinlib.
 
 
 ## Learn more
