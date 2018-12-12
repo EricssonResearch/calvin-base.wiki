@@ -4,7 +4,7 @@ New actors are developed by inheriting from the `Actor` class.
 
 ### An actor
 
-The following is an example of an actor. What it does is quite straightforward. It takes two parameters, `tick`
+The following is an example<sup>[1](#footnote1)</sup> of an actor. What it does is quite straightforward. It takes two parameters, `tick`
  and `data`, and when it is executing, it produces the given data on its outport every tick seconds (note that tick is not necessarily an integer.)
 
 ```python
@@ -176,7 +176,7 @@ It is of course possible to define and call any number of methods in an actor as
         self.use('calvinsys.events.timer', shorthand='timer')
 ```
 
-Once this is done, the actor has access to the timer in CalvinSys using `self['timer']`. The `start` method initializes a new timer for use by the actor and sets the state to started.
+Once this is done, the actor has access to the timer in CalvinSys<sup>[1](#footnote1)</sup> using `self['timer']`. The `start` method initializes a new timer for use by the actor and sets the state to started.
 
 ```python
     def start(self):
@@ -184,7 +184,7 @@ Once this is done, the actor has access to the timer in CalvinSys using `self['t
         self.started = True
 ```
 
-There are two special methods in this actor: `will_migrate()` and `did_migrate()`. As the names imply, these are called right before the actor is migrated to another runtime, and after the migration has finished. The purpose is to let the actor first wrap things up and clean up after itself before leaving its current runtime, as well as prepare for running on the new runtime once it has arrived. The `Trigger` actor simply cancels its timer before leaving (if it is running), and then sets up a new one before starting up again (if it had started before it was migrated.) 
+There are two special methods in this actor: `will_migrate()` and `did_migrate()`. As the names imply, these are called right before the actor is migrated to another runtime, and after the migration has finished. The purpose is to let the actor first wrap things up and clean up after itself before leaving its current runtime, as well as prepare for running on the new runtime once it has arrived. The `Trigger` actor simply cancels its timer before leaving (if it is running), and then sets up a new one before starting up again (if it had started before it was migrated.)<sup>[1](#footnote1)</sup> 
 
 An action is defined by the `@condition` decorator. This particular actor has no in-ports and one out-port, named `data`. The following states that the action decorated with this condition requires no tokens on the inports, but space left on the outport `data`:
 
@@ -198,7 +198,7 @@ This actor has two actions, `start_timer` and `trigger`. They have identical con
     @stateguard(lambda self: not self.started)
 ```
 
-whereas the `trigger` action has the stateguard
+whereas the `trigger` action has the stateguard<sup>[1](#footnote1)</sup>
 ```python
     @stateguard(lambda self: self.timer and self.timer.triggered)
 ```
@@ -288,4 +288,6 @@ Argument type is scalar.
 
     <actor-instance>.<port-name>[in/out](queue_length=<scalar>)
 
+----
+<a name="footnote1">1</a>: As of Calvin version 1.0 the calvinsys API has changed (for the better) and it is no longer necessary to manually handle migration by implementing `will_migrate` and `did_migrate` (there might other circumstances that do so the above is kept to serve as a reference) and the `@stateguard` arguments are slightly different but hopefully self-explanatory. See [current implementation of `std.Trigger`](https://github.com/EricssonResearch/calvin-base/blob/master/calvin/actorstore/systemactors/std/Trigger.py) for details.
 
