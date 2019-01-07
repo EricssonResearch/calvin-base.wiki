@@ -225,6 +225,37 @@ The `requires` list of properties (actually CalvinSys modules) which must be ava
 
 These requirements are used when deploying applications.
 
+## Testing
+
+
+The actor test framework is not extensively documented, unfortunately. Here is a brief overview.
+
+`test_kwargs` is a dictionary of arguments used for instantiating the actor during the test. Only used when the actor has arguments.
+
+`test_calvinsys` is a dictionary with calvinsys names containing the result of doing a read operation on this object (to simulate reading data) and the data expected to written to it (to verify generated data.)
+
+`test_set` is a list of test cases. Each test case is a dictionary with data to be generated on inports and the data expected to be written to outports.
+
+The `web.TriggeredWeather` actor is a fairly complete example. The actor has one argument, the city to get the weather for, and it uses the `weather` calvinsys. The `write` operation of the `weather` calvinsys expects the name of a location (city), and the read operation retrieves the forecast for this location. 
+
+The test setup is as follows:
+
+    test_kwargs = {'city': 'Lund'}
+    test_calvinsys = {'weather': {'read': ["sunny"],
+                                  'write': ["Lund", "Lund"]}}
+    test_set = [
+        {
+            'inports': {'trigger': [True]},
+            'outports': {'forecast': ["sunny"]}
+        }
+    ]
+
+The test set consists of a single tests which sends `True` to the `trigger` port and expects the string `sunny` on the `forecast` port. During this test, reading from the `weather` calvinsys will return the string `sunny` the first (and only) time, and it expects two writes with the string `Lund`.
+
+The test can be executed by `pytest` or as a stand-alone python application:
+
+`python actorstore/tests/test_actors.py web.TriggeredWeather` 
+
 # Port Properties 
 
 The following port properties can be specified in a Calvinscript. Note that this is not commonly done. 
@@ -290,4 +321,3 @@ Argument type is scalar.
 
 ----
 <a name="footnote1">1</a>: As of Calvin version 1.0 the calvinsys API has changed (for the better) and it is no longer necessary to manually handle migration by implementing `will_migrate` and `did_migrate` (there might other circumstances that do so the above is kept to serve as a reference) and the `@stateguard` arguments are slightly different but hopefully self-explanatory. See [current implementation of `std.Trigger`](https://github.com/EricssonResearch/calvin-base/blob/master/calvin/actorstore/systemactors/std/Trigger.py) for details.
-
