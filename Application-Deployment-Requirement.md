@@ -132,7 +132,7 @@ Here we show a short example which assumes you are working with a calvin script 
 
     src : std.CountTimer()
     sum : std.Sum()
-    snk : io.StandardOut()
+    snk : io.Print()
 
     src.integer > sum.integer
     sum.integer > snk.token
@@ -226,19 +226,19 @@ Any upstream actors could use a port property `routing="balanced"` or `routing="
 
     sensor     : std.CountTimer(sleep=0.01)
     analyze    : std.Burn(duration=0.03)
-    accumelate : std.Identity()
-    show       : io.StandardOut(store_tokens=1, quiet=1)
+    accumulate : std.Identity()
+    show       : io.Print()
     sensor.integer(routing="balanced")
-    accumelate.token[in](routing="collect-unordered")
+    accumulate.token[in](routing="collect-unordered")
     analyze.token[in](routing="collect-tagged")
     sensor.integer > analyze.token
     analyze.token > accumelate.token
-    accumelate.token > show.token
+    accumulate.token > show.token
     
     rule first: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "first"}])
     rule rest: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "rest"}]) & performance_scaling(max=20, alone=true)
     rule device: node_attr_match(index=["node_name", {"organization": "com.ericsson", "purpose": "distributed-test", "group": "device"}]) & device_scaling(max=20)
-    apply show, accumelate: first 
+    apply show, accumulate: first 
     apply sensor: device 
     apply analyze: rest 
 
